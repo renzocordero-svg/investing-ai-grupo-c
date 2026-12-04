@@ -85,7 +85,21 @@
     return salida;
   }
 
-  const Backtesting = { drawdown, series, verificar, interpretar, rebalanceo, pesoMaximo, pesoMedio, finesDeMes, TOLERANCIA_PP, COMISION, REFERENCIA, UNO_N, ARCHIVO };
+  /* [TG14 Grupo C] Función K del catálogo: exportación CSV. Puras; reciben las series ya armadas (las que se ven). */
+  const METRICAS_CSV = ["retorno_total_pct", "cagr_pct", "volatilidad_anual_pct", "sharpe", "max_drawdown_pct", "calmar", "meses_positivos_pct"];
+  /** Columnas del CSV de métricas: serie, tipo y las 7 métricas de la tabla. nombre(clave) y t(clave) los da la página. */
+  function columnasMetricasCSV(nombre, t) {
+    return [{ titulo: t("backtesting.col_serie"), valor: s => nombre(s.clave) }, { titulo: t("backtesting.col_tipo"), valor: s => t("backtesting.tipo_" + s.tipo) }]
+      .concat(METRICAS_CSV.map(k => ({ titulo: t("backtesting.col_" + k), valor: s => s.metricas[k] })));
+  }
+  /** Filas y columnas del CSV de curvas: una fila por fecha y una columna por serie (campo «curva» o «drawdown»). */
+  function tablaCurvasCSV(fechas, S, nombre, t, campo) {
+    const columnas = [{ titulo: t("backtesting.col_fecha"), valor: f => f.fecha }].concat(S.map((s, i) => ({ titulo: nombre(s.clave), valor: f => f.v[i] })));
+    const filas = fechas.map((fecha, k) => ({ fecha, v: S.map(s => s[campo || "curva"][k]) }));
+    return { columnas, filas };
+  }
+
+  const Backtesting = { drawdown, series, verificar, interpretar, rebalanceo, pesoMaximo, pesoMedio, finesDeMes, columnasMetricasCSV, tablaCurvasCSV, TOLERANCIA_PP, COMISION, REFERENCIA, UNO_N, ARCHIVO };
   if (typeof module !== "undefined" && module.exports) module.exports = Backtesting;
   if (typeof document === "undefined") return;
   global.Backtesting = Backtesting;
@@ -212,6 +226,10 @@
       filas: S, claveFila: s => s.clave, orden: { clave: "retorno_total_pct", dir: "desc" },
       claseFila: s => (s.tipo === "cartera" ? "fila-cartera" : "")
     });
+    // [TG14 Grupo C] K-04: exporta lo que se está viendo (D ya trae el recálculo del navegador si lo hubo)
+    const sufijo = (recalc ? "recalculado_" : "") + EIA.modo();
+    $("#exportar-metricas").onclick = () => EIA.ui.descargar("backtesting_metricas_" + sufijo + ".csv", EIA.aCSV(columnasMetricasCSV(nombre, t), S));
+    $("#exportar-curvas").onclick = () => { const c = tablaCurvasCSV(D.c09.fechas, S, nombre, t, "curva"); EIA.ui.descargar("backtesting_curvas_" + sufijo + ".csv", EIA.aCSV(c.columnas, c.filas)); };
     const v = verificar(D.c09), ok = v.filter(x => x.cumple).length;
     $("#verificacion").innerHTML = `<span class="${ok === v.length ? "up" : "dn"}"><span aria-hidden="true">${ok === v.length ? "✓" : "✗"}</span> ${esc(t("backtesting.verif", { ok, n: v.length, tol: EIA.fmt.num(TOLERANCIA_PP, 2), max: EIA.fmt.num(Math.max.apply(null, v.map(x => x.dif)), 4) }))}</span>`;
   }

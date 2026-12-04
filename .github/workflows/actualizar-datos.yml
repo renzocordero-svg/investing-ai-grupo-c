@@ -19,7 +19,6 @@ jobs:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
-      pages: write
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
@@ -74,8 +73,5 @@ jobs:
           git commit -m "data: actualizar publicación real validada"
           git push origin HEAD:main
           echo "cambio=true" >> "$GITHUB_OUTPUT"
-      - name: Reconstruir Pages con los datos publicados
-        if: steps.publicar.outputs.cambio == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      # [TG14 Grupo C] Pages se publica con GitHub Actions: el flujo «Publicar transparencia» se dispara al terminar este
+      # (workflow_run), regenera las misiones, valida el contrato y despliega. Ya no se pide una compilación desde una rama.

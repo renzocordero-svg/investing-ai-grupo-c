@@ -24,9 +24,9 @@ export function listar(carpeta, filtro) {
   return salida.sort();
 }
 
-/** Las 9 páginas del sitio, en el orden de la barra de navegación. */
+/** Las 11 páginas del sitio, en el orden de la barra de navegación ([TG14 Grupo C]: + explicabilidad e historial). */
 export const PAGINAS = ["index.html", "watchlist.html", "trading.html", "leaderboard.html", "clasificacion.html",
-  "regresion.html", "optimizador.html", "portafolios.html", "backtesting.html"];
+  "regresion.html", "optimizador.html", "portafolios.html", "backtesting.html", "explicabilidad.html", "historial.html"];
 
 /** Aplana un diccionario i18n: {"a.b": "texto"}. Los plurales {one, other} quedan como "a.b#one". */
 export function aplanar(obj, prefijo = "", salida = {}) {

@@ -1,0 +1,1465 @@
+{
+ "contrato": "investing-ai-transparencia/1.0",
+ "origen": "TG14 Grupo C · Misión 2",
+ "corte": "2026-11-19",
+ "aviso": "Material educativo. No es asesoría de inversión. Explicar un modelo no demuestra que acierte.",
+ "fichas": [
+  {
+   "id": "volreg_BVN",
+   "nombre": "BVN · volatilidad de las próximas 22 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 9.0367,
+    "ic95": [
+     -9.0947,
+     22.3858
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_22)",
+    "valor": 0.0
+   },
+   "veredicto": "sin señal demostrada (el IC incluye 0)",
+   "version": "3d9178781e4a",
+   "mae": {
+    "persistencia": 0.6882,
+    "modelo": 0.626
+   },
+   "metodo_explicacion": "TreeSHAP exacto (% diario)"
+  },
+  {
+   "id": "volreglin_BVN",
+   "nombre": "BVN · volatilidad de las próximas 22 sesiones (lineal)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 11.7576,
+    "ic95": [
+     -0.3044,
+     20.0911
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_22)",
+    "valor": 0.0
+   },
+   "veredicto": "sin señal demostrada (el IC incluye 0)",
+   "version": "5b856d08da90",
+   "mae": {
+    "persistencia": 0.6882,
+    "modelo": 0.6073
+   },
+   "metodo_explicacion": "SHAP lineal exacto (% diario)"
+  },
+  {
+   "id": "volreg5_BVN",
+   "nombre": "BVN · volatilidad de las próximas 5 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 20.3261,
+    "ic95": [
+     13.3583,
+     27.1155
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_5)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "7f1973e536b7",
+   "mae": {
+    "persistencia": 1.1437,
+    "modelo": 0.9112
+   },
+   "metodo_explicacion": "TreeSHAP exacto (% diario)"
+  },
+  {
+   "id": "volreglin5_BVN",
+   "nombre": "BVN · volatilidad de las próximas 5 sesiones (lineal)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 22.8512,
+    "ic95": [
+     18.762,
+     26.0683
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_5)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "ab6d946baed2",
+   "mae": {
+    "persistencia": 1.1437,
+    "modelo": 0.8824
+   },
+   "metodo_explicacion": "SHAP lineal exacto (% diario)"
+  },
+  {
+   "id": "ret22_BVN",
+   "nombre": "BVN · retorno de las próximas 22 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "R² prueba",
+    "valor": -0.5505
+   },
+   "referencia": {
+    "nombre": "media del entrenamiento",
+    "valor": -0.0672
+   },
+   "veredicto": "sin señal: peor que predecir la media; no se muestran sus razones",
+   "version": "726b3d8f4b6e",
+   "metodo_explicacion": "TreeSHAP exacto (puntos porcentuales); oculto por falta de señal"
+  },
+  {
+   "id": "volreg_AAPL",
+   "nombre": "AAPL · volatilidad de las próximas 22 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 19.2569,
+    "ic95": [
+     2.7854,
+     33.8973
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_22)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "ddf0fcc78cb4",
+   "mae": {
+    "persistencia": 0.5026,
+    "modelo": 0.4058
+   },
+   "metodo_explicacion": "TreeSHAP exacto (% diario)"
+  },
+  {
+   "id": "volreglin_AAPL",
+   "nombre": "AAPL · volatilidad de las próximas 22 sesiones (lineal)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 17.4027,
+    "ic95": [
+     3.6359,
+     30.3165
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_22)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "1571ca132548",
+   "mae": {
+    "persistencia": 0.5026,
+    "modelo": 0.4151
+   },
+   "metodo_explicacion": "SHAP lineal exacto (% diario)"
+  },
+  {
+   "id": "volreg5_AAPL",
+   "nombre": "AAPL · volatilidad de las próximas 5 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 22.0427,
+    "ic95": [
+     14.6551,
+     28.2743
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_5)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "f583c42213d6",
+   "mae": {
+    "persistencia": 0.7579,
+    "modelo": 0.5908
+   },
+   "metodo_explicacion": "TreeSHAP exacto (% diario)"
+  },
+  {
+   "id": "volreglin5_AAPL",
+   "nombre": "AAPL · volatilidad de las próximas 5 sesiones (lineal)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 21.3873,
+    "ic95": [
+     17.6099,
+     25.1786
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_5)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "a2b45bada071",
+   "mae": {
+    "persistencia": 0.7579,
+    "modelo": 0.5958
+   },
+   "metodo_explicacion": "SHAP lineal exacto (% diario)"
+  },
+  {
+   "id": "ret22_AAPL",
+   "nombre": "AAPL · retorno de las próximas 22 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "R² prueba",
+    "valor": -0.1074
+   },
+   "referencia": {
+    "nombre": "media del entrenamiento",
+    "valor": -0.0043
+   },
+   "veredicto": "sin señal: peor que predecir la media; no se muestran sus razones",
+   "version": "dd18c77ebeb5",
+   "metodo_explicacion": "TreeSHAP exacto (puntos porcentuales); oculto por falta de señal"
+  },
+  {
+   "id": "volreg_KO",
+   "nombre": "KO · volatilidad de las próximas 22 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 1.8809,
+    "ic95": [
+     -20.9942,
+     16.6045
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_22)",
+    "valor": 0.0
+   },
+   "veredicto": "sin señal demostrada (el IC incluye 0)",
+   "version": "f774b0349b03",
+   "mae": {
+    "persistencia": 0.2654,
+    "modelo": 0.2604
+   },
+   "metodo_explicacion": "TreeSHAP exacto (% diario)"
+  },
+  {
+   "id": "volreglin_KO",
+   "nombre": "KO · volatilidad de las próximas 22 sesiones (lineal)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 19.4484,
+    "ic95": [
+     5.5192,
+     30.5738
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_22)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "c7bc3918d5d8",
+   "mae": {
+    "persistencia": 0.2654,
+    "modelo": 0.2137
+   },
+   "metodo_explicacion": "SHAP lineal exacto (% diario)"
+  },
+  {
+   "id": "volreg5_KO",
+   "nombre": "KO · volatilidad de las próximas 5 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 21.932,
+    "ic95": [
+     14.269,
+     27.4143
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_5)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "cc8d2feae82b",
+   "mae": {
+    "persistencia": 0.4572,
+    "modelo": 0.357
+   },
+   "metodo_explicacion": "TreeSHAP exacto (% diario)"
+  },
+  {
+   "id": "volreglin5_KO",
+   "nombre": "KO · volatilidad de las próximas 5 sesiones (lineal)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "mejora del MAE % sobre persistencia",
+    "valor": 23.3191,
+    "ic95": [
+     20.1571,
+     26.0216
+    ]
+   },
+   "referencia": {
+    "nombre": "persistencia (vol_5)",
+    "valor": 0.0
+   },
+   "veredicto": "con señal frente a la persistencia (IC sobre 0)",
+   "version": "93b5c4058082",
+   "mae": {
+    "persistencia": 0.4572,
+    "modelo": 0.3506
+   },
+   "metodo_explicacion": "SHAP lineal exacto (% diario)"
+  },
+  {
+   "id": "ret22_KO",
+   "nombre": "KO · retorno de las próximas 22 sesiones (XGBoost)",
+   "familia": "regresion",
+   "metrica": {
+    "nombre": "R² prueba",
+    "valor": -0.1398
+   },
+   "referencia": {
+    "nombre": "media del entrenamiento",
+    "valor": -0.0028
+   },
+   "veredicto": "sin señal: peor que predecir la media; no se muestran sus razones",
+   "version": "94a653e649ed",
+   "metodo_explicacion": "TreeSHAP exacto (puntos porcentuales); oculto por falta de señal"
+  }
+ ],
+ "explicaciones": [
+  {
+   "id": "volreg_BVN",
+   "familia": "regresion",
+   "nombre": "BVN · volatilidad de las próximas 22 sesiones (XGBoost)",
+   "unidades": "% diario",
+   "horizonte": 22,
+   "global": [
+    {
+     "variable": "dist_sma50",
+     "valor": 0.309596
+    },
+    {
+     "variable": "parkinson",
+     "valor": 0.171474
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.16755
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.15666
+    },
+    {
+     "variable": "vix",
+     "valor": 0.080333
+    },
+    {
+     "variable": "vol_5",
+     "valor": 0.041232
+    },
+    {
+     "variable": "ret_22",
+     "valor": 0.036385
+    },
+    {
+     "variable": "rango_22",
+     "valor": 0.032961
+    }
+   ],
+   "locales": [
+    {
+     "activo": "BVN",
+     "fecha": "2026-11-19",
+     "base": 2.761589,
+     "salida": 5.347147,
+     "banda_p10_p90": [
+      4.3928,
+      6.369
+     ],
+     "anual_pct": 84.88,
+     "banda_anual_pct": [
+      69.73,
+      101.1
+     ],
+     "contribuciones": [
+      {
+       "variable": "dist_sma50",
+       "valor": 1.517232
+      },
+      {
+       "variable": "vix",
+       "valor": 0.459144
+      },
+      {
+       "variable": "d_vix",
+       "valor": 0.377077
+      },
+      {
+       "variable": "parkinson",
+       "valor": 0.199949
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.12564
+      },
+      {
+       "variable": "ret_5",
+       "valor": 0.062443
+      },
+      {
+       "variable": "rango_22",
+       "valor": -0.041549
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.033759
+      },
+      {
+       "variable": "ret_22",
+       "valor": -0.029817
+      },
+      {
+       "variable": "ret_1",
+       "valor": -0.021432
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.020796
+      },
+      {
+       "variable": "d_volumen",
+       "valor": -0.008577
+      }
+     ]
+    }
+   ],
+   "nota": "Referencia: persistencia (vol_22). Banda: cuantiles 10 y 90 de los residuos de la prueba. Aditividad: 4.8e-06."
+  },
+  {
+   "id": "volreglin_BVN",
+   "familia": "regresion",
+   "nombre": "BVN · volatilidad de las próximas 22 sesiones (lineal)",
+   "unidades": "% diario",
+   "horizonte": 22,
+   "global": [
+    {
+     "variable": "vol_22",
+     "valor": 0.211594
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.133361
+    },
+    {
+     "variable": "vol_5",
+     "valor": 0.107142
+    }
+   ],
+   "locales": [
+    {
+     "activo": "BVN",
+     "fecha": "2026-11-19",
+     "base": 2.761447,
+     "salida": 2.89099,
+     "contribuciones": [
+      {
+       "variable": "vol_22",
+       "valor": 0.188039
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.047765
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.010732
+      }
+     ]
+    }
+   ],
+   "nota": "Modelo lineal con vol_5, vol_22 y vol_66 escaladas. Aditividad: 0.0e+00."
+  },
+  {
+   "id": "volreg5_BVN",
+   "familia": "regresion",
+   "nombre": "BVN · volatilidad de las próximas 5 sesiones (XGBoost)",
+   "unidades": "% diario",
+   "horizonte": 5,
+   "global": [
+    {
+     "variable": "vol_66",
+     "valor": 0.229678
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.177193
+    },
+    {
+     "variable": "vix",
+     "valor": 0.1169
+    },
+    {
+     "variable": "parkinson",
+     "valor": 0.111968
+    },
+    {
+     "variable": "dist_sma50",
+     "valor": 0.092629
+    },
+    {
+     "variable": "ret_5",
+     "valor": 0.0732
+    },
+    {
+     "variable": "ret_22",
+     "valor": 0.05246
+    },
+    {
+     "variable": "vol_5",
+     "valor": 0.051515
+    }
+   ],
+   "locales": [
+    {
+     "activo": "BVN",
+     "fecha": "2026-11-19",
+     "base": 2.59688,
+     "salida": 5.809744,
+     "banda_p10_p90": [
+      4.5594,
+      7.2641
+     ],
+     "anual_pct": 92.23,
+     "banda_anual_pct": [
+      72.38,
+      115.31
+     ],
+     "contribuciones": [
+      {
+       "variable": "dist_sma50",
+       "valor": 1.001527
+      },
+      {
+       "variable": "ret_5",
+       "valor": 0.740789
+      },
+      {
+       "variable": "ret_22",
+       "valor": 0.398
+      },
+      {
+       "variable": "d_vix",
+       "valor": 0.34931
+      },
+      {
+       "variable": "vix",
+       "valor": 0.337133
+      },
+      {
+       "variable": "rango_22",
+       "valor": 0.219654
+      },
+      {
+       "variable": "parkinson",
+       "valor": 0.142763
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.127893
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.052174
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.033586
+      },
+      {
+       "variable": "ret_1",
+       "valor": -0.033434
+      },
+      {
+       "variable": "d_volumen",
+       "valor": 0.014988
+      }
+     ]
+    }
+   ],
+   "nota": "Referencia: persistencia (vol_5). Banda: cuantiles 10 y 90 de los residuos de la prueba. Aditividad: 4.3e-06."
+  },
+  {
+   "id": "volreglin5_BVN",
+   "familia": "regresion",
+   "nombre": "BVN · volatilidad de las próximas 5 sesiones (lineal)",
+   "unidades": "% diario",
+   "horizonte": 5,
+   "global": [
+    {
+     "variable": "vol_5",
+     "valor": 0.226906
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.187072
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.160683
+    }
+   ],
+   "locales": [
+    {
+     "activo": "BVN",
+     "fecha": "2026-11-19",
+     "base": 2.595809,
+     "salida": 2.64797,
+     "contribuciones": [
+      {
+       "variable": "vol_22",
+       "valor": 0.166248
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.101157
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.01293
+      }
+     ]
+    }
+   ],
+   "nota": "Modelo lineal con vol_5, vol_22 y vol_66 escaladas. Aditividad: 0.0e+00."
+  },
+  {
+   "id": "ret22_BVN",
+   "familia": "regresion",
+   "nombre": "BVN · retorno de las próximas 22 sesiones",
+   "unidades": "% en 22 sesiones",
+   "se_muestra": false,
+   "global": [],
+   "locales": [
+    {
+     "activo": "BVN",
+     "fecha": "2026-11-19",
+     "base": -0.189964,
+     "salida": -2.187767,
+     "contribuciones": [
+      {
+       "variable": "ret_5",
+       "valor": 3.729825
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": -3.085413
+      },
+      {
+       "variable": "d_vix",
+       "valor": -2.50267
+      },
+      {
+       "variable": "ret_22",
+       "valor": -1.259377
+      },
+      {
+       "variable": "vix",
+       "valor": 1.232226
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.770806
+      },
+      {
+       "variable": "vol_5",
+       "valor": 0.729603
+      },
+      {
+       "variable": "parkinson",
+       "valor": -0.681066
+      },
+      {
+       "variable": "ret_1",
+       "valor": 0.390183
+      },
+      {
+       "variable": "rango_22",
+       "valor": 0.304946
+      },
+      {
+       "variable": "vol_22",
+       "valor": -0.182394
+      },
+      {
+       "variable": "d_volumen",
+       "valor": 0.097141
+      }
+     ]
+    }
+   ],
+   "nota": "R² -0.55 frente a -0.067 de la media: SHAP reparte una predicción sin valor; la interfaz no muestra estas razones."
+  },
+  {
+   "id": "volreg_AAPL",
+   "familia": "regresion",
+   "nombre": "AAPL · volatilidad de las próximas 22 sesiones (XGBoost)",
+   "unidades": "% diario",
+   "horizonte": 22,
+   "global": [
+    {
+     "variable": "vol_22",
+     "valor": 0.13731
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.087084
+    },
+    {
+     "variable": "parkinson",
+     "valor": 0.076523
+    },
+    {
+     "variable": "vix",
+     "valor": 0.066449
+    },
+    {
+     "variable": "dist_sma50",
+     "valor": 0.052519
+    },
+    {
+     "variable": "rango_22",
+     "valor": 0.039963
+    },
+    {
+     "variable": "ret_5",
+     "valor": 0.031395
+    },
+    {
+     "variable": "ret_1",
+     "valor": 0.027408
+    }
+   ],
+   "locales": [
+    {
+     "activo": "AAPL",
+     "fecha": "2026-11-19",
+     "base": 1.632328,
+     "salida": 1.569989,
+     "banda_p10_p90": [
+      0.948,
+      2.0811
+     ],
+     "anual_pct": 24.92,
+     "banda_anual_pct": [
+      15.05,
+      33.04
+     ],
+     "contribuciones": [
+      {
+       "variable": "vix",
+       "valor": 0.263618
+      },
+      {
+       "variable": "vol_22",
+       "valor": -0.105595
+      },
+      {
+       "variable": "parkinson",
+       "valor": -0.072454
+      },
+      {
+       "variable": "d_vix",
+       "valor": -0.047595
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": -0.047234
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.032309
+      },
+      {
+       "variable": "rango_22",
+       "valor": -0.031147
+      },
+      {
+       "variable": "vol_66",
+       "valor": 0.012325
+      },
+      {
+       "variable": "d_volumen",
+       "valor": -0.005937
+      },
+      {
+       "variable": "ret_22",
+       "valor": 0.002508
+      },
+      {
+       "variable": "ret_5",
+       "valor": 0.002187
+      },
+      {
+       "variable": "ret_1",
+       "valor": -0.000704
+      }
+     ]
+    }
+   ],
+   "nota": "Referencia: persistencia (vol_22). Banda: cuantiles 10 y 90 de los residuos de la prueba. Aditividad: 3.8e-06."
+  },
+  {
+   "id": "volreglin_AAPL",
+   "familia": "regresion",
+   "nombre": "AAPL · volatilidad de las próximas 22 sesiones (lineal)",
+   "unidades": "% diario",
+   "horizonte": 22,
+   "global": [
+    {
+     "variable": "vol_5",
+     "valor": 0.124955
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.114384
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.000947
+    }
+   ],
+   "locales": [
+    {
+     "activo": "AAPL",
+     "fecha": "2026-11-19",
+     "base": 1.632628,
+     "salida": 1.472615,
+     "contribuciones": [
+      {
+       "variable": "vol_5",
+       "valor": -0.170112
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.009422
+      },
+      {
+       "variable": "vol_66",
+       "valor": 0.000676
+      }
+     ]
+    }
+   ],
+   "nota": "Modelo lineal con vol_5, vol_22 y vol_66 escaladas. Aditividad: 0.0e+00."
+  },
+  {
+   "id": "volreg5_AAPL",
+   "familia": "regresion",
+   "nombre": "AAPL · volatilidad de las próximas 5 sesiones (XGBoost)",
+   "unidades": "% diario",
+   "horizonte": 5,
+   "global": [
+    {
+     "variable": "parkinson",
+     "valor": 0.158113
+    },
+    {
+     "variable": "vix",
+     "valor": 0.109133
+    },
+    {
+     "variable": "dist_sma50",
+     "valor": 0.081112
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.060636
+    },
+    {
+     "variable": "d_volumen",
+     "valor": 0.052951
+    },
+    {
+     "variable": "rango_22",
+     "valor": 0.046929
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.033865
+    },
+    {
+     "variable": "ret_22",
+     "valor": 0.028561
+    }
+   ],
+   "locales": [
+    {
+     "activo": "AAPL",
+     "fecha": "2026-11-19",
+     "base": 1.512109,
+     "salida": 1.711514,
+     "banda_p10_p90": [
+      0.8374,
+      2.488
+     ],
+     "anual_pct": 27.17,
+     "banda_anual_pct": [
+      13.29,
+      39.5
+     ],
+     "contribuciones": [
+      {
+       "variable": "d_vix",
+       "valor": 0.308906
+      },
+      {
+       "variable": "vix",
+       "valor": 0.247536
+      },
+      {
+       "variable": "parkinson",
+       "valor": -0.099422
+      },
+      {
+       "variable": "vol_22",
+       "valor": -0.089846
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": -0.060528
+      },
+      {
+       "variable": "d_volumen",
+       "valor": -0.040384
+      },
+      {
+       "variable": "rango_22",
+       "valor": -0.031432
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.027796
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.013501
+      },
+      {
+       "variable": "ret_1",
+       "valor": 0.012375
+      },
+      {
+       "variable": "ret_22",
+       "valor": -0.00995
+      },
+      {
+       "variable": "ret_5",
+       "valor": 0.003447
+      }
+     ]
+    }
+   ],
+   "nota": "Referencia: persistencia (vol_5). Banda: cuantiles 10 y 90 de los residuos de la prueba. Aditividad: 2.9e-06."
+  },
+  {
+   "id": "volreglin5_AAPL",
+   "familia": "regresion",
+   "nombre": "AAPL · volatilidad de las próximas 5 sesiones (lineal)",
+   "unidades": "% diario",
+   "horizonte": 5,
+   "global": [
+    {
+     "variable": "vol_5",
+     "valor": 0.189448
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.126081
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.028284
+    }
+   ],
+   "locales": [
+    {
+     "activo": "AAPL",
+     "fecha": "2026-11-19",
+     "base": 1.511423,
+     "salida": 1.243693,
+     "contribuciones": [
+      {
+       "variable": "vol_5",
+       "valor": -0.257911
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.020205
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.010386
+      }
+     ]
+    }
+   ],
+   "nota": "Modelo lineal con vol_5, vol_22 y vol_66 escaladas. Aditividad: 0.0e+00."
+  },
+  {
+   "id": "ret22_AAPL",
+   "familia": "regresion",
+   "nombre": "AAPL · retorno de las próximas 22 sesiones",
+   "unidades": "% en 22 sesiones",
+   "se_muestra": false,
+   "global": [],
+   "locales": [
+    {
+     "activo": "AAPL",
+     "fecha": "2026-11-19",
+     "base": 2.513693,
+     "salida": 3.484385,
+     "contribuciones": [
+      {
+       "variable": "vix",
+       "valor": 5.707945
+      },
+      {
+       "variable": "d_vix",
+       "valor": -2.800804
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": -1.124015
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.591827
+      },
+      {
+       "variable": "d_volumen",
+       "valor": -0.341665
+      },
+      {
+       "variable": "vol_5",
+       "valor": 0.320114
+      },
+      {
+       "variable": "parkinson",
+       "valor": -0.245505
+      },
+      {
+       "variable": "ret_22",
+       "valor": 0.188273
+      },
+      {
+       "variable": "ret_5",
+       "valor": -0.130366
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.037095
+      },
+      {
+       "variable": "ret_1",
+       "valor": -0.028407
+      },
+      {
+       "variable": "rango_22",
+       "valor": -0.020146
+      }
+     ]
+    }
+   ],
+   "nota": "R² -0.11 frente a -0.004 de la media: SHAP reparte una predicción sin valor; la interfaz no muestra estas razones."
+  },
+  {
+   "id": "volreg_KO",
+   "familia": "regresion",
+   "nombre": "KO · volatilidad de las próximas 22 sesiones (XGBoost)",
+   "unidades": "% diario",
+   "horizonte": 22,
+   "global": [
+    {
+     "variable": "dist_sma50",
+     "valor": 0.09258
+    },
+    {
+     "variable": "vix",
+     "valor": 0.071914
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.055487
+    },
+    {
+     "variable": "parkinson",
+     "valor": 0.030422
+    },
+    {
+     "variable": "d_vix",
+     "valor": 0.019895
+    },
+    {
+     "variable": "ret_5",
+     "valor": 0.017564
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.010868
+    },
+    {
+     "variable": "vol_5",
+     "valor": 0.005638
+    }
+   ],
+   "locales": [
+    {
+     "activo": "KO",
+     "fecha": "2026-11-19",
+     "base": 0.971972,
+     "salida": 1.739933,
+     "banda_p10_p90": [
+      1.3792,
+      2.1837
+     ],
+     "anual_pct": 27.62,
+     "banda_anual_pct": [
+      21.89,
+      34.66
+     ],
+     "contribuciones": [
+      {
+       "variable": "vix",
+       "valor": 0.330958
+      },
+      {
+       "variable": "d_vix",
+       "valor": 0.230311
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": 0.089221
+      },
+      {
+       "variable": "vol_66",
+       "valor": 0.059693
+      },
+      {
+       "variable": "rango_22",
+       "valor": 0.030313
+      },
+      {
+       "variable": "parkinson",
+       "valor": -0.029905
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.026946
+      },
+      {
+       "variable": "ret_5",
+       "valor": 0.020654
+      },
+      {
+       "variable": "ret_1",
+       "valor": 0.018857
+      },
+      {
+       "variable": "ret_22",
+       "valor": -0.009168
+      },
+      {
+       "variable": "d_volumen",
+       "valor": 0.001668
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.001587
+      }
+     ]
+    }
+   ],
+   "nota": "Referencia: persistencia (vol_22). Banda: cuantiles 10 y 90 de los residuos de la prueba. Aditividad: 2.4e-06."
+  },
+  {
+   "id": "volreglin_KO",
+   "familia": "regresion",
+   "nombre": "KO · volatilidad de las próximas 22 sesiones (lineal)",
+   "unidades": "% diario",
+   "horizonte": 22,
+   "global": [
+    {
+     "variable": "vol_5",
+     "valor": 0.08898
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.048154
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.015318
+    }
+   ],
+   "locales": [
+    {
+     "activo": "KO",
+     "fecha": "2026-11-19",
+     "base": 0.972116,
+     "salida": 1.158701,
+     "contribuciones": [
+      {
+       "variable": "vol_5",
+       "valor": 0.140313
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.023646
+      },
+      {
+       "variable": "vol_66",
+       "valor": 0.022625
+      }
+     ]
+    }
+   ],
+   "nota": "Modelo lineal con vol_5, vol_22 y vol_66 escaladas. Aditividad: 0.0e+00."
+  },
+  {
+   "id": "volreg5_KO",
+   "familia": "regresion",
+   "nombre": "KO · volatilidad de las próximas 5 sesiones (XGBoost)",
+   "unidades": "% diario",
+   "horizonte": 5,
+   "global": [
+    {
+     "variable": "vix",
+     "valor": 0.094079
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.054601
+    },
+    {
+     "variable": "dist_sma50",
+     "valor": 0.049912
+    },
+    {
+     "variable": "d_vix",
+     "valor": 0.038295
+    },
+    {
+     "variable": "parkinson",
+     "valor": 0.033824
+    },
+    {
+     "variable": "rango_22",
+     "valor": 0.031509
+    },
+    {
+     "variable": "vol_5",
+     "valor": 0.025384
+    },
+    {
+     "variable": "ret_5",
+     "valor": 0.022165
+    }
+   ],
+   "locales": [
+    {
+     "activo": "KO",
+     "fecha": "2026-11-19",
+     "base": 0.896912,
+     "salida": 1.725541,
+     "banda_p10_p90": [
+      1.2426,
+      2.3139
+     ],
+     "anual_pct": 27.39,
+     "banda_anual_pct": [
+      19.73,
+      36.73
+     ],
+     "contribuciones": [
+      {
+       "variable": "vix",
+       "valor": 0.41936
+      },
+      {
+       "variable": "d_vix",
+       "valor": 0.200179
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": 0.131579
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.055199
+      },
+      {
+       "variable": "rango_22",
+       "valor": 0.047247
+      },
+      {
+       "variable": "vol_66",
+       "valor": 0.044941
+      },
+      {
+       "variable": "ret_5",
+       "valor": 0.040609
+      },
+      {
+       "variable": "ret_1",
+       "valor": 0.031136
+      },
+      {
+       "variable": "vol_22",
+       "valor": -0.022172
+      },
+      {
+       "variable": "parkinson",
+       "valor": -0.004547
+      },
+      {
+       "variable": "d_volumen",
+       "valor": -0.002726
+      },
+      {
+       "variable": "ret_22",
+       "valor": -0.00178
+      }
+     ]
+    }
+   ],
+   "nota": "Referencia: persistencia (vol_5). Banda: cuantiles 10 y 90 de los residuos de la prueba. Aditividad: 1.7e-06."
+  },
+  {
+   "id": "volreglin5_KO",
+   "familia": "regresion",
+   "nombre": "KO · volatilidad de las próximas 5 sesiones (lineal)",
+   "unidades": "% diario",
+   "horizonte": 5,
+   "global": [
+    {
+     "variable": "vol_5",
+     "valor": 0.113048
+    },
+    {
+     "variable": "vol_22",
+     "valor": 0.048512
+    },
+    {
+     "variable": "vol_66",
+     "valor": 0.038582
+    }
+   ],
+   "locales": [
+    {
+     "activo": "KO",
+     "fecha": "2026-11-19",
+     "base": 0.896509,
+     "salida": 1.16779,
+     "contribuciones": [
+      {
+       "variable": "vol_5",
+       "valor": 0.178267
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.074886
+      },
+      {
+       "variable": "vol_66",
+       "valor": 0.018128
+      }
+     ]
+    }
+   ],
+   "nota": "Modelo lineal con vol_5, vol_22 y vol_66 escaladas. Aditividad: 0.0e+00."
+  },
+  {
+   "id": "ret22_KO",
+   "familia": "regresion",
+   "nombre": "KO · retorno de las próximas 22 sesiones",
+   "unidades": "% en 22 sesiones",
+   "se_muestra": false,
+   "global": [],
+   "locales": [
+    {
+     "activo": "KO",
+     "fecha": "2026-11-19",
+     "base": 0.929395,
+     "salida": -1.969496,
+     "contribuciones": [
+      {
+       "variable": "d_vix",
+       "valor": -1.840203
+      },
+      {
+       "variable": "dist_sma50",
+       "valor": -1.821565
+      },
+      {
+       "variable": "vix",
+       "valor": 0.645124
+      },
+      {
+       "variable": "ret_22",
+       "valor": 0.472689
+      },
+      {
+       "variable": "vol_66",
+       "valor": -0.349277
+      },
+      {
+       "variable": "rango_22",
+       "valor": -0.264815
+      },
+      {
+       "variable": "vol_22",
+       "valor": 0.197286
+      },
+      {
+       "variable": "ret_1",
+       "valor": -0.168464
+      },
+      {
+       "variable": "parkinson",
+       "valor": 0.160745
+      },
+      {
+       "variable": "d_volumen",
+       "valor": 0.157881
+      },
+      {
+       "variable": "ret_5",
+       "valor": -0.063072
+      },
+      {
+       "variable": "vol_5",
+       "valor": -0.025221
+      }
+     ]
+    }
+   ],
+   "nota": "R² -0.14 frente a -0.003 de la media: SHAP reparte una predicción sin valor; la interfaz no muestra estas razones."
+  }
+ ]
+}

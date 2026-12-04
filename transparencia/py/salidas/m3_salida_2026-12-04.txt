@@ -1,0 +1,103 @@
+Ejecución: 2026-12-04 14:58 | Python 3.10.20
+Datos: BAP desde el CSV de respaldo 26.11.26.BAP_OHLCV_ajustado_respaldo_2010-01-04_2026-11-19.csv
+Datos: CSV del curso (cierre del 19-nov-2026)
+Datos: CSV del curso (cierre del 19-nov-2026)
+
+=== Tope 20% por activo ===
+      peso %  retorno pp  riesgo pp  Shapley Sharpe  Shapley menor vol    p5 %   p95 %
+BAP   20.000       8.668      3.868           0.471              4.918   2.075  20.000
+JPM   20.000       5.963      3.079           0.348              6.137   0.000  20.000
+KO    20.000       4.314      1.141           0.390              8.426  16.126  20.000
+XOM   19.488       4.016      2.243           0.273              6.951   0.000  20.000
+AAPL  11.119       2.710      1.475           0.227              5.486   0.000  20.000
+BVN    4.859       2.022      1.036           0.149              0.514   0.000  20.000
+B      4.198       1.471      0.766           0.125              1.547   0.000  20.000
+FSM    0.336       0.144      0.074           0.067             -1.710   0.000  14.470
+SCCO   0.000       0.000      0.000           0.082              0.527   0.000  13.464
+BHP    0.000       0.000      0.000          -0.017              3.670   0.000  12.728
+PFE    0.000       0.000      0.000           0.026              6.524   0.000  20.000
+Sharpe 2.1421 | Σ Shapley 2.1421 = v(todos) 2.1421 | Σ riesgo 13.6813 = volatilidad 13.6813
+Juego de menor volatilidad: σ_ref 55.56 % | v(todos) = 42.988 pp | σ mínima alcanzable 12.57 % | Spearman entre rankings de Shapley: 0.464
+      cartera  Sharpe en la estimación  Sharpe fuera
+Máximo Sharpe                   1.2158        0.8645
+          1/N                   0.6984        1.0584
+
+=== Tope 30% por activo ===
+      peso %  retorno pp  riesgo pp  Shapley Sharpe  Shapley menor vol   p5 %   p95 %
+KO    30.000       6.470      2.332           0.433              8.555  8.368  30.000
+BAP   23.085      10.005      4.694           0.492              4.765  0.000  30.000
+JPM   16.999       5.068      2.422           0.341              5.913  0.000  30.000
+XOM   14.884       3.067      1.504           0.258              6.712  0.000  30.000
+AAPL   7.916       1.929      0.934           0.207              5.199  0.000  27.000
+BVN    3.836       1.596      0.750           0.152              0.850  0.000  19.721
+B      2.821       0.989      0.468           0.130              1.772  0.000  18.228
+FSM    0.458       0.196      0.092           0.084             -1.074  0.000  13.364
+BHP    0.000       0.000      0.000           0.007              3.690  0.000   5.983
+PFE    0.000       0.000      0.000           0.023              6.191  0.000  15.359
+SCCO   0.000       0.000      0.000           0.094              0.892  0.000  11.364
+Sharpe 2.2219 | Σ Shapley 2.2219 = v(todos) 2.2219 | Σ riesgo 13.1964 = volatilidad 13.1964
+Juego de menor volatilidad: σ_ref 55.56 % | v(todos) = 43.466 pp | σ mínima alcanzable 12.09 % | Spearman entre rankings de Shapley: 0.464
+      cartera  Sharpe en la estimación  Sharpe fuera
+Máximo Sharpe                   1.3097        0.8699
+          1/N                   0.6984        1.0584
+
+=== Tope 40% por activo ===
+      peso %  retorno pp  riesgo pp  Shapley Sharpe  Shapley menor vol   p5 %   p95 %
+KO    38.375       8.277      3.692           0.463              8.779  6.173  40.000
+BAP   21.427       9.287      4.142           0.495              4.631  0.000  40.000
+JPM   15.563       4.640      2.070           0.336              5.773  0.000  35.078
+XOM   11.950       2.462      1.098           0.235              6.479  0.000  30.909
+AAPL   6.094       1.485      0.662           0.192              4.999  0.000  26.239
+BVN    3.987       1.659      0.740           0.154              1.053  0.000  18.906
+B      1.916       0.671      0.299           0.131              1.891  0.000  17.100
+FSM    0.688       0.295      0.131           0.093             -0.673  0.000  11.960
+SCCO   0.000       0.000      0.000           0.100              1.100  0.000  11.297
+BHP    0.000       0.000      0.000           0.021              3.666  0.000   5.438
+PFE    0.000       0.000      0.000           0.023              5.938  0.000  14.201
+Sharpe 2.2420 | Σ Shapley 2.2420 = v(todos) 2.2420 | Σ riesgo 12.8349 = volatilidad 12.8349
+Juego de menor volatilidad: σ_ref 55.56 % | v(todos) = 43.637 pp | σ mínima alcanzable 11.92 % | Spearman entre rankings de Shapley: 0.464
+      cartera  Sharpe en la estimación  Sharpe fuera
+Máximo Sharpe                   1.3560        0.8770
+          1/N                   0.6984        1.0584
+
+=== Comparación entre topes (peso %, riesgo pp, Shapley Sharpe) ===
+        20 %                             30 %                             40 %                         
+      peso % riesgo pp Shapley Sharpe  peso % riesgo pp Shapley Sharpe  peso % riesgo pp Shapley Sharpe
+BVN    4.859     1.036          0.149   3.836     0.750          0.152   3.987     0.740          0.154
+FSM    0.336     0.074          0.067   0.458     0.092          0.084   0.688     0.131          0.093
+SCCO   0.000     0.000          0.082   0.000     0.000          0.094   0.000     0.000          0.100
+BHP    0.000     0.000         -0.017   0.000     0.000          0.007   0.000     0.000          0.021
+B      4.198     0.766          0.125   2.821     0.468          0.130   1.916     0.299          0.131
+AAPL  11.119     1.475          0.227   7.916     0.934          0.207   6.094     0.662          0.192
+JPM   20.000     3.079          0.348  16.999     2.422          0.341  15.563     2.070          0.336
+XOM   19.488     2.243          0.273  14.884     1.504          0.258  11.950     1.098          0.235
+KO    20.000     1.141          0.390  30.000     2.332          0.433  38.375     3.692          0.463
+PFE    0.000     0.000          0.026   0.000     0.000          0.023   0.000     0.000          0.023
+BAP   20.000     3.868          0.471  23.085     4.694          0.492  21.427     4.142          0.495
+
+=== Rankings de Shapley: Sharpe frente a menor volatilidad (1 = mayor aporte) ===
+      Sharpe 20  Sharpe 30  Sharpe 40  MenorVol 20  MenorVol 30  MenorVol 40
+BVN           6          6          6           10           10           10
+FSM           9          9          9           11           11           11
+SCCO          8          8          8            9            9            9
+BHP          11         11         11            7            7            7
+B             7          7          7            8            8            8
+AAPL          5          5          5            5            5            5
+JPM           3          3          3            4            4            4
+XOM           4          4          4            2            2            2
+KO            2          2          2            1            1            1
+PFE          10         10         10            3            3            3
+BAP           1          1          1            6            6            6
+
+=== Prueba fuera de muestra de μ alternativos (tope 30 %, prueba desde 2022-05-09 ) ===
+                         cartera  Sharpe fuera
+     μ histórico (máximo Sharpe)        0.8699
+μ tipo CAPM (β × retorno de SPY)        1.1826
+    μ 50 % histórico + 50 % CAPM        0.9425
+         Mínima varianza (sin μ)        0.8037
+                             1/N        1.0584
+Escrito: m3_optimizacion.json
+
+real	0m31.904s
+user	0m31.673s
+sys	0m0.052s

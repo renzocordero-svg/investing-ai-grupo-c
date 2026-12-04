@@ -1,0 +1,9 @@
+Ejecución de control con los scripts ORIGINALES del docente y sus activos por defecto: 2026-12-04 15:13
+Datos: CSV del curso (cierre del 19-nov-2026)
+activo  tasa base   AUC  IC inf  IC sup  P hoy         top-3 SHAP hoy  R2 LIME       razones estables
+   QQQ      0.461 0.774   0.679   0.864  0.917 vix, parkinson, vol_66    0.799 vix, parkinson, vol_66
+   BVN      0.260 0.744   0.554   0.861  0.740 dist_sma50, d_vix, vix    0.219                      —
+  SCCO      0.688 0.607   0.488   0.708  0.918 vix, parkinson, vol_22    0.674            vix, vol_22
+  AAPL      0.252 0.739   0.596   0.831  0.345   vix, vol_5, rango_22    0.362                      —
+   JPM      0.350 0.655   0.533   0.766  0.528    vix, vol_66, vol_22    0.615    vol_66, vix, vol_22
+Escrito: m1_clasificacion.json

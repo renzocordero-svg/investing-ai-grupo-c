@@ -1,0 +1,25 @@
+Ejecución: 2026-12-04 14:58 | Python 3.10.20
+Datos: CSV del curso (cierre del 19-nov-2026)
+  BVN listo
+  AAPL listo
+  KO listo
+activo     H  MAE persist.  MAE lineal  MAE XGB  mejora lin %  IC inf  IC sup  mejora XGB %  IC inf   IC sup   R2 XGB  vol. hoy % anual banda p10–p90 anual            top-3 SHAP hoy
+   BVN    22         0.688       0.607    0.626        11.758  -0.304  20.091         9.037   -9.095   22.386  -0.127            84.883          69.7–101.1    dist_sma50, vix, d_vix
+   BVN     5         1.144       0.882    0.911        22.851  18.762  26.068        20.326   13.358   27.116  -0.080            92.227          72.4–115.3 dist_sma50, ret_5, ret_22
+   BVN ret22           NaN         NaN      NaN           NaN     NaN     NaN           NaN      NaN      NaN  -0.550               NaN     R² media -0.067                          
+  AAPL    22         0.503       0.415    0.406        17.403   3.636  30.316        19.257    2.785   33.897   0.207            24.923           15.0–33.0    vix, vol_22, parkinson
+  AAPL     5         0.758       0.596    0.591        21.387  17.610  25.179        22.043   14.655   28.274   0.229            27.169           13.3–39.5     d_vix, vix, parkinson
+  AAPL ret22           NaN         NaN      NaN           NaN     NaN     NaN           NaN      NaN      NaN  -0.107               NaN     R² media -0.004                          
+    KO    22         0.265       0.214    0.260        19.448   5.519  30.574         1.881  -20.994   16.604  -0.405            27.621           21.9–34.7    vix, d_vix, dist_sma50
+    KO     5         0.457       0.351    0.357        23.319  20.157  26.022        21.932   14.269   27.414  -0.077            27.392           19.7–36.7    vix, d_vix, dist_sma50
+    KO ret22           NaN         NaN      NaN           NaN     NaN     NaN           NaN      NaN      NaN  -0.140               NaN     R² media -0.003                          
+
+Comparación del top-3 global (|SHAP| medio en la prueba): XGBoost frente al lineal con SHAP lineal
+activo  H                 top-3 XGBoost          top-3 lineal  coinciden
+   BVN 22 dist_sma50, parkinson, vol_66 vol_22, vol_66, vol_5          1
+   BVN  5           vol_66, vol_22, vix vol_5, vol_22, vol_66          2
+  AAPL 22     vol_22, vol_66, parkinson vol_5, vol_22, vol_66          2
+  AAPL  5    parkinson, vix, dist_sma50 vol_5, vol_22, vol_66          0
+    KO 22       dist_sma50, vix, vol_66 vol_5, vol_66, vol_22          1
+    KO  5       vix, vol_66, dist_sma50 vol_5, vol_22, vol_66          1
+Escrito: m2_regresion.json

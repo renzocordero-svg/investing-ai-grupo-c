@@ -1,0 +1,6 @@
+Ejecución de control con los scripts ORIGINALES del docente y sus activos por defecto: 2026-12-04 15:13
+Datos: CSV del curso (cierre del 19-nov-2026)
+Monitoreo QQQ: 0 variables en alarma | último trimestre etiquetado 2026Q3 (habilidad 0.012) | ESTADO VERDE
+Degradaciones sin ninguna alarma: ['2024Q2', '2024Q4', '2025Q4']
+Auditoría: 10 predicciones reproducidas: SÍ
+Escrito: investing_ai_transparencia.json

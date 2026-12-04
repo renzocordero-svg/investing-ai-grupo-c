@@ -1,0 +1,8 @@
+# Entorno del TG14 (Grupo C): mismas versiones de referencia de la especificación (Python 3.10)
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.3.1
+xgboost==3.2.0
+lime==0.2.0.1
+joblib==1.3.2

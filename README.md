@@ -6,13 +6,13 @@
 
 Proyecto del curso **Interacción Humano-Computador (IHC 2026-II)** · Facultad de Ingeniería de Sistemas e Informática, **UNMSM** · **Equipo A**
 
-[![Sitio en GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://mbaernestocr-tech.github.io/ernesto-investing-ai-equipo-a/)
-[![QA](https://github.com/mbaernestocr-tech/ernesto-investing-ai-equipo-a/actions/workflows/qa.yml/badge.svg)](https://github.com/mbaernestocr-tech/ernesto-investing-ai-equipo-a/actions/workflows/qa.yml)
+[![Sitio en GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://renzocordero-svg.github.io/investing-ai-grupo-c/)
+[![QA](https://github.com/renzocordero-svg/investing-ai-grupo-c/actions/workflows/qa.yml/badge.svg)](https://github.com/renzocordero-svg/investing-ai-grupo-c/actions/workflows/qa.yml)
 [![WCAG 2.2 AA](https://img.shields.io/badge/accesibilidad-WCAG%202.2%20AA-005a9c)](#accesibilidad)
 [![i18n](https://img.shields.io/badge/idiomas-ES--PE%20%7C%20EN--US-6f42c1)](#características)
 [![Licencia](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
 
-**[Abrir el sitio](https://mbaernestocr-tech.github.io/ernesto-investing-ai-equipo-a/)**
+**[Abrir el sitio](https://renzocordero-svg.github.io/investing-ai-grupo-c/)**
 
 </div>
 
@@ -21,7 +21,11 @@ Proyecto del curso **Interacción Humano-Computador (IHC 2026-II)** · Facultad 
 
 
 > [!NOTE]
-> **Copia propia con historial completo.** Este repositorio es una copia de [JosMart04/EquipoA_ErnestoInvestingAI](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI) (trabajo del Equipo A, IHC 2026-II, UNMSM), publicada bajo la misma licencia CC BY 4.0 con atribución al equipo original y al material base de Ernesto D. Cancho-Rodríguez. La evaluación de qué es real y qué es simulado está en la carpeta de informes del curso (Tema 13).
+> **TG14 · Grupo C (Minería de Datos, FISI-UNMSM, 2026-II).** Esta copia parte del repositorio del curso [mbaernestocr-tech/ernesto-investing-ai-equipo-a](https://github.com/mbaernestocr-tech/ernesto-investing-ai-equipo-a), que a su vez copia el trabajo del Equipo A de IHC 2026-II ([JosMart04/EquipoA_ErnestoInvestingAI](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI)) sobre el material base de Ernesto D. Cancho-Rodríguez. Se conserva la licencia CC BY 4.0 y la atribución; se subieron los archivos sin el historial de commits de la base.
+>
+> El Grupo C agregó la **capa de transparencia** del Tema 14: la página [Explicabilidad](explicabilidad.html), el [Historial de predicciones](historial.html), la exportación CSV en Backtesting y el flujo `publicar-transparencia.yml`. Todo lo nuevo está descrito en [`transparencia/README.md`](transparencia/README.md).
+>
+> Integrantes: Macchiavello Perez, Giuliano · Palacios Cherre, Marcelo Fabian · Saire Tello, Fernando Jose · Garcia Lescano, Leonidas · Segovia Valencia, Jim Bryan Jordan · Chavez Cerna, Joshua Nicolas · Morales Usca, Andres Fernando · Malca Agüero, Sebastián Matías · Cordero Alfaro, Renzo Pedro · Luque Mestanza, Jorge Alonso.
 
 ---
 

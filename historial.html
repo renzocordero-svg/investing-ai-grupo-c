@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="historial.titulo_pagina">Historial de predicciones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
+<body data-page="historial"><main>
+<h1 data-i18n="historial.titulo">Historial de predicciones</h1>
+<p class="sub" data-i18n="historial.sub">Cada predicción registrada, con su modelo, su versión, sus razones y una huella que permite comprobar que nadie la cambió.</p>
+<!-- El aviso lo inserta js/common.js aquí -->
+<section class="card" id="integridad" aria-live="polite"></section>
+
+<section class="card" aria-labelledby="h-filtros-hist">
+  <h2 id="h-filtros-hist" data-i18n="historial.filtros">Filtros</h2>
+  <div class="row">
+    <div><label for="filtro-activo" data-i18n="comun.activo">Activo</label><select id="filtro-activo"></select></div>
+    <button type="button" id="exportar-historial" data-i18n="historial.exportar">Exportar a CSV</button>
+  </div>
+  <p id="contador-hist" class="mut" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="h-registros">
+  <h2 id="h-registros" data-i18n="historial.registros">Registros</h2>
+  <p class="mut" data-i18n="historial.ayuda">Los encabezados ordenan la tabla. Las razones son las tres variables con mayor contribución SHAP en log-odds: con ▲ empujan la probabilidad hacia arriba y con ▼ hacia abajo.</p>
+  <div id="tabla-historial"></div>
+</section>
+<script src="js/common.js"></script>
+<script src="js/historial.js"></script>
+</main></body></html>

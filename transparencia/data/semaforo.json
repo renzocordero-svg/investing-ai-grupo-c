@@ -1,0 +1,23 @@
+{
+ "generado": "2026-12-04T20:00:53Z",
+ "corte": "2026-11-19",
+ "regla": "ROJO: 3 o más variables sobre su umbral calibrado o habilidad Brier <= 0 en el último trimestre etiquetado; ÁMBAR: 1 o 2 variables sobre su umbral; VERDE: ninguna. Umbral de cada variable: percentil 95 del PSI de los trimestres del entrenamiento frente a todo el entrenamiento. Las etiquetas llegan con 22 sesiones de retraso.",
+ "activos": [
+  {
+   "activo": "BVN",
+   "estado": "ROJO",
+   "ultimo_trimestre": "2026Q3"
+  },
+  {
+   "activo": "SCCO",
+   "estado": "ROJO",
+   "ultimo_trimestre": "2026Q3"
+  },
+  {
+   "activo": "AAPL",
+   "estado": "ROJO",
+   "ultimo_trimestre": "2026Q3"
+  }
+ ],
+ "estado_peor": "ROJO"
+}

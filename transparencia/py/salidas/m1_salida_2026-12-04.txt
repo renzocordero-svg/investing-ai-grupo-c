@@ -1,0 +1,29 @@
+Ejecución: 2026-12-04 14:56 | Python 3.10.20
+Datos: BAP desde el CSV de respaldo 26.11.26.BAP_OHLCV_ajustado_respaldo_2010-01-04_2026-11-19.csv
+Datos: CSV del curso (cierre del 19-nov-2026)
+  BVN listo
+  FSM listo
+  SCCO listo
+  BHP listo
+  B listo
+  AAPL listo
+  JPM listo
+  XOM listo
+  KO listo
+  PFE listo
+  BAP listo
+activo  tasa base   AUC  IC inf  IC sup  AUC logist  P hoy                top-3 SHAP hoy                 top-3 perm           top-3 perm grupos                     SHAP agrupado hoy (log-odds)  R2 LIME     razones (puerta 0,5/80 %) razones (puerta 0,7/90 %)
+   BVN      0.260 0.744   0.554   0.861       0.699  0.740        dist_sma50, d_vix, vix vol_66, vol_22, dist_sma50 volatilidad, tendencia, VIX VIX+0.32 vola+0.18 reto-0.02 tend+1.42 volu+0.01    0.219                             —                         —
+   FSM      0.150 0.712   0.601   0.807       0.778  0.307         vix, vol_66, rango_22     vix, vol_66, parkinson volatilidad, VIX, tendencia VIX+0.46 vola-0.42 reto+0.02 tend-0.03 volu+0.00    0.106                             —                         —
+  SCCO      0.688 0.607   0.488   0.708       0.601  0.918        vix, parkinson, vol_22     vix, parkinson, vol_22   volatilidad, VIX, volumen VIX+0.93 vola+1.96 reto+0.05 tend+0.33 volu+0.00    0.674                   vix, vol_22                         —
+   BHP      0.333 0.751   0.637   0.838       0.779  0.577    dist_sma50, parkinson, vix  parkinson, vol_66, vol_22   volatilidad, VIX, volumen VIX+0.29 vola+0.36 reto-0.04 tend+0.55 volu+0.00    0.630 parkinson, dist_sma50, vol_22                         —
+     B      0.216 0.721   0.588   0.831       0.705  0.816 dist_sma50, vol_22, parkinson  vol_66, vol_22, parkinson  volatilidad, VIX, retornos VIX+0.26 vola+1.16 reto+0.00 tend+0.92 volu+0.00    0.520 parkinson, dist_sma50, vol_22                         —
+  AAPL      0.252 0.739   0.596   0.831       0.754  0.345          vix, vol_5, rango_22     parkinson, vix, vol_22 volatilidad, tendencia, VIX VIX+0.79 vola-0.26 reto-0.00 tend-0.34 volu+0.02    0.362                             —                         —
+   JPM      0.350 0.655   0.533   0.766       0.699  0.528           vix, vol_66, vol_22    vix, ret_22, dist_sma50    VIX, retornos, tendencia VIX+1.57 vola-0.57 reto+0.04 tend-0.06 volu-0.03    0.615           vol_66, vix, vol_22                         —
+   XOM      0.489 0.798   0.696   0.876       0.761  0.662   vol_22, parkinson, rango_22 vol_66, vol_22, dist_sma50   volatilidad, volumen, VIX VIX+0.02 vola+1.09 reto+0.29 tend+0.13 volu+0.00    0.644     vol_66, parkinson, vol_22                         —
+    KO      0.374 0.677   0.550   0.776       0.658  0.857       vix, vol_66, dist_sma50     vix, vol_66, parkinson   VIX, volatilidad, volumen VIX+1.75 vola+0.51 reto+0.06 tend+0.32 volu+0.00    0.653       vix, dist_sma50, vol_66                         —
+   PFE      0.653 0.571   0.463   0.661       0.515  0.639           vix, vol_22, vol_66     vol_66, vix, d_volumen   volatilidad, VIX, volumen VIX+0.92 vola+0.39 reto+0.07 tend-0.04 volu+0.09    0.478                             —                         —
+   BAP      0.389 0.744   0.639   0.840       0.759  0.706       vol_22, dist_sma50, vix        vol_22, vol_66, vix volatilidad, VIX, tendencia VIX+0.45 vola+0.57 reto+0.27 tend+0.38 volu+0.05    0.588 dist_sma50, vol_22, parkinson                         —
+Puerta original (R² >= 0,5, top-3 >= 80 %): pasan 7 de 11 | Puerta endurecida (R² >= 0,7, top-3 >= 90 %): pasan 0 de 11
+Con señal (IC del AUC sobre 0,50), XGBoost: 9 de 11
+Escrito: m1_clasificacion.json

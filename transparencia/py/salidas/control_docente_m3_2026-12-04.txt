@@ -1,0 +1,19 @@
+Ejecución de control con los scripts ORIGINALES del docente y sus activos por defecto: 2026-12-04 15:13
+Datos: CSV del curso (cierre del 19-nov-2026)
+Datos: CSV del curso (cierre del 19-nov-2026)
+      peso %  retorno pp  riesgo pp  Shapley    p5 %   p95 %
+KO    30.000       6.470      2.342    0.449  11.055  30.000
+JPM   27.153       8.095      4.399    0.413   0.000  30.000
+XOM   18.215       3.753      2.111    0.289   0.000  30.000
+AAPL  10.942       2.667      1.475    0.240   0.000  30.000
+BVN    8.899       3.702      1.967    0.195   0.000  25.437
+B      3.756       1.316      0.707    0.152   0.000  22.843
+FSM    1.034       0.443      0.235    0.103   0.000  16.573
+BHP    0.000       0.000      0.000    0.014   0.000  11.193
+SCCO   0.000       0.000      0.000    0.116   0.000  18.305
+PFE    0.000       0.000      0.000    0.026   0.000  22.542
+Sharpe 1.9982 | Σ Shapley 1.9982 = v(todos) 1.9982 | Σ riesgo 13.2354 = volatilidad 13.2354
+      cartera  Sharpe en la estimación  Sharpe fuera
+Máximo Sharpe                   1.3094        0.8698
+          1/N                   0.7737        0.9908
+Escrito: m3_optimizacion.json

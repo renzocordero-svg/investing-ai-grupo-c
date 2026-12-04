@@ -1,0 +1,539 @@
+{
+ "contrato": "investing-ai-transparencia/1.0",
+ "origen": "TG14 Grupo C · Misión 3",
+ "corte": "2026-11-19",
+ "aviso": "Material educativo. No es asesoría de inversión. Explicar un modelo no demuestra que acierte.",
+ "fichas": [
+  {
+   "id": "maxsharpe_grupo_t30",
+   "nombre": "Portafolio del Grupo C (11 activos) · máximo Sharpe, tope 30%",
+   "familia": "optimizacion",
+   "metrica": {
+    "nombre": "Sharpe fuera de muestra",
+    "valor": 0.8699
+   },
+   "referencia": {
+    "nombre": "1/N",
+    "valor": 1.0584
+   },
+   "veredicto": "sin señal demostrada: no supera a 1/N fuera de muestra",
+   "version": "fab969379754",
+   "metodo_explicacion": "Euler exacto del riesgo y del retorno; Shapley exacto (2^n coaliciones)"
+  },
+  {
+   "id": "maxsharpe_grupo_t20",
+   "nombre": "Portafolio del Grupo C (11 activos) · máximo Sharpe, tope 20%",
+   "familia": "optimizacion",
+   "metrica": {
+    "nombre": "Sharpe fuera de muestra",
+    "valor": 0.8645
+   },
+   "referencia": {
+    "nombre": "1/N",
+    "valor": 1.0584
+   },
+   "veredicto": "sin señal demostrada: no supera a 1/N fuera de muestra",
+   "version": "bc023d50d42e",
+   "metodo_explicacion": "Euler exacto del riesgo y del retorno; Shapley exacto (2^n coaliciones)"
+  },
+  {
+   "id": "maxsharpe_grupo_t40",
+   "nombre": "Portafolio del Grupo C (11 activos) · máximo Sharpe, tope 40%",
+   "familia": "optimizacion",
+   "metrica": {
+    "nombre": "Sharpe fuera de muestra",
+    "valor": 0.877
+   },
+   "referencia": {
+    "nombre": "1/N",
+    "valor": 1.0584
+   },
+   "veredicto": "sin señal demostrada: no supera a 1/N fuera de muestra",
+   "version": "b7d3ff136ab3",
+   "metodo_explicacion": "Euler exacto del riesgo y del retorno; Shapley exacto (2^n coaliciones)"
+  }
+ ],
+ "optimizacion": [
+  {
+   "id": "maxsharpe_grupo_t30",
+   "nombre": "Portafolio del Grupo C · máximo Sharpe (tope 30%)",
+   "tope_pct": 30,
+   "ventana": "756 sesiones",
+   "sharpe": 2.2219,
+   "valor_juego": 2.2219,
+   "retorno_pct": 29.3209,
+   "volatilidad_pct": 13.1964,
+   "activos": [
+    {
+     "activo": "BVN",
+     "peso_pct": 3.8361,
+     "contrib_riesgo_pp": 0.75008,
+     "contrib_retorno_pp": 1.59596,
+     "shapley_sharpe": 0.152267,
+     "shapley_menor_vol_pp": 0.84954,
+     "mu_anual_pct": 41.604,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 19.72
+    },
+    {
+     "activo": "FSM",
+     "peso_pct": 0.4582,
+     "contrib_riesgo_pp": 0.09208,
+     "contrib_retorno_pp": 0.19615,
+     "shapley_sharpe": 0.084201,
+     "shapley_menor_vol_pp": -1.07378,
+     "mu_anual_pct": 42.805,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 13.36
+    },
+    {
+     "activo": "SCCO",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.094441,
+     "shapley_menor_vol_pp": 0.8918,
+     "mu_anual_pct": 35.72,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 11.36
+    },
+    {
+     "activo": "BHP",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.007423,
+     "shapley_menor_vol_pp": 3.69011,
+     "mu_anual_pct": 12.48,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 5.98
+    },
+    {
+     "activo": "B",
+     "peso_pct": 2.8212,
+     "contrib_riesgo_pp": 0.46837,
+     "contrib_retorno_pp": 0.98872,
+     "shapley_sharpe": 0.130457,
+     "shapley_menor_vol_pp": 1.77156,
+     "mu_anual_pct": 35.046,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 18.23
+    },
+    {
+     "activo": "AAPL",
+     "peso_pct": 7.9164,
+     "contrib_riesgo_pp": 0.93399,
+     "contrib_retorno_pp": 1.92943,
+     "shapley_sharpe": 0.207068,
+     "shapley_menor_vol_pp": 5.19927,
+     "mu_anual_pct": 24.372,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 27.0
+    },
+    {
+     "activo": "JPM",
+     "peso_pct": 16.9994,
+     "contrib_riesgo_pp": 2.42192,
+     "contrib_retorno_pp": 5.06818,
+     "shapley_sharpe": 0.341353,
+     "shapley_menor_vol_pp": 5.91344,
+     "mu_anual_pct": 29.814,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 30.0
+    },
+    {
+     "activo": "XOM",
+     "peso_pct": 14.8841,
+     "contrib_riesgo_pp": 1.50367,
+     "contrib_retorno_pp": 3.06691,
+     "shapley_sharpe": 0.257647,
+     "shapley_menor_vol_pp": 6.7118,
+     "mu_anual_pct": 20.605,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 30.0
+    },
+    {
+     "activo": "KO",
+     "peso_pct": 30.0,
+     "contrib_riesgo_pp": 2.33199,
+     "contrib_retorno_pp": 6.47036,
+     "shapley_sharpe": 0.432627,
+     "shapley_menor_vol_pp": 8.55512,
+     "mu_anual_pct": 21.568,
+     "p5_peso_pct": 8.37,
+     "p95_peso_pct": 30.0
+    },
+    {
+     "activo": "PFE",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.022689,
+     "shapley_menor_vol_pp": 6.19146,
+     "mu_anual_pct": 6.744,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 15.36
+    },
+    {
+     "activo": "BAP",
+     "peso_pct": 23.0846,
+     "contrib_riesgo_pp": 4.69434,
+     "contrib_retorno_pp": 10.00519,
+     "shapley_sharpe": 0.491703,
+     "shapley_menor_vol_pp": 4.76526,
+     "mu_anual_pct": 43.341,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 30.0
+    }
+   ],
+   "definicion_shapley": "v(S) = Sharpe máximo al optimizar solo los activos de S (mismo tope).",
+   "juego_menor_volatilidad": {
+    "definicion": "v(S) = σ_ref − σ mínima alcanzable con los activos de S; σ_ref = volatilidad del activo más volátil.",
+    "sigma_ref_pct": 55.559,
+    "valor_juego_pp": 43.4656,
+    "spearman_con_sharpe": 0.464
+   },
+   "origen_mu": "media histórica de 756 sesiones (no pronósticos); error estándar ≈ σ/√3 por activo",
+   "fuera_de_muestra": [
+    {
+     "cartera": "Máximo Sharpe",
+     "Sharpe en la estimación": 1.3097,
+     "Sharpe fuera": 0.8699
+    },
+    {
+     "cartera": "1/N",
+     "Sharpe en la estimación": 0.6984,
+     "Sharpe fuera": 1.0584
+    }
+   ],
+   "mu_alternativos_fuera_de_muestra": [
+    {
+     "cartera": "μ histórico (máximo Sharpe)",
+     "Sharpe fuera": 0.8699
+    },
+    {
+     "cartera": "μ tipo CAPM (β × retorno de SPY)",
+     "Sharpe fuera": 1.1826
+    },
+    {
+     "cartera": "μ 50 % histórico + 50 % CAPM",
+     "Sharpe fuera": 0.9425
+    },
+    {
+     "cartera": "Mínima varianza (sin μ)",
+     "Sharpe fuera": 0.8037
+    },
+    {
+     "cartera": "1/N",
+     "Sharpe fuera": 1.0584
+    }
+   ]
+  },
+  {
+   "id": "maxsharpe_grupo_t20",
+   "nombre": "Portafolio del Grupo C · máximo Sharpe (tope 20%)",
+   "tope_pct": 20,
+   "ventana": "756 sesiones",
+   "sharpe": 2.1421,
+   "valor_juego": 2.1421,
+   "retorno_pct": 29.3068,
+   "volatilidad_pct": 13.6813,
+   "activos": [
+    {
+     "activo": "BVN",
+     "peso_pct": 4.8592,
+     "contrib_riesgo_pp": 1.03563,
+     "contrib_retorno_pp": 2.02163,
+     "shapley_sharpe": 0.149404,
+     "shapley_menor_vol_pp": 0.51439,
+     "mu_anual_pct": 41.604,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "FSM",
+     "peso_pct": 0.3362,
+     "contrib_riesgo_pp": 0.07354,
+     "contrib_retorno_pp": 0.14392,
+     "shapley_sharpe": 0.067405,
+     "shapley_menor_vol_pp": -1.71049,
+     "mu_anual_pct": 42.805,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 14.47
+    },
+    {
+     "activo": "SCCO",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.082091,
+     "shapley_menor_vol_pp": 0.52656,
+     "mu_anual_pct": 35.72,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 13.46
+    },
+    {
+     "activo": "BHP",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": -0.017331,
+     "shapley_menor_vol_pp": 3.66967,
+     "mu_anual_pct": 12.48,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 12.73
+    },
+    {
+     "activo": "B",
+     "peso_pct": 4.1978,
+     "contrib_riesgo_pp": 0.76614,
+     "contrib_retorno_pp": 1.47114,
+     "shapley_sharpe": 0.125388,
+     "shapley_menor_vol_pp": 1.54669,
+     "mu_anual_pct": 35.046,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "AAPL",
+     "peso_pct": 11.1187,
+     "contrib_riesgo_pp": 1.47526,
+     "contrib_retorno_pp": 2.70989,
+     "shapley_sharpe": 0.227348,
+     "shapley_menor_vol_pp": 5.48602,
+     "mu_anual_pct": 24.372,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "JPM",
+     "peso_pct": 20.0,
+     "contrib_riesgo_pp": 3.07883,
+     "contrib_retorno_pp": 5.96279,
+     "shapley_sharpe": 0.348308,
+     "shapley_menor_vol_pp": 6.13704,
+     "mu_anual_pct": 29.814,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "XOM",
+     "peso_pct": 19.4881,
+     "contrib_riesgo_pp": 2.24301,
+     "contrib_retorno_pp": 4.01559,
+     "shapley_sharpe": 0.273247,
+     "shapley_menor_vol_pp": 6.95075,
+     "mu_anual_pct": 20.605,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "KO",
+     "peso_pct": 20.0,
+     "contrib_riesgo_pp": 1.14121,
+     "contrib_retorno_pp": 4.31357,
+     "shapley_sharpe": 0.389833,
+     "shapley_menor_vol_pp": 8.42632,
+     "mu_anual_pct": 21.568,
+     "p5_peso_pct": 16.13,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "PFE",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.025509,
+     "shapley_menor_vol_pp": 6.52357,
+     "mu_anual_pct": 6.744,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 20.0
+    },
+    {
+     "activo": "BAP",
+     "peso_pct": 20.0,
+     "contrib_riesgo_pp": 3.86769,
+     "contrib_retorno_pp": 8.66829,
+     "shapley_sharpe": 0.470902,
+     "shapley_menor_vol_pp": 4.91759,
+     "mu_anual_pct": 43.341,
+     "p5_peso_pct": 2.08,
+     "p95_peso_pct": 20.0
+    }
+   ],
+   "definicion_shapley": "v(S) = Sharpe máximo al optimizar solo los activos de S (mismo tope).",
+   "juego_menor_volatilidad": {
+    "definicion": "v(S) = σ_ref − σ mínima alcanzable con los activos de S; σ_ref = volatilidad del activo más volátil.",
+    "sigma_ref_pct": 55.559,
+    "valor_juego_pp": 42.9881,
+    "spearman_con_sharpe": 0.464
+   },
+   "origen_mu": "media histórica de 756 sesiones (no pronósticos); error estándar ≈ σ/√3 por activo",
+   "fuera_de_muestra": [
+    {
+     "cartera": "Máximo Sharpe",
+     "Sharpe en la estimación": 1.2158,
+     "Sharpe fuera": 0.8645
+    },
+    {
+     "cartera": "1/N",
+     "Sharpe en la estimación": 0.6984,
+     "Sharpe fuera": 1.0584
+    }
+   ]
+  },
+  {
+   "id": "maxsharpe_grupo_t40",
+   "nombre": "Portafolio del Grupo C · máximo Sharpe (tope 40%)",
+   "tope_pct": 40,
+   "ventana": "756 sesiones",
+   "sharpe": 2.242,
+   "valor_juego": 2.242,
+   "retorno_pct": 28.7757,
+   "volatilidad_pct": 12.8349,
+   "activos": [
+    {
+     "activo": "BVN",
+     "peso_pct": 3.987,
+     "contrib_riesgo_pp": 0.73985,
+     "contrib_retorno_pp": 1.65874,
+     "shapley_sharpe": 0.15404,
+     "shapley_menor_vol_pp": 1.05324,
+     "mu_anual_pct": 41.604,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 18.91
+    },
+    {
+     "activo": "FSM",
+     "peso_pct": 0.6881,
+     "contrib_riesgo_pp": 0.13138,
+     "contrib_retorno_pp": 0.29456,
+     "shapley_sharpe": 0.092636,
+     "shapley_menor_vol_pp": -0.67276,
+     "mu_anual_pct": 42.805,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 11.96
+    },
+    {
+     "activo": "SCCO",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.100096,
+     "shapley_menor_vol_pp": 1.10007,
+     "mu_anual_pct": 35.72,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 11.3
+    },
+    {
+     "activo": "BHP",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.020527,
+     "shapley_menor_vol_pp": 3.66641,
+     "mu_anual_pct": 12.48,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 5.44
+    },
+    {
+     "activo": "B",
+     "peso_pct": 1.916,
+     "contrib_riesgo_pp": 0.2995,
+     "contrib_retorno_pp": 0.67147,
+     "shapley_sharpe": 0.131008,
+     "shapley_menor_vol_pp": 1.89142,
+     "mu_anual_pct": 35.046,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 17.1
+    },
+    {
+     "activo": "AAPL",
+     "peso_pct": 6.0937,
+     "contrib_riesgo_pp": 0.66244,
+     "contrib_retorno_pp": 1.48518,
+     "shapley_sharpe": 0.191608,
+     "shapley_menor_vol_pp": 4.99879,
+     "mu_anual_pct": 24.372,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 26.24
+    },
+    {
+     "activo": "JPM",
+     "peso_pct": 15.5631,
+     "contrib_riesgo_pp": 2.06957,
+     "contrib_retorno_pp": 4.63997,
+     "shapley_sharpe": 0.335885,
+     "shapley_menor_vol_pp": 5.77332,
+     "mu_anual_pct": 29.814,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 35.08
+    },
+    {
+     "activo": "XOM",
+     "peso_pct": 11.9503,
+     "contrib_riesgo_pp": 1.09831,
+     "contrib_retorno_pp": 2.4624,
+     "shapley_sharpe": 0.235218,
+     "shapley_menor_vol_pp": 6.47921,
+     "mu_anual_pct": 20.605,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 30.91
+    },
+    {
+     "activo": "KO",
+     "peso_pct": 38.375,
+     "contrib_riesgo_pp": 3.69165,
+     "contrib_retorno_pp": 8.27666,
+     "shapley_sharpe": 0.463014,
+     "shapley_menor_vol_pp": 8.77928,
+     "mu_anual_pct": 21.568,
+     "p5_peso_pct": 6.17,
+     "p95_peso_pct": 40.0
+    },
+    {
+     "activo": "PFE",
+     "peso_pct": 0.0,
+     "contrib_riesgo_pp": 0.0,
+     "contrib_retorno_pp": 0.0,
+     "shapley_sharpe": 0.02292,
+     "shapley_menor_vol_pp": 5.9378,
+     "mu_anual_pct": 6.744,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 14.2
+    },
+    {
+     "activo": "BAP",
+     "peso_pct": 21.4268,
+     "contrib_riesgo_pp": 4.14216,
+     "contrib_retorno_pp": 9.28669,
+     "shapley_sharpe": 0.495043,
+     "shapley_menor_vol_pp": 4.63068,
+     "mu_anual_pct": 43.341,
+     "p5_peso_pct": 0.0,
+     "p95_peso_pct": 40.0
+    }
+   ],
+   "definicion_shapley": "v(S) = Sharpe máximo al optimizar solo los activos de S (mismo tope).",
+   "juego_menor_volatilidad": {
+    "definicion": "v(S) = σ_ref − σ mínima alcanzable con los activos de S; σ_ref = volatilidad del activo más volátil.",
+    "sigma_ref_pct": 55.559,
+    "valor_juego_pp": 43.6375,
+    "spearman_con_sharpe": 0.464
+   },
+   "origen_mu": "media histórica de 756 sesiones (no pronósticos); error estándar ≈ σ/√3 por activo",
+   "fuera_de_muestra": [
+    {
+     "cartera": "Máximo Sharpe",
+     "Sharpe en la estimación": 1.356,
+     "Sharpe fuera": 0.877
+    },
+    {
+     "cartera": "1/N",
+     "Sharpe en la estimación": 0.6984,
+     "Sharpe fuera": 1.0584
+    }
+   ]
+  }
+ ]
+}

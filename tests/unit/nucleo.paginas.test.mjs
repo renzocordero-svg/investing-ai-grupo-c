@@ -1,4 +1,4 @@
-// Estructura del sitio: 9 páginas, un solo CSS y un solo núcleo, sin módulos ES, y data/ intacto.
+// Estructura del sitio: 11 páginas, un solo CSS y un solo núcleo, sin módulos ES, y data/ intacto.
 // [T-07] [R-INT-01] [R-INT-10] [R-DAT-02]
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +9,7 @@ import { leer, listar, ruta, PAGINAS } from "./_util.mjs";
 
 const contar = (txt, patron) => (txt.match(patron) || []).length;
 
-test("las 9 páginas existen, en el orden de la barra de navegación", () => {
+test("las 11 páginas existen, en el orden de la barra de navegación", () => {
   assert.deepEqual(comun.PAGES.map(p => p[0]), PAGINAS);
   for (const p of PAGINAS) assert.ok(leer(p).length > 0, p);
 });

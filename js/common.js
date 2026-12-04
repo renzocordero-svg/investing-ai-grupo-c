@@ -25,7 +25,9 @@
     ["trading.html", "nav.trading", "trading"], ["leaderboard.html", "nav.leaderboard", "leaderboard"],
     ["clasificacion.html", "nav.clasificacion", "clasificacion", 1], ["regresion.html", "nav.regresion", "regresion", 1],
     ["optimizador.html", "nav.optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", 1],
-    ["backtesting.html", "nav.backtesting", "backtesting", 1]
+    ["backtesting.html", "nav.backtesting", "backtesting", 1],
+    // [TG14 Grupo C] capa de transparencia (O) y función M del catálogo
+    ["explicabilidad.html", "nav.explicabilidad", "explicabilidad", 1], ["historial.html", "nav.historial", "historial", 1]
   ];
 
   /* ───────────── Utilidades ───────────── */
@@ -371,6 +373,31 @@
   };
   /** Compatibilidad con la base: fmt.n, fmt.pct, fmt.usd y fmt.cls. */
   const fmt = { n: EIA.fmt.num, pct: EIA.fmt.pct, usd: EIA.fmt.usd, cls: x => (x > 0 ? "up" : (x < 0 ? "dn" : "mut")) };
+
+  /** [TG14 Grupo C · K-03] Arma un CSV. Función pura.
+      columnas = [{titulo, valor(fila)}]. Los números van con punto decimal y sin separador de miles (Excel y pandas los leen
+      igual en cualquier idioma); los textos con coma, comillas o saltos de línea van entre comillas. Separador: coma. */
+  EIA.aCSV = function (columnas, filas) {
+    const celda = v => {
+      if (v == null || (typeof v === "number" && !Number.isFinite(v))) return "";
+      if (typeof v === "number") return String(Math.round(v * 1e6) / 1e6);
+      const s = String(v);
+      return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const lineas = [columnas.map(c => celda(c.titulo)).join(",")];
+    filas.forEach(f => lineas.push(columnas.map(c => celda(c.valor(f))).join(",")));
+    return lineas.join("\r\n") + "\r\n";
+  };
+  /** [TG14 Grupo C] Descarga un texto como archivo (con BOM UTF-8 para que Excel respete las tildes). */
+  EIA.ui.descargar = function (nombre, texto, tipo) {
+    if (!hayDOM) return;
+    const blob = new Blob(["﻿" + texto], { type: (tipo || "text/csv") + ";charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = nombre; a.hidden = true;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    EIA.ui.anunciar(EIA.t("comun.descargado", { archivo: nombre }));
+  };
 
   /** Ordena filas por una columna {clave, valor?}. Estable. Función pura. */
   EIA.ordenarFilas = function (filas, col, dir) {
