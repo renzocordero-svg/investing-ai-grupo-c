@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="portafolios.titulo_pagina">Portafolios en tres niveles de riesgo · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="portafolios"><main>
+<h1 data-i18n="portafolios.titulo">Portafolios en tres niveles de riesgo</h1>
+<p class="sub" data-i18n="portafolios.sub">Tres carteras del frente NSGA-II para distintos gustos de riesgo. Compáralas, elige una y, si quieres, llévala a Trading.</p>
+<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<div id="ficha"></div>
+
+<section class="card" id="corte-real" hidden>
+  <label for="corte" data-i18n="comun.corte_rotulo">Fecha de corte de los modelos</label>
+  <select id="corte"></select>
+</section>
+
+<div class="grid niveles" id="niveles"></div>
+<div id="grafico"></div>
+<section class="card" id="razones"></section>
+<script src="js/common.js"></script>
+<script src="js/portafolios.js"></script>
+</main></body></html>
