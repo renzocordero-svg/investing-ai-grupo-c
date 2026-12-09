@@ -2,7 +2,7 @@
  "version": "1.0",
  "fecha_datos_sistema": "2026-12-08",
  "fecha_carteras": "2026-12-09",
- "generado_utc": "2026-12-09T22:25:34+00:00",
+ "generado_utc": "2026-12-09T23:35:57+00:00",
  "metodo": "Distancia sqrt(0,5(1-rho)) de 04_matriz_correlacion_covarianza.json, enlace promedio (UPGMA), corte por distancia.",
  "cortes": [
   0.3,
@@ -833,7 +833,7 @@
  },
  "advertencia": "Describe la diversificación según la correlación histórica; no certifica una cartera. No es asesoría de inversión.",
  "entorno": {
-  "python": "3.13.18",
+  "python": "3.12.16",
   "scipy": "1.18.1",
   "scikit_learn": "1.9.1",
   "semilla": 2026
