@@ -90,11 +90,23 @@
   const pct = (fraccion, d) => EIA.fmt.pct(fraccion * 100, d == null ? 1 : d, { signo: false });
 
   let D = null, R = null, vista = null, elegido = null, modeloElegido = null, enlazado = false;
-  const leerFiltros = () => Object.assign({ grupo: "", familia: "todos", soloWatch: false }, (EIA.estado.get("eia_filtros") || {}).clasificacion);
+  // Estado de la vista en la URL (Spec W14 G.5.2): ?t= es el recurso (pushState); familia, grupo, «solo watchlist»,
+  // vista y modelo de la matriz de confusión refinan la vista (replaceState). Lo que no existe vuelve al de por defecto.
+  const ruta = EIA.ruta.vista("clasificacion", { familia: "todos", grupo: "", watch: "", vista: "", modelo: "" }, "t");
+  function leerFiltros() {
+    const r = ruta.leer();
+    return {
+      familia: r.familia === "todos" || R.porFamilia[r.familia] ? r.familia : "todos",
+      grupo: D.universo.some(a => a.grupo === r.grupo) ? r.grupo : "",
+      soloWatch: r.watch === "1",
+      vista: r.vista === "matriz" || r.vista === "activos" ? r.vista : "",
+      modelo: D.c05.modelos.some(m => m.modelo === r.modelo) ? r.modelo : ""
+    };
+  }
   function guardarFiltros(cambio) {
-    const todo = EIA.estado.get("eia_filtros") || {};
-    todo.clasificacion = Object.assign(leerFiltros(), cambio);
-    EIA.estado.set("eia_filtros", todo);
+    const c = Object.assign({}, cambio);
+    if ("soloWatch" in c) { c.watch = c.soloWatch ? "1" : ""; delete c.soloWatch; }
+    ruta.escribir(c);
   }
   const ocultos = () => EIA.estado.get("eia_modelos_ocultos") || [];
   const filtrosActivos = () => Object.assign(leerFiltros(), { watch: EIA.watch.lista(), ocultos: ocultos() });
@@ -186,8 +198,8 @@
 <p>${esc(t("clasificacion.consenso_explica", { n: total, sube: p.votos_sube, baja: p.votos_baja, prob: pct(p.prob_media), senal: conSimbolo(consenso), confianza: EIA.nombre("confianza", p.confianza) }))}</p>
 <p class="mut">${esc(t("clasificacion.confianza_explica", { mitad: pct(EIA.K.UMBRAL_SENAL, 0), alta: EIA.fmt.num(EIA.K.CONFIANZA_ALTA * 100, 0), media: EIA.fmt.num(EIA.K.CONFIANZA_MEDIA * 100, 0) }))}</p>
 <p class="mut">${esc(t("clasificacion.consenso_recuerda", { min: pct(R.exactitudMin, 0), max: pct(R.exactitudMax, 0) }))}</p>
-<p class="acciones"><a class="btn primary" id="enlace-regresion" href="regresion.html?t=${encodeURIComponent(elegido)}">${esc(t("clasificacion.ver_regresion"))} <span aria-hidden="true">→</span></a>
-<a class="btn" id="enlace-optimizador" href="optimizador.html?t=${encodeURIComponent(elegido)}">${esc(t("clasificacion.ver_optimizador"))} <span aria-hidden="true">→</span></a></p>`;
+<p class="acciones"><a class="btn primary" id="enlace-regresion" href="regresion.html?t=${encodeURIComponent(elegido)}">${esc(t("clasificacion.ver_regresion"))} <span class="flecha" aria-hidden="true">→</span></a>
+<a class="btn" id="enlace-optimizador" href="optimizador.html?t=${encodeURIComponent(elegido)}">${esc(t("clasificacion.ver_optimizador"))} <span class="flecha" aria-hidden="true">→</span></a></p>`;
   }
 
   function pintarMatrizConfusion() {
@@ -221,7 +233,7 @@
         { clave: "auc", titulo: t("clasificacion.col_auc"), tipo: "num", ordenable: true, fmt: comoNum }
       ],
       filas: ms, claveFila: m => m.modelo, orden: { clave: "exactitud", dir: "desc" }, elegida: modeloElegido,
-      alElegir(m) { modeloElegido = m.modelo; pintarMatrizConfusion(); }
+      alElegir(m) { modeloElegido = m.modelo; guardarFiltros({ modelo: m.modelo }); pintarMatrizConfusion(); }
     });
     pintarMatrizConfusion();
   }
@@ -243,7 +255,8 @@
 
   function elegir(ticker, anunciar) {
     elegido = ticker;
-    EIA.setActivo(ticker);
+    EIA.setActivo(ticker); // cambio de recurso: nueva entrada de historial
+    EIA.ruta.titulo(ticker);
     $$("[data-fila]").forEach(n => n.classList.toggle("elegida", n.dataset.fila === ticker));
     pintarConsenso();
     if (anunciar) EIA.ui.anunciar(t("clasificacion.seleccionado", { ticker }));
@@ -294,11 +307,14 @@
   function pintar(datos) {
     D = datos;
     R = resumen(D.c05);
+    // La vista sale de la URL en cada pintado (también con Atrás o Adelante); los filtros se leen antes de asentar ?t=
     const f = leerFiltros();
     // Bajo 640 px la vista por defecto es «Por activo»; la matriz sigue a un clic
-    if (!vista) vista = f.vista || (global.matchMedia && global.matchMedia("(max-width: 640px)").matches ? "activos" : "matriz");
-    const pedido = EIA.activo();
-    if (!elegido || !D.c05.predicciones[elegido]) elegido = D.c05.predicciones[pedido] ? pedido : D.universo[0].ticker;
+    vista = f.vista || (global.matchMedia && global.matchMedia("(max-width: 640px)").matches ? "activos" : "matriz");
+    modeloElegido = f.modelo || null;
+    elegido = EIA.ruta.activo(D.universo.filter(a => D.c05.predicciones[a.ticker]).map(a => a.ticker));
+    guardarFiltros(f);
+    EIA.ruta.titulo(elegido);
     enlazar();
     pintarFicha();
     EIA.ui.selectorCorte($("#corte-real"));

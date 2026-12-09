@@ -67,7 +67,7 @@
 
   function pintarPosiciones() {
     const filas = EIA.cartera.filas(cartera(), precio);
-    if (!filas.length) { $("#posiciones").innerHTML = `<p>${esc(t("trading.sin_posiciones"))}</p>`; return; }
+    if (!filas.length) { $("#posiciones").innerHTML = EIA.ui.vacio({ icono: "cartera", titulo: t("trading.vacio_posiciones"), texto: t("trading.sin_posiciones"), accion: { texto: t("trading.vacio_accion"), id: "ir-orden" } }); return; }
     EIA.ui.tabla($("#posiciones"), {
       id: "tabla-posiciones", titulo: t("trading.posiciones_caption"),
       columnas: [
@@ -84,8 +84,8 @@
 
   function pintarHistorial() {
     const l = ordenes().slice(-MAX_HISTORIAL).reverse();
-    if (!l.length) { $("#historial").innerHTML = `<p>${esc(t("trading.sin_ordenes"))}</p>`; return; }
-    const hora = iso => new Intl.DateTimeFormat(EIA.idioma(), { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+    if (!l.length) { $("#historial").innerHTML = EIA.ui.vacio({ icono: "historial", titulo: t("trading.vacio_ordenes"), texto: t("trading.sin_ordenes") }); return; }
+    const hora = iso => EIA.fmt.fechaHora(iso); // en la zona horaria elegida en Configuración (Spec G.5.4)
     EIA.ui.tabla($("#historial"), {
       id: "tabla-historial", titulo: t("trading.historial_caption"),
       columnas: [
@@ -117,12 +117,27 @@
     const err = EIA.cartera.validar(c, o, p);
     mostrarErrores(err);
     if (Object.keys(err).length) return;
-    EIA.estado.set(EIA.cartera.clave(), EIA.cartera.ejecutar(c, o, p));
-    const l = ordenes(); l.push({ fecha: new Date().toISOString(), ticker: o.ticker, lado: o.lado, cantidad: Number(o.cantidad), precio: p });
-    EIA.estado.set(EIA.cartera.claveOrdenes(), l);
-    const texto = t(o.lado === "C" ? "trading.ejecutada_compra" : "trading.ejecutada_venta", { n: Number(o.cantidad), ticker: o.ticker, precio: usd(p) });
-    EIA.ui.notificar(texto, "ok"); EIA.ui.anunciar(texto);
-    pintarResumen(); pintarPosiciones(); pintarHistorial(); actualizarVista();
+    // Confirmación con el resumen de la orden (Spec W13 G.4, Operación: «orden simulada, confirmación»)
+    const n = Number(o.cantidad), total = n * p, despues = o.lado === "C" ? c.efectivo - total : c.efectivo + total;
+    const fila = (k, v) => `<tr><th scope="row" class="l">${esc(k)}</th><td>${v}</td></tr>`;
+    EIA.ui.confirmar({
+      titulo: t("trading.confirmar_titulo"),
+      contenido: `${EIA.ui.insigniaSimulacion("en-dialogo")}<p>${esc(t("trading.confirmar_texto"))}</p><table class="resumen-orden"><caption class="sr">${esc(t("trading.confirmar_titulo"))}</caption><tbody>
+${fila(t("trading.col_activo"), `<bdi>${esc(o.ticker)}</bdi>`)}${fila(t("trading.col_lado"), esc(t(o.lado === "C" ? "trading.compra" : "trading.venta")))}
+${fila(t("trading.col_cantidad"), esc(EIA.fmt.ent(n)))}${fila(t("trading.col_precio"), esc(usd(p)))}
+${fila(t("trading.col_total"), `<strong>${esc(usd(total))}</strong>`)}${fila(t("trading.efectivo_despues"), esc(usd(despues)))}</tbody></table>`,
+      aceptar: t(o.lado === "C" ? "trading.confirmar_compra" : "trading.confirmar_venta"),
+      cancelar: t("trading.cancelar")
+    }).then(si => {
+      if (!si) { EIA.ui.anunciar(t("trading.orden_cancelada")); return; }
+      EIA.estado.set(EIA.cartera.clave(), EIA.cartera.ejecutar(cartera(), o, p));
+      const l = ordenes(); l.push({ fecha: new Date().toISOString(), ticker: o.ticker, lado: o.lado, cantidad: n, precio: p });
+      EIA.estado.set(EIA.cartera.claveOrdenes(), l);
+      EIA.notificaciones.agregar({ tipo: "orden", datos: { lado: o.lado, ticker: o.ticker, n, precio: p } });
+      const texto = t(o.lado === "C" ? "trading.ejecutada_compra" : "trading.ejecutada_venta", { n, ticker: o.ticker, precio: usd(p) });
+      EIA.ui.notificar(texto, "ok", { href: "ordenes.html", texto: t("trading.ver_historial") }); EIA.ui.anunciar(texto);
+      pintarResumen(); pintarPosiciones(); pintarHistorial(); actualizarVista();
+    });
   }
 
   function reiniciar() {
@@ -145,12 +160,21 @@
     const main = $("main");
     main.addEventListener("submit", e => { if (e.target.id === "form-orden") { e.preventDefault(); enviar(); } });
     main.addEventListener("input", e => { if (e.target.closest("#form-orden")) actualizarVista(); });
-    main.addEventListener("change", e => { if (e.target.closest("#form-orden")) { actualizarVista(); if (e.target.id === "orden-activo") EIA.setActivo(e.target.value); } });
-    main.addEventListener("click", e => { if (e.target.id === "reiniciar") reiniciar(); });
+    main.addEventListener("change", e => { if (e.target.closest("#form-orden")) { actualizarVista(); if (e.target.id === "orden-activo") { EIA.setActivo(e.target.value, { nuevo: false }); EIA.ruta.titulo(e.target.value); } } });
+    main.addEventListener("click", e => {
+      if (e.target.id === "reiniciar") reiniciar();
+      // Estado vacío de Posiciones: lleva al formulario de la orden
+      if (e.target.closest("#ir-orden")) $("#orden-activo").focus();
+    });
   }
 
   function pintar(datos) {
     D = datos;
+    // ?t= elige el activo del formulario (un enlace o «Llevar a Trading»); uno inexistente avisa con salida (G.5.2)
+    EIA.ruta.titulo($("#orden-activo").value || EIA.ruta.activo(D.c10.map(a => a.ticker)));
+    // ?lado=C|V llega desde una recomendación aceptada: preselecciona la operación (la orden igual pide confirmación)
+    const lado = EIA.ruta.get("lado");
+    if (lado === "C" || lado === "V") { const r = document.querySelector(`input[name="lado"][value="${lado}"]`); if (r) r.checked = true; }
     enlazar();
     pintarResumen();
     pintarAplicado();

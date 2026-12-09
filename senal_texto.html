@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="senal_texto.titulo_pagina">Señal de texto · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="senal_texto.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="senal_texto.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="senal_texto.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="senal_texto.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="senal_texto.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="senal_texto.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="senal_texto.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="senal_texto.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="senal_texto.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="senal_texto.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="senal_texto.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="senal_texto.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="senal_texto.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="senal_texto.html"></head>
+<body data-page="senal_texto">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/tg15.js"></script>
+<script src="js/common.js"></script>
+<main>
+<!-- [TG15 Grupo C] Misión 2 (motores y señal) y Misión 3, Parte A (cuatro señales) -->
+<h1 data-i18n="senal_texto.titulo">Señal de texto y recomendación con cuatro señales</h1>
+<p class="sub" data-i18n="senal_texto.sub">Probabilidad de que lo escrito sobre cada activo sea alcista, cuánto vale como señal y qué cambia en la recomendación.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js según el modo -->
+<p id="fuente" class="mut"></p>
+<label class="casilla"><input type="checkbox" id="solo-grupo"> <span data-i18n="senal_texto.solo_grupo">Solo los activos del Grupo C</span></label>
+<section class="card ficha-modelo" aria-labelledby="h-ficha"><h2 id="h-ficha" data-i18n="senal_texto.h_ficha">Ficha del modelo de texto</h2><div id="ficha-texto" class="reserva"></div><div id="variantes"></div></section>
+<section class="card" aria-labelledby="h-motores"><h2 id="h-motores" data-i18n="senal_texto.h_motores">Cinco motores de sentimiento contra la etiqueta del autor</h2><div id="motores"></div></section>
+<section class="card" aria-labelledby="h-senal"><h2 id="h-senal" data-i18n="senal_texto.h_senal">Señal de texto por activo</h2><p class="mut" data-i18n="senal_texto.senal_ayuda">Cada barra parte de la mediana del universo (la referencia ingenua). ▲ arriba de la mediana vota SUBE; ▼ debajo vota BAJA.</p><div id="barras-senal"></div><h3 data-i18n="senal_texto.h_k">Sensibilidad al encogimiento K</h3><div id="sens-k"></div></section>
+<section class="card" aria-labelledby="h-reco"><h2 id="h-reco" data-i18n="senal_texto.h_reco">Recomendación con cuatro señales</h2>
+<p data-i18n="senal_texto.regla">Regla: SUBE con 3 o más votos, BAJA con 1 o menos; con 2 votos desempatan los clasificadores. La fuerza es cuántas señales apoyan la dirección final. Solo SUBE o BAJA.</p>
+<div id="reco-resumen"></div><div id="reco-tabla"></div><h3 data-i18n="senal_texto.h_perm">¿El cambio es mayor que el del azar? Prueba de permutación</h3><div id="permutacion"></div>
+<p><a href="recomendaciones.html" data-i18n="senal_texto.ir_reco">Ver las recomendaciones del sistema (tres señales)</a></p></section>
+<script src="js/senal_texto.js"></script>
+</main></body></html>

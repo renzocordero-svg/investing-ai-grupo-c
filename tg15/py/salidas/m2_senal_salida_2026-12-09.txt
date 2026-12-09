@@ -1,0 +1,44 @@
+TG15 Grupo C · Misión 2 · señal de texto · ejecutado 2026-12-09 22:25 UTC
+Etiquetados 593 | entrenamiento 415 (22-Sep a 09-Dec) | prueba 178 (09-Dec a 09-Dec)
+Tasa base alcista: entrenamiento 0.778 | prueba 0.691 | solo-activo AUC 0.481
+Con palabras del activo:
+  A: AUC 0.566 IC95 [0.481, 0.655] | exact. bal. 0.532 | Brier 0.229
+  B: AUC 0.655 IC95 [0.564, 0.744] | exact. bal. 0.607 | Brier 0.241
+  C: AUC 0.646 IC95 [0.563, 0.728] | exact. bal. 0.617 | Brier 0.222
+Sin palabras del activo:
+  A: AUC 0.574 IC95 [0.478, 0.66] | exact. bal. 0.536 | Brier 0.227
+  B: AUC 0.655 IC95 [0.568, 0.739] | exact. bal. 0.607 | Brier 0.241
+  C: AUC 0.648 IC95 [0.556, 0.734] | exact. bal. 0.625 | Brier 0.221
+Mejor modelo: B (VADER + Loughran-McDonald); caída de AUC al quitar palabras del activo: 0.0
+Calibración (predicha -> real): 0.32->0.53, 0.48->0.66, 0.55->0.85, 0.67->0.81
+Mediana K=10: 0.5025 | cambian de lado: {'K3_vs_K10': [], 'K30_vs_K10': []}
+Días de historial para validación prospectiva: 1 (se necesitan 20)
+Señal por activo (K = 3, 10, 30):
+           K3    K10    K30  n_docs
+ticker                             
+AAPL    0.492  0.493  0.494      98
+AMZN    0.516  0.515  0.512      78
+B       0.461  0.464  0.471      78
+BHP     0.521  0.520  0.516      77
+BVN     0.534  0.530  0.523      57
+EPU     0.501  0.501  0.500      63
+FSM     0.536  0.533  0.527      79
+GOOGL   0.501  0.501  0.501     102
+META    0.506  0.506  0.505     102
+MSFT    0.459  0.462  0.467     101
+NVDA    0.441  0.444  0.451     126
+QQQ     0.533  0.530  0.525      80
+SCCO    0.523  0.521  0.517      77
+SPY     0.503  0.503  0.502      78
+TSLA    0.454  0.457  0.463     112
+XLB     0.537  0.534  0.528      78
+XLC     0.515  0.513  0.511      81
+XLE     0.472  0.474  0.479      77
+XLF     0.493  0.493  0.495      76
+XLI     0.537  0.534  0.527      73
+XLK     0.502  0.502  0.502      79
+XLP     0.491  0.492  0.494      77
+XLRE    0.512  0.511  0.509      76
+XLU     0.496  0.496  0.497      83
+XLV     0.528  0.526  0.521      80
+XLY     0.485  0.487  0.489      77

@@ -516,3 +516,492 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Archivos / PR:** rama `cc/docs-cierre-pr1` → PR #38
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** —
+
+### MSG-20261122-2300 · CC · INFO
+- **Asunto:** Lab 13 · Internacionalización a 13 idiomas: plan aprobado y medición «antes» (T-100)
+- **Qué cambió:** Josué aprobó el plan:
+  - **Idiomas** (13): es-PE, en-US, ar-EG, he-IL, ja-JP, zh-CN, ko-KR, hi-IN, ru-RU, pt-BR, fr-FR, de-DE y qu-PE. Todos salvo es-PE y en-US son borradores.
+  - **Alcance:** solo la página de Configuración en esta iteración; sin autodetección del idioma.
+  - **G.2:** se ignora, aunque no se convierte la divisa al cambiar de idioma (Lab L.2 y L.8).
+
+  Antes de tocar el código:
+  - etiqueta `i18n-antes` (versión A);
+  - `js/lib/i18n-calidad.js`: la función `medir()` del ejercicio 13.2 del profesor (columnas compatibles con su notebook) y su pseudolocalización;
+  - `tools/i18n/medir_i18n.mjs` con Playwright y Edge.
+
+  **Línea base A (es-PE y en-US, 9 páginas, 375 y 1280 px):**
+  - sin pseudolocalización, 0 desbordes;
+  - **con pseudolocalización a 375 px, las 9 páginas en es-PE se desplazan en horizontal** (un texto de la cabecera desborda);
+  - en Backtesting, un tramo de la barra apilada trunca su texto.
+- **Archivos / PR:** rama `cc/T-100-i18n-antes`
+- **Contrato:** sin cambios
+- **Prioridad:** alta · **Para cuándo:** —
+
+### MSG-20261123-0100 · CC · INFO
+- **Asunto:** Núcleo de i18n y página de Configuración (T-101)
+- **Qué cambió:**
+  - **Textos en `locales/`** (antes `i18n/`, por la Spec G.5.1), con el manifiesto `locales/index.json`. Agregar un idioma es sumar su JSON y una línea en el manifiesto.
+  - **Respaldo a es-PE** para la clave que falte, como el kit del curso.
+  - **`lang` y `dir` en `<html>`.**
+  - **Formatos con `Intl`** en caché por idioma y zona: `fechaHora`, `rel` (`RelativeTimeFormat`), `lista` (`ListFormat`), endónimos (`DisplayNames`).
+  - **Plurales con todas las categorías CLDR.** `{n}` sale con los dígitos del idioma.
+  - **Orden con `Intl.Collator`.**
+  - **Zona horaria elegida:** la hora de cierre de la NYSE (16:00 en Nueva York, con o sin horario de verano) se muestra en el pie, en Configuración, en las alertas de la Watchlist y en las órdenes de Trading.
+  - **Pseudolocalización** `qps-ploc` y `qps-plocm` (esta última de derecha a izquierda).
+  - **Fachada `I18N`** con la API del investing_i18n_kit.
+  - **Textos libres en español de los JSON:** se traducen si el idioma los tiene; si no, siguen en español con `lang="es"`.
+  - **Colores de alza y baja:** automático, verde sube o rojo sube; en ja, zh y ko el automático es rojo sube.
+  - **hreflang** en las 10 páginas (`tools/i18n/hreflang.mjs`).
+  - **`configuracion.html`** (botón ⚙ en la cabecera):
+    - idiomas por endónimo, con su estado, escritura, dirección, completitud y voz;
+    - dígitos del idioma o latinos;
+    - vista previa con datos del JSON;
+    - zona horaria;
+    - tema y colores;
+    - pseudolocalización y auditoría en vivo de las 9 páginas, con exportación a CSV.
+  - **Herramientas y pruebas:** `tools/i18n/revisar.mjs` calcula la completitud. Las pruebas recorren todos los idiomas del manifiesto. Las E2E fijan `locale es-PE` y la zona `America/Lima`.
+- **Archivos / PR:** rama `cc/T-101-i18n-nucleo`
+- **Contrato:** sin cambios (`data/` intacto)
+- **Prioridad:** alta · **Para cuándo:** —
+
+### MSG-20261123-0200 · CC · INFO
+- **Asunto:** RTL para árabe y hebreo (T-102)
+- **Qué cambió:**
+  - **CSS lógico** (Lab L.3.6.5): 30 reglas pasan de izquierda/derecha a `inline-start/end`: márgenes, bordes de avisos y notas, alineación de tablas, columna fija del mapa de calor, radios de los controles segmentados y superposiciones fijas. Quedan físicos a propósito el puntero y la calibración de la cámara (coordenadas de la pantalla) y los rótulos centrados.
+  - **ECharts** (`EIA.espejarGrafico`, como pide el kit): en RTL se invierte el eje X, el eje Y pasa a la derecha y se intercambian los márgenes. Lo heredan los 5 módulos.
+  - **Teclado** (`EIA.teclaLogica`, WAI-ARIA APG): ← y → se invierten en RTL, en la exploración de gráficos, las pestañas y el Optimizador.
+  - **Flechas** de los botones y migas: se espejan.
+  - **Bidi:** los valores interpolados se aíslan con U+2068 y U+2069.
+  - **Fuentes del sistema** por `:lang()` para ar, he, ja, zh, ko y hi.
+  - **Palabras largas:** se parten antes que desbordar.
+  - **Barra apilada de Backtesting:** un tramo angosto ya no trunca su ticker.
+- **Medición** (10 páginas × es-PE, qps-ploc y qps-plocm × 375 y 1280 px):
+  - RTL no agrega desbordes;
+  - el único desborde, el aviso del pie con pseudolocalización a 375 px, queda corregido;
+  - la barra apilada ya no trunca;
+  - 173 pruebas JS.
+- **Archivos / PR:** rama `cc/T-102-rtl`
+- **Contrato:** sin cambios
+- **Prioridad:** alta · **Para cuándo:** —
+
+### MSG-20261123-0400 · CC · INFO
+- **Asunto:** Traducciones de la guía: árabe, japonés y quechua, y voz en cualquier escritura (T-103)
+- **Qué cambió:**
+  - **`locales/ar-EG.json` y `locales/ja-JP.json`** (100 %), en borrador:
+    - el árabe tiene las seis formas de plural CLDR (zero, one, two, few, many, other) y dígitos árabes;
+    - en japonés el automático de colores es «rojo sube».
+  - **`locales/qu-PE.json`:** borrador parcial (7 %: navegación, controles, señales, niveles y Configuración básica); el resto cae a es-PE. Cada archivo lleva `_meta` (borrador, sin revisión de hablantes).
+  - **Textos libres de los JSON** (portafolios y backtesting): traducidos en ar y ja.
+  - **Voz** (`js/a11y/voz.js`):
+    - normalización Unicode (NFKC y NFD, sin tashkeel, alef unificado) para cualquier escritura;
+    - órdenes con el verbo al final («分類を開く»);
+    - japonés y chino sin espacios;
+    - comando «idioma …» con el endónimo o el nombre del idioma;
+    - el reconocimiento usa el idioma de voz del manifiesto (qu-PE → es-PE).
+  - **Enteros interpolados:** salen con los dígitos del idioma.
+  - **Herramientas:** `tools/i18n/ensamblar.mjs` arma cada diccionario en el orden de es-PE y rechaza cifras sueltas.
+- **Medición:** 10 páginas × es-PE, ar-EG, ja-JP y qu-PE × 375 y 1280 px: **0 truncados, 0 desbordes y ninguna página con desplazamiento horizontal**. 188 pruebas JS.
+- **Archivos / PR:** rama `cc/T-103-traducciones-guia`
+- **Contrato:** sin cambios
+- **Prioridad:** alta · **Para cuándo:** —
+
+### MSG-20261123-0450 · CC · INFO
+- **Asunto:** Traducciones extra: hebreo, chino, coreano, hindi, ruso, portugués, francés y alemán (T-104)
+- **Qué cambió:**
+  - **8 diccionarios nuevos al 100 %** (`locales/he-IL|zh-CN|ko-KR|hi-IN|ru-RU|pt-BR|fr-FR|de-DE.json`), todos en borrador con `_meta`, sin revisión de hablantes. Ya están los **13 idiomas** del plan en `locales/index.json`, con endónimo, escritura, dirección, voz y etiqueta «borrador» en su propio idioma.
+  - **Plurales:** las categorías exactas de `Intl.PluralRules`:
+    - he: one/two/other;
+    - ru: one/few/many/other;
+    - zh y ko: solo other;
+    - hi, pt, fr y de: one/other.
+  - **Señales:**
+    - he «עולה/יורד»;
+    - zh «上涨/下跌»;
+    - ko «상승/하락»;
+    - hi «बढ़त/गिरावट»;
+    - ru «РОСТ/ПАДЕНИЕ»;
+    - pt «SOBE/DESCE»;
+    - fr «HAUSSE/BAISSE»;
+    - de «STEIGT/FÄLLT».
+    
+    En ninguno aparece la palabra «mantener» del idioma; en coreano las posiciones son «포지션» para evitar 보유/유지.
+  - **Gramática de voz** (`voz.g_*`, `voz.m_*`) y **textos libres** de los JSON (`datos.textos`) traducidos en los 8 idiomas.
+  - **hreflang:** regenerado en las 10 páginas (13 idiomas + x-default).
+- **Medición B** (9 páginas × 8 idiomas × 375 y 1280 px = 144 mediciones):
+  - **0 truncados, 0 desbordes, ningún desplazamiento horizontal**; `lang` y `dir` correctos en las 144.
+  - «dinero_fijo» > 0 en zh-CN, ko-KR y hi-IN es un **falso positivo** de la heurística del ejercicio (`\$\d+\.\d{2}`): es la salida de `Intl.NumberFormat` para USD en esos idiomas («US$123.45», «$123.45»), no texto escrito a mano. Se explicará en la guía técnica (T-105).
+- **Pruebas y navegador:**
+  - 220 pruebas JS;
+  - Configuración en he-IL (RTL y franja de borrador) y Clasificación en zh-CN («rojo sube», sin claves faltantes y sin mensajes en consola).
+- **Archivos / PR:** rama `cc/T-104-traducciones-extra`
+- **Contrato:** sin cambios
+- **Prioridad:** alta · **Para cuándo:** —
+
+### MSG-20261123-0600 · CC · INFO
+- **Asunto:** Medición antes y después, capturas, notebook y documentación del Lab 13 (T-105)
+- **Qué cambió:**
+  - `docs/i18n/ejercicio_13_2_…_PRUEBA_TECNICA_BOT.csv`: 936 mediciones (A y B × 13 idiomas × pseudolocalización sí y no × 375 y 1280 px).
+    - **A:** 26 truncados, 45 desbordes, 432 `lang` incorrectos y 72 `dir` incorrectos.
+    - **B:** todo en 0.
+  - Figura del notebook del profesor en `docs/i18n/figuras/` y 20 capturas antes y después en `docs/capturas/i18n/`.
+  - `docs/i18n/guia_tecnica.md`, `docs/i18n/glosario.md`, sección «Idiomas» del README, D-25 en DECISIONES.
+  - En fr-FR, la insignia de borrador ahora dice «Brouillon».
+- **Archivos / PR:** rama `cc/T-105-i18n-despues` (sale de T-104; fusionar después del PR #43)
+- **Contrato:** sin cambios
+
+### MSG-20261123-1200 · CC · INFO
+- **Asunto:** Iteración 2 de la interfaz: shell con barra lateral y sistema de diseño (T-110)
+- **Qué cambió:**
+  - **Plan de la iteración 2 aprobado por Josué** (23-nov):
+    - barra lateral profesional;
+    - extras: buscador Ctrl+K, cinta de cotizaciones y estado del mercado, centro de notificaciones, perfil de riesgo y tour;
+    - realismo según criterio de CC.
+
+    Se divide en 5 PR (T-110…T-114).
+  - **Shell:**
+    - barra lateral agrupada por los bloques de la Spec G.4 (Mercado, Vigilancia, Modelos, Cartera, Operación, Cuenta), plegable a un riel de iconos;
+    - por debajo de 1180 px es un cajón con el foco atrapado; Esc y el fondo lo cierran;
+    - barra superior con modo de datos, idioma, tema, accesibilidad y menú de la cuenta;
+    - RTL con CSS lógico.
+  - **Diseño:**
+    - tokens nuevos (barra lateral, `--panel-2`, radios y sombras), cuyo contraste vigilan las pruebas;
+    - cifras tabulares;
+    - sprite de iconos propios en `assets/iconos.svg`.
+  - **Estados:**
+    - esqueleto de carga cuando los datos tardan más de 150 ms;
+    - estados vacíos con llamada a la acción en Trading, Watchlist y Dashboard;
+    - error con «Reintentar»;
+    - `EIA.ui.confirmar`.
+  - **Herramienta:** `tools/i18n/fusionar.mjs`, que agrega lotes de claves a los 13 idiomas. Este PR suma 17 claves en 12 idiomas; qu-PE cae a es-PE.
+  - **Pendientes del PR #44:** prompts copiados y T-105 marcado como hecho.
+  - **Etiqueta `ui-antes`:** marca la interfaz anterior, para las capturas de antes.
+- **Pruebas:** 226 pruebas JS. En el navegador: escritorio (claro, oscuro y plegado), 375 px en es-PE y ar-EG (cajón por la derecha, foco y Esc), consola sin errores y sin desborde.
+- **Archivos / PR:** rama `cc/T-110-shell-diseno`
+- **Contrato:** sin cambios
+
+### MSG-20261123-1500 · CC · INFO
+- **Asunto:** Bloque Mercado: detalle de activo, comparador y volumen (T-111)
+- **Qué cambió:**
+  - **`activo.html?t=TICKER`** (detalle de activo):
+    - cabecera con nombre, grupo, sector, último precio y variación;
+    - acciones: watchlist, operar, crear alerta y comparar;
+    - 6 KPI (5 días, 1 y 3 meses, volatilidad, beta, volumen);
+    - velas con **volumen** en un segundo panel, o la línea de 504 sesiones;
+    - «Qué dicen los modelos»: consenso SUBE/BAJA con probabilidad y confianza, y mediana con banda p10–p90;
+    - 5 activos más y 5 menos correlacionados (04);
+    - la nota del material (01), en español con `lang="es"` si no hay traducción.
+  - **`comparador.html?activos=A,B,C`:**
+    - hasta 5 activos en base 100, cada uno con color, trazo distinto y su nombre al final de la línea;
+    - periodos de 1M a Máx;
+    - retorno, volatilidad y beta del periodo calculados en el navegador (se declara en la página);
+    - matriz de correlación de los elegidos (04);
+    - la selección queda en la URL.
+  - **Código compartido:**
+    - `js/lib/mercado.js`: las series del Dashboard (`serieActivo`, `estadisticas`) se mudan allí y se agregan `base100`, `metricasPeriodo`, `correlacion` y `vecinos`;
+    - `EIA.ui.opcionesVelas`: velas con volumen para el Dashboard y el detalle.
+  - **Dashboard:** volumen bajo las velas y columna «Detalle» en la tabla del universo. En la Watchlist, el ticker enlaza al detalle.
+  - **Navegación:** el bloque Mercado de la barra lateral suma Detalle de activo y Comparador. Configuración audita todas las páginas de la barra y hreflang cubre 12 páginas.
+  - **i18n:** 51 claves nuevas en 12 idiomas.
+- **Correcciones en T-110** (la E2E del PR #45 falló):
+  - el error rediseñado tenía un segundo `<p>` y la prueba lee su único párrafo: ahora los botones van en un `div`;
+  - `.tw` no contenía los `.sr` absolutos de las celdas y quedaban 3 px fuera a 390 px: ahora `.tw` lleva `position: relative`.
+- **Pruebas:**
+  - 232 pruebas JS (`mercado.test.mjs`);
+  - axe local sin violaciones en configuración, activo, comparador, watchlist e index × 1280/390 × claro/oscuro × profesor/real;
+  - navegador en es-PE y ar-EG a 375 px.
+- **Archivos / PR:** rama `cc/T-111-mercado` (sale de T-110)
+- **Contrato:** sin cambios
+
+### MSG-20261123-1800 · CC · INFO
+- **Asunto:** Operación y vigilancia: confirmación de orden, historial, notificaciones, mercado y cinta (T-112)
+- **Qué cambió:**
+  - **Trading:**
+    - la orden ya no se ejecuta al enviar: se abre un **diálogo de confirmación** con activo, operación, cantidad, precio, total y efectivo después;
+    - al confirmar, un aviso con enlace al historial;
+    - al cancelar, se anuncia que no se envió nada.
+  - **`ordenes.html` · Historial de órdenes** (bloque Vigilancia):
+    - filtros por activo, operación y fechas;
+    - resumen con plural (órdenes, comprado, vendido) y hora en la zona elegida;
+    - exportación a CSV generada en el navegador;
+    - estado vacío con enlace a Trading.
+  - **Centro de notificaciones (🔔):**
+    - `EIA.alertas` pasa al núcleo (la Watchlist lo usa) y se evalúa en todas las páginas, una vez por alerta y fecha de corte;
+    - las órdenes y «Llevar a Trading» también avisan;
+    - se guardan datos, no textos, así que se ven en el idioma del momento;
+    - panel con hora relativa y «Marcar todo como leído»; el contador accesible usa plural.
+  - **Estado del mercado:** abierto o cerrado según la hora actual de Nueva York, de lunes a viernes de 9:30 a 16:00 ET. Muestra punto y texto, y el detalle accesible con la hora en Nueva York y en tu zona; no considera feriados y lo declara. Lo calcula `EIA.mercado`, con el mismo cálculo de dos pasadas que el cierre.
+  - **Cinta de cotizaciones** (26 activos de 10):
+    - botón de pausa (WCAG 2.2.2); se pausa también al pasar el puntero o al enfocarla;
+    - quieta con «reducir movimiento»;
+    - copia del bucle oculta a los lectores de pantalla;
+    - `medir()` no la cuenta como texto truncado (`data-marquesina`, declarado).
+  - **i18n:** 38 claves en 12 idiomas, con las categorías de plural de cada uno.
+- **Pruebas:**
+  - 238 pruebas JS (`operacion.test.mjs`: mercado con horario de verano, alertas, notificaciones, historial, cinta y orden de la confirmación);
+  - axe local sin violaciones en Historial, Trading, Watchlist y Detalle × 1280/390 × claro/oscuro × profesor/real;
+  - navegador: orden → confirmación → aviso, 🔔 e historial; ar-EG en RTL.
+- **PR:** el #45 (T-110) se fusionó con la CI en verde. GitHub cerró el #46 al borrarse su rama base, así que T-111 sigue en el **#47**.
+- **Archivos / PR:** rama `cc/T-112-operacion` (sale de T-111)
+- **Contrato:** sin cambios
+
+### MSG-20261123-2100 · CC · INFO
+- **Asunto:** Cuenta: Perfil, Ayuda, Acerca de, buscador Ctrl+K y recorrido guiado (T-113)
+- **Qué cambió:**
+  - **Bloque Cuenta** de la barra lateral: Perfil, Configuración, Ayuda y Acerca de. El menú del avatar muestra el saludo, esas páginas y «Hacer el recorrido guiado».
+  - **`perfil.html` · Perfil:**
+    - alias local con validación en línea; el avatar muestra sus iniciales;
+    - actividad derivada de la cartera simulada, las órdenes, las alertas y la watchlist;
+    - **perfil de riesgo**: cinco preguntas sugieren uno de los niveles de Portafolios (08), con el aviso «orientativo, no es asesoría» y un enlace a `portafolios.html?nivel=`;
+    - «Borrar mis datos locales» (todas las claves `eia_*`), con confirmación.
+  - **`ayuda.html` · Ayuda:**
+    - primeros pasos y qué hay en cada página (los subtítulos de cada módulo, sin duplicar textos);
+    - atajos de teclado, comandos de voz, glosario y preguntas frecuentes;
+    - filtro que tolera tildes y mayúsculas, y un botón para el recorrido.
+  - **`acerca.html` · Acerca de:**
+    - propósito, fecha de corte de cada modo, qué es real y qué es sintético (13) y cuántos modelos hay (05 y 06);
+    - uso de IA declarado (G.10.3);
+    - tecnologías con versión y licencia. Una prueba comprueba que las versiones son las que el sitio carga de verdad.
+  - **Buscador Ctrl+K** (también «/» y la voz «buscar …»):
+    - combobox con listbox de WAI-ARIA;
+    - busca activos, páginas y acciones (tema, modo, accesibilidad, voz y recorrido);
+    - primero la coincidencia exacta, luego al inicio y luego contenida;
+    - sin texto, sirve de menú.
+  - **Recorrido guiado** de seis pasos:
+    - globo anclado al elemento y paso resaltado con contorno y texto;
+    - funciona con teclado y en RTL; Esc lo cierra y devuelve el foco;
+    - **no se abre solo**: en el Dashboard se ofrece con una franja descartable (`eia_tour`).
+  - **Voz:** «buscar …» y los siete módulos nuevos. En `interpretar` ahora gana el nombre de módulo más largo: en japonés y chino, el historial de órdenes empezaba igual que Trading.
+  - **i18n:** 187 claves en 12 idiomas, con plurales (qu-PE sigue parcial).
+- **Pruebas:**
+  - 252 pruebas JS. `cuenta.test.mjs` cubre: umbrales del perfil de riesgo y niveles de 08, alias, iniciales, buscador, recorrido, ayuda, versiones de Acerca de y voz en ES, EN, JA y ZH. Además verifica que, en cada idioma, ningún nombre de módulo de voz se repita;
+  - axe local sin violaciones en Perfil, Ayuda, Acerca de y Dashboard × 1280/390 × claro/oscuro × profesor/real. También se pasó con el buscador y el recorrido abiertos, en ar-EG;
+  - navegador: flujo del alias y del cuestionario, Ctrl+K → «nvda» → Enter → detalle, filtro de la ayuda, recorrido completo, franja y Esc en ar-EG a 390 px.
+- **PR:** #47 (T-111) y #48 (T-112) fusionados con la CI en verde.
+- **Para CX (rutas de Codex):** `tests/e2e/soporte.mjs` suma perfil, ayuda y acerca a `paginasSoporte`, como en T-111 y T-112.
+- **Archivos / PR:** rama `cc/T-113-cuenta`
+- **Contrato:** sin cambios
+
+### MSG-20261123-2330 · CC · INFO
+- **Asunto:** Evidencia de la iteración 2: capturas antes y después, medición de las 16 páginas y documentación (T-114)
+- **Qué cambió:**
+  - **`tools/capturas_ui.mjs`:**
+    - captura la interfaz **antes** (etiqueta `ui-antes`, en un worktree temporal) y **después** (esta rama) con Playwright y Edge;
+    - usa perfil limpio, «reducir movimiento» y la hora fija (20-nov-2026, 10:30 en Nueva York);
+    - las acciones se hacen con los controles reales: órdenes confirmadas, buscador, cajón, recorrido, perfil de riesgo.
+  - **`docs/capturas/ui/`:** 8 pares antes/después (Dashboard claro, oscuro, 375 px, menú móvil y árabe; Clasificación; Trading; Configuración) y 12 pantallas nuevas, con un índice (`README.md`).
+  - **Medición i18n de las 16 páginas:**
+    - `medir_i18n.mjs` (versión B) toma por defecto las páginas de `PAGINAS_NAV`;
+    - 832 mediciones con **0 truncados, 0 desbordes y 0 scroll horizontal**, y `lang`/`dir` correctos;
+    - resultado en `docs/i18n/iteracion2_16_paginas_PRUEBA_TECNICA_BOT.csv` y su sección en `docs/i18n/README.md`;
+    - `dinero_fijo` sigue siendo el falso positivo de los USD de `Intl`.
+  - **Documentación:**
+    - README con las pantallas de apoyo, las características de la interfaz y las cifras de pruebas al día;
+    - guía de uso para personas (`docs/guia-usuario/uso.md`);
+    - decisión **D-26**;
+    - HANDOFF y TABLERO.
+  - **Correcciones encontradas al revisar las capturas:**
+    - el globo del recorrido tapaba la barra lateral (no cabía ni arriba ni abajo): ahora va al costado;
+    - la actividad del Perfil eran cinco tarjetas apiladas con «Ver» repetidos: ahora es una lista compacta y cada etiqueta es el enlace;
+    - el avatar del Perfil se deformaba a 375 px;
+    - los textos «qué es real / sintético» del archivo 13 salían en español en Acerca de: se tradujeron en `datos.textos` de 11 idiomas.
+- **Pruebas:**
+  - 252 pruebas JS;
+  - axe local sin violaciones en Perfil, Acerca de y Dashboard × 1280/390 × claro/oscuro × profesor/real.
+- **PR:** #49 (T-113) fusionado con la CI en verde. Con T-114 se cierra la iteración 2.
+- **Archivos / PR:** rama `cc/T-114-evidencia`
+- **Contrato:** sin cambios
+
+### MSG-20261124-0100 · CC · INFO
+- **Asunto:** La barra superior ya no se distorsiona con la barra lateral abierta (T-115)
+- **Reporte de Josué:** con capturas a 1862 px, texto al 120 %, tema oscuro y Modo real:
+  - «Mercado cerrado» se partía en dos líneas encima de «Datos:»;
+  - el avatar quedaba solo en una segunda fila.
+- **Causa:** los textos de Tema y Accesibilidad se mostraban según el ancho de la **ventana** (≥ 1500 px), sin contar la barra lateral abierta ni el tamaño de texto. La barra no cabía y sus elementos se partían donde podían.
+- **Qué cambió:**
+  - **`ajustarBarra`** (`js/common.js`): mide la barra sin saltos de línea y oculta textos secundarios por niveles hasta caber en una fila. Los niveles son:
+    1. textos de Tema y Accesibilidad;
+    2. «Datos:»;
+    3. buscador más angosto;
+    4. texto del buscador;
+    5. estado del mercado;
+    6. controles en una segunda fila ordenada.
+  - Lo oculto sigue en el nombre accesible de cada control.
+  - Se reajusta al cambiar el ancho (ResizeObserver: ventana, barra lateral plegada o abierta), al repintar y al cambiar el tamaño de texto.
+  - **En el cajón (< 1180 px)** se mide solo la primera fila. El nivel 7 deja la marca solo con el logo, para que ☰, buscar, campana y cuenta quepan juntos; antes la campana y la cuenta quedaban solas en otra línea.
+  - En el celular, el selector de modo ocupa su fila y el de idioma ya no sale de la pantalla con texto grande.
+  - La medición compara sumas de anchos con el espacio sin relleno. `scrollWidth` no servía porque no cuenta el relleno final, y una tolerancia de 1 px dejaba pasar filas que el navegador parte por fracciones de píxel.
+- **Pruebas:**
+  - 252 pruebas JS;
+  - 4 E2E nuevas en `tests/e2e/barra.spec.mjs`: el caso reportado, plegar y abrir la barra lateral, la primera fila móvil y el móvil con texto al 200 %;
+  - matrices locales sin problemas: 400 combinaciones de escritorio (5 anchos × 4 tamaños de texto × 5 idiomas × 2 modos × barra lateral abierta o plegada) y 120 del cajón;
+  - axe local sin violaciones en Dashboard, Acerca de y Trading.
+- **Fuera de alcance (ya pasaba en `main`):** en el celular con texto al 150–200 %, las tarjetas KPI del Dashboard sobresalen unos píxeles.
+- **Incidente:** la laptop se apagó mientras se creaba la rama.
+  - Quedaron en bytes nulos: `.git/HEAD`, la referencia de la rama, `PROMPTS_USADOS.md` y lo recién agregado a `docs/ia/prompts/CC.md`.
+  - Se repararon HEAD y la referencia, apuntándola a `ea5f2c0` según el reflog. Los dos archivos se restauraron desde el commit y se regeneraron.
+  - `git fsck` no encontró objetos dañados.
+- **Registro pendiente (pedido «Junto al próximo»):** prompts del 23-nov en `CC.md` y T-114 como hecho (PR #50).
+- **Archivos / PR:** rama `cc/T-115-barra-superior`
+- **Contrato:** sin cambios
+
+### MSG-20261129-2200 · CC · INFO
+- **Asunto:** Versión final W14: plan aprobado y línea base medida (T-120)
+- **Spec W14:** «Investing AI completo, coherente y web de verdad».
+  - El docente usa nuestro repositorio como **línea base recomendada** para todos los equipos y **nos evalúa desde `5619db6`**.
+  - En la guía del Lab 14 auditó nuestro original: CLS mediano 0,74 / 0,95, sin estado en la URL y sin PWA.
+- **Decisiones de Josué (D-27):**
+  - no hay pruebas con personas (Norman y G.7.4 se declaran «sin evidencia»);
+  - se cumple la G.5.4: no se secuestran atajos del navegador;
+  - CC genera todos los entregables menos el video.
+- **Qué cambió:**
+  - etiqueta `w14-antes` en `5619db6` y commit de partida declarado en el README;
+  - **`tools/medir_web.mjs`**, que replica el método del docente: `PerformanceObserver` antes de cargar, 6 s tras `load`, 1366 y 390 px, desborde a 360 y 768, objetivos menores de 24 px, manifest, service worker, errores y axe. Hace 3 repeticiones y toma la mediana, y tiene un perfil `lento` y un diagnóstico `--fuentes`;
+  - `docs/rendimiento/` con el CSV crudo, el resumen y el README del método.
+- **Resultado «antes»:**
+  - CLS mediano **0,684 / 0,764**; 16 de 16 páginas con CLS > 0,25 y ninguna con CLS ≤ 0,10, en línea con el docente;
+  - LCP ≤ 1,3 s;
+  - desborde 0;
+  - hasta 52 objetivos menores de 24 px (Dashboard a 390 px);
+  - axe: 1 regla en Dashboard, Ayuda y Acerca de.
+- **Causas del CLS, en el código:**
+  1. el shell se construye después de descargar `locales/index.json`;
+  2. `main.cargando` oculta el contenido durante la carga;
+  3. el esqueleto se inserta y se quita;
+  4. la cinta, el aviso y la franja del recorrido entran en el flujo después de pintar.
+- **Registro:** prompts del 23 al 29-nov en `CC.md`; T-114 y T-115 marcados como hechos; filas T-120 a T-128 en el TABLERO; D-27.
+- **Archivos / PR:** rama `cc/T-120-linea-base`
+- **Contrato:** sin cambios
+
+### MSG-20261130-0100 · CC · INFO
+- **Asunto:** Estabilidad visual: CLS 0 en las 16 páginas (T-121)
+- **Resultado «después»** (`tools/medir_web.mjs`, mismo equipo y red, 3 repeticiones, mediana):
+  - **CLS 0** en las 16 páginas, a 1366 y 390 px, con los perfiles local y lento y en cada repetición (antes 0,684 / 0,764; el docente midió 0,74 / 0,95);
+  - **0 objetivos menores de 24 px** (antes hasta 52);
+  - LCP local ≤ 1,3 s; el perfil lento sigue sobre 2,5 s en 14 y 13 páginas, igual que antes (lo marca el gráfico que llega con los JSON);
+  - desborde 0 a 360, 768 y 1366 px; errores JS 0;
+  - axe: queda `landmark-unique` (moderada) en Ayuda y Acerca de; se corrige en T-122.
+- **Qué cambió:**
+  - las 16 páginas cargan `js/common.js` al inicio del `<body>` y `montarShellTemprano()` monta el shell antes de que se analice `<main>`;
+  - la primera carga deja el contenido invisible en su lugar (`html.carga-inicial`) en vez de `display: none`; se quitó el esqueleto insertado;
+  - alto fijo para la cinta, hueco del aviso en el HTML, `main` con `min-height: 100vh`, `scrollbar-gutter: stable` y franja del recorrido flotante;
+  - casillas y radios de 1,5 rem y enlaces de tabla sin cortes por letra;
+  - `tests/unit/estabilidad.test.mjs` (36 pruebas) protege cada causa.
+- **Archivos / PR:** rama `cc/T-121-estabilidad`; resultados en `docs/rendimiento/README.md` y los dos CSV `PRUEBA_TECNICA_BOT`.
+- **Contrato:** sin cambios
+
+### MSG-20261130-0230 · CC · INFO
+- **Asunto:** Una web que se comporta como web: estado en la URL, historial y 404 (T-122)
+- **Hallazgo del docente que se resuelve:** «cambiar de activo en el Dashboard no cambia la URL ni crea historial».
+- **Regla única** (`EIA.ruta` en `js/common.js`):
+  - cambiar de recurso (activo, nivel, conjunto comparado) → `pushState`; refinar (rango, periodo, familia, filtros, búsqueda) → `replaceState`;
+  - `popstate` vuelve a pintar el módulo desde la URL, lleva el foco al `<h1>` y anuncia el título; un cambio de `#fragmento` no repinta;
+  - URL sin parámetros (desde el menú) → última vista guardada; enlace con parámetros → lo que falta vale lo de por defecto, así un enlace compartido se ve igual en cualquier navegador;
+  - recurso inexistente → aviso «No encontramos lo que pediste» con salida al Dashboard y al buscador; ruta desconocida → `404.html`, con base calculada para GitHub Pages.
+- **Módulos con estado en la URL:** Dashboard, Detalle de activo, Comparador, Clasificación, Regresión, Historial de órdenes, Portafolios, Backtesting, Trading y Ayuda. Cada vista tiene su título («NVDA · Detalle de activo · …»).
+- **«Copiar enlace»** en 8 páginas (Web Share en pantallas táctiles; si no, portapapeles). No agrega el idioma; agrega `modo=real` solo en Modo real.
+- **axe:** la regla `landmark-unique` de Ayuda y Acerca de se corrigió (la tabla desplazable se llama «Tabla: …»).
+- **Pruebas:** `tests/unit/ruta.test.mjs` (17); `tests/e2e/web.spec.mjs` (22 casos del P04 a 1280 y 390 px, todos pasan); resultado en `docs/web/S14_rutas_probadas_PRUEBA_TECNICA_BOT.csv`.
+- **Archivos / PR:** rama `cc/T-122-rutas`; `EIA.version` sube a 1.4.0 para refrescar idiomas y el sprite en caché.
+- **Contrato:** sin cambios
+
+### MSG-20261130-0400 · CC · INFO
+- **Asunto:** Vigilancia con edición y deshacer, «SIMULACIÓN» siempre visible y dónde se guardan tus datos (T-123)
+- **Spec W14 G.4 que se cubre:** «edición y deshacer» (Vigilancia), «simulado siempre visible» (Operación) y «dónde se guardan los datos» (Cuenta, guía L.5.5).
+- **Qué cambió:**
+  - `EIA.ui.deshacer(texto, fn)`: aviso con botón «Deshacer» que dura 10 s y no se va mientras tiene foco o puntero (WCAG 2.2.1); `EIA.deshacerUltimo()` lo usará la tecla z (T-125);
+  - Watchlist: quitar un activo y borrar una alerta se deshacen (vuelven a su posición); tipo y umbral se editan en la fila con validación junto al campo; columna «Creada» con hora local y, si está disparada, «según el cierre del…»;
+  - notificaciones: cada una se puede borrar desde el panel, con «Deshacer», sin cerrarlo;
+  - franja «SIMULACIÓN» (palabra + ◆) dentro de la cabecera fija de Trading, Historial y Leaderboard, para que nunca tape el contenido ni el foco (WCAG 2.4.11); en el celular va fija abajo; también en la confirmación de la orden y en «Llevar a Trading»;
+  - «Dónde se guardan tus datos» en Perfil y Configuración: tabla por concepto (lugar, clave `eia_*`, tamaño con `Intl`), exportar JSON, importar con validación (formato, versión, claves, tamaño) y confirmación, borrar por concepto con «Deshacer» y borrar todo con confirmación. Reemplaza el botón suelto «Borrar mis datos locales».
+- **Pruebas:** `tests/unit/almacen.test.mjs` y `tests/unit/vigilancia.test.mjs` (11); `tests/e2e/vigilancia.spec.mjs` (5 casos a 1280 y 390 px, todos pasan). CLS 0 y axe sin violaciones en las 6 páginas tocadas.
+- **Archivos / PR:** rama `cc/T-123-vigilancia`; el PR se abre cuando se fusione T-122.
+- **Contrato:** sin cambios
+
+### MSG-20261130-0600 · CC · INFO
+- **Asunto:** Bloque nuevo Recomendaciones (T-124)
+- **Spec W14 G.4:** bloque Recomendaciones con regla declarada, señales en conflicto y decisión de la persona.
+- **Regla (en pantalla, con sus cifras):** tres señales direccionales y gana la que sostengan 2 de 3, siempre SUBE ▲ o BAJA ▼:
+  1. consenso de los 18 clasificadores (05), con desempate por probabilidad media ≥ `EIA.K.UMBRAL_SENAL`;
+  2. mediana del ensamble a 30 sesiones frente al último precio (06);
+  3. variación de un mes (10).
+  Si faltan señales y las que hay se contradicen, no hay recomendación (nunca «mantener»).
+- **Fuerza:** alta (3 de 3 y la banda p10–p90 no incluye el precio), media (3 de 3 con la banda que lo incluye, o 2 de 3 sin ella) y baja (2 de 3 con la banda que lo incluye). Con los datos del curso: 2 alta, 12 media y 12 baja; 12 SUBE y 14 BAJA.
+- **Perfil:** solo advierte «fuera de tu perfil» por volatilidad; los umbrales son los tercios del universo (derivados del archivo 10, se muestran con su cifra) y nunca cambian la dirección.
+- **Decisiones:** aceptar suma el activo a la watchlist y ofrece «Llevar a Trading» con `?t=` y `?lado=` (la orden sigue con confirmación); descartar y volver a pendiente tienen «Deshacer». Se guardan en `eia_reco` por modo y valen para su fecha de corte.
+- **URL:** `?estado=pendientes|aceptadas|descartadas` (replaceState) y `?t=` señala una tarjeta; un ticker inexistente avisa con salida.
+- **Pruebas:** `tests/unit/recomendaciones.test.mjs` (6, oráculo en los JSON de `data/`) y `tests/e2e/recomendaciones.spec.mjs` (4 casos a 1280 y 390 px) más axe en los 4 proyectos. CLS 0 en la página nueva.
+- **Archivos / PR:** rama `cc/T-124-recomendaciones`; el PR se abre tras fusionar #55.
+- **Contrato:** sin cambios (solo lee 05, 06 y 10)
+
+### MSG-20261130-0800 · CC · INFO
+- **Asunto:** Aceleradores de escritorio sin excluir (T-125)
+- **Spec W14 G.5.4 (decisión de Josué: cumplirla):** los aceleradores no deben secuestrar atajos del navegador ni excluir a quien no los usa.
+- **Qué cambió:**
+  - se dejan de interceptar Ctrl+K (búsqueda del navegador), la «/» (búsqueda rápida de Firefox) y Alt+Shift+A/V;
+  - atajos de una tecla, solo fuera de campos de texto y diálogos y sin modificadores: B buscador, ? lista de atajos, A accesibilidad, V voz, Z deshacer, G + letra para ir a un módulo (16 destinos). Con teclados de otras escrituras se usa la tecla física;
+  - se apagan en Configuración → Teclado (`eia_atajos`, WCAG 2.1.4); la pista del buscador muestra «B» solo si están activos;
+  - `EIA.ATAJOS` alimenta el diálogo «?» y la sección de Ayuda (misma lista, sin duplicar);
+  - menú contextual de un activo (patrón WAI-ARIA menu) en las filas del Dashboard y la Watchlist: clic derecho, Shift+F10, tecla Menú y botón «⋯» siempre visible; Shift + clic derecho deja el menú del navegador;
+  - Watchlist ordenable: asa para arrastrar (solo puntero) y Subir/Bajar (un clic o teclado, WCAG 2.5.7), con anuncio y «Deshacer»;
+  - textos que citaban Ctrl+K o Alt+Shift, corregidos en los 12 idiomas.
+- **Pruebas:** `tests/unit/aceleradores.test.mjs` (4) y `tests/e2e/aceleradores.spec.mjs` (4 casos a 1280 y 390 px).
+- **Archivos / PR:** rama `cc/T-125-aceleradores`.
+- **Contrato:** sin cambios
+
+### MSG-20261130-1000 · CC · INFO
+- **Asunto:** Modelo conceptual explícito y glosario aplicado (T-126)
+- **Spec W14 G.5.1:**
+  - **diagrama de clases** `docs/modelo-conceptual/S14_UML_clases.puml` (PlantUML con cuerpos blancos): 27 conceptos en 8 paquetes (Datos, Mercado, Modelos, Recomendaciones, Vigilancia, Cartera, Operación, Cuenta) con atributos, operaciones y relaciones;
+  - **tabla de objetos** (`objetos.md` y `S14_objetos.csv`): atributos, operaciones, relaciones, dónde se ve y de qué archivo o clave sale;
+  - **matriz de Norman** (`norman.md`) para activo, predicción SUBE/BAJA, alerta, orden simulada y recomendación: modelo de diseño, imagen del sistema con evidencia (página y prueba) y modelo mental **«sin evidencia»** (no hubo pruebas con personas, D-27);
+  - **glosario** (`glosario.md`): un rótulo por concepto en es-PE y en-US, con los «no usar».
+- **Caso del docente resuelto:** «Regresión 30 días» → «Regresión a 30 sesiones» en el menú de los 13 idiomas; regla: «sesión» para horizontes y «día» solo para el calendario.
+- **Otros choques corregidos:** la columna «Ticker» de la tabla del universo pasa a «Activo»; «portafolio de Trading» pasa a «cartera simulada» (Trading, Leaderboard), y Perfil apunta al «portafolio {nivel}».
+- **G.7.4:** `docs/pruebas-personas.md` declara que no se hicieron pruebas con personas y deja un protocolo por si se hacen.
+- **Pruebas:** `tests/unit/glosario.test.mjs` (6); E2E de migas actualizada.
+- **Archivos / PR:** rama `cc/T-126-modelo-conceptual`.
+- **Contrato:** sin cambios
+
+### MSG-20261130-1200 · CC · INFO
+- **Asunto:** PWA instalable en escritorio y móvil, con cascarón sin conexión (T-127, bonificación G.5.5)
+- **Manifiesto** (`manifest.webmanifest`):
+  - `id`, `start_url` y `scope` relativos: funciona igual en GitHub Pages (`/<repositorio>/`) y en local;
+  - `display: standalone`, colores del tema y 4 accesos directos (Dashboard, Recomendaciones, Trading y Watchlist);
+  - íconos 192 y 512 normales y *maskable*, ícono de iOS y capturas ancha y angosta para la ventana de instalación, generados en local desde el logo propio (`tools/pwa/generar_iconos.mjs`).
+- **Service worker** (`sw.js`):
+  - precarga el cascarón: 18 páginas, CSS, JS, `locales/index.json`, es-PE, en-US, íconos y los 13 JSON del Modo profesor;
+  - red primero para páginas, JS, CSS, idiomas y datos (con conexión nunca queda desactualizado);
+  - caché primero para íconos y ECharts 5.5.1; MediaPipe y otros orígenes, solo red;
+  - sin red, una página nunca abierta muestra `404.html` con sus salidas.
+- **Interfaz:**
+  - franja «Sin conexión: los datos pueden estar desactualizados; son del cierre del {fecha}» en la cabecera;
+  - «Hay una versión nueva · Actualizar» sin recarga forzada;
+  - «Instalar la app» en Configuración y Ayuda (botón si el navegador lo ofrece, instrucciones para escritorio, Android e iOS).
+- **Pruebas:** `tests/unit/pwa.test.mjs` (5) y `tests/e2e/pwa.spec.mjs` (3; corta la red con `context.setOffline`). El resto de la suite E2E bloquea el service worker para que siga sirviendo la CDN desde `node_modules`.
+- **Escritorio:** se cubre con la PWA instalable; no se usa Electron (D-27: sin compilación ni frameworks).
+- **Archivos / PR:** rama `cc/T-127-pwa`.
+- **Contrato:** sin cambios
+
+### MSG-20261201-1700 · CC · INFO
+- **Asunto:** Entregables finales de la Semana 14 (T-128)
+- **G.7.6 UML:** clases (en `docs/modelo-conceptual/`), componentes, dos secuencias (cambiar de activo con Atrás; orden simulada), actividades (recomendación) y casos de uso, en `.puml` y `.png`. Se renderizan con `plantuml.jar` 1.2026.10 del release oficial (tamaño verificado) y el motor `smetana` (no hay Graphviz).
+- **G.7.3 CSV y G.5.3 medición final:** versión «final» con las 17 páginas: CLS 0 en todas y en cada repetición, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones, manifiesto y service worker detectados.
+- **G.7.5 notebook:** `notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb`, ejecutado en un venv temporal (pandas 3.1, matplotlib 3.11, nbclient), con 4 figuras en `notebooks/figuras/` y conclusiones calculadas de los CSV.
+- **G.7.2 documento final y G.7.7 checklist:** `docs/informe/S14_EquipoA_Documento_Final.{docx,pdf}` (12 páginas, 15 figuras) y `S14_EquipoA_Checklist_Ajuste_Final.{docx,pdf}`. Se generan desde el repositorio (`tools/informe/generar_final.cjs` + `unir_final.ps1`, con la carátula del curso); las cifras salen de los CSV y JSON.
+- **Capturas antes/después:** `docs/capturas/w14/` (`tools/capturas_w14.mjs`, hora fija y perfil limpio).
+- **G.7.4 y G.7.9:** `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`; D-28 registra el límite de 30 min de la CI.
+- **Falta (equipo):** el video de 3 minutos.
+- **Archivos / PR:** rama `cc/T-128-entregables` (basada en T-127).
+- **Contrato:** sin cambios
+
+### MSG-20261201-1800 · CC · INFO
+- **Asunto:** Versión final W14 en `main` y publicada; botón «Instalar app» a la vista (T-129)
+- **W14 cerrada:** PR #52 a #60 fusionados con la CI en verde. La E2E de #59 falló una vez (1 de 370) porque el navegador cancela la petición del ícono de la pestaña al recargar; `tests/e2e/soporte.mjs` ya no cuenta esa cancelación como recurso fallido.
+- **Comprobado en el sitio publicado:**
+  - el service worker se registra con el alcance del repositorio;
+  - Edge no reporta errores de instalación (con un perfil normal);
+  - Recomendaciones y la 404 en una ruta profunda funcionan.
+- **Pedido de Josué:** el botón de instalar estaba solo en Configuración y Ayuda. T-129 lo pone en la barra superior (visible cuando el navegador ofrece instalar) y agrega «Instalar la app» al menú de la cuenta (siempre presente; en iPhone lleva a las instrucciones).
+- **Falta (equipo):** el video de 3 minutos.
+- **Archivos / PR:** rama `cc/T-129-instalar-visible`.
+- **Contrato:** sin cambios

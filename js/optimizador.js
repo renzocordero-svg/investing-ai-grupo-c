@@ -1,7 +1,7 @@
 /* Módulo Optimizador: Markowitz, NSGA-II y NSGA-III (optimizador.html).
    Sigue las tareas y restricciones del prompt P05 de la guía más las extensiones del equipo
    (docs/contexto/PROMPTS_INICIALES.md, «extensiones_equipo modulo=optimizador») y la estructura de js/clasificacion.js.
-   En el Modo profesor las fronteras SOLO se leen del JSON (R-OPT-08): este archivo no crea Workers ni recalcula nada.
+   En el Modo DataLab las fronteras SOLO se leen del JSON (R-OPT-08): este archivo no crea Workers ni recalcula nada.
    Entradas: 07_optimizador_markowitz_nsga.json (fronteras, elegibles, tope), 05 y 06 (razón de cada elegible) y 10 (nombres). */
 (function (global) {
   "use strict";
@@ -311,7 +311,7 @@
     main.addEventListener("keydown", e => {
       if (!e.target.matches("#frontera .chart")) return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seleccionar(pos, true); $("#composicion").focus(); return; }
-      const n = navegar(pos, e.key, VIS.map(s => s.puntos.length));
+      const n = navegar(pos, EIA.teclaLogica(e.key), VIS.map(s => s.puntos.length)); // en RTL el eje X está espejado
       if (!n) return;
       e.preventDefault();
       pos = n; marcarFoco();

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import V from "../../js/a11y/voz.js";
 import { dato, leerJSON, leer } from "./_util.mjs";
 
-const gram = idioma => leerJSON("i18n", idioma + ".json").voz;
+const gram = idioma => leerJSON("locales", idioma + ".json").voz;
 const ES = gram("es-PE"), EN = gram("en-US");
 const activos = dato("10_dashboard_mercado.json").map(a => ({ ticker: a.ticker, nombre: a.nombre }));
 const di = (frase, G = ES) => V.interpretar(frase, G, activos);
@@ -62,7 +62,7 @@ test("«clic en …» guarda el texto que se busca en la página", () => {
 test("la gramática es la misma en los dos idiomas y la voz solo se carga bajo demanda", () => {
   assert.deepEqual(Object.keys(ES).filter(k => /^[gm]_/.test(k)).sort(), Object.keys(EN).filter(k => /^[gm]_/.test(k)).sort());
   for (const html of ["index.html", "clasificacion.html", "regresion.html"]) assert.ok(!leer(html).includes("voz.js"), html + " no carga voz.js por su cuenta");
-  assert.match(leer("js", "common.js"), /js\/a11y\/voz\.js/, "el núcleo la carga con Alt+Shift+V o al reanudar");
+  assert.match(leer("js", "common.js"), /js\/a11y\/voz\.js/, "el núcleo la carga con la tecla V o al reanudar");
 });
 
 test("T-90b: números dichos con palabras pasan a cifras (ES y EN)", () => {
@@ -102,4 +102,24 @@ test("T-90b: «clic en …» con varias palabras, abreviaturas, números y perio
 test("T-90b: sin espacios solo cuenta sobre palabras completas (una etiqueta larga con «…63 mínimo…» no es «3 meses»)", () => {
   assert.ok(V.puntuar("tres meses", "AAPL: último cierre USD 355.63 el 11 de noviembre; el mínimo fue USD 328.21", "es") < V.UMBRAL_CLIC);
   assert.ok(V.puntuar("3 m", "3M", "es") >= 1);
+});
+
+test("voz en cualquier escritura: normalización Unicode (NFKC/NFD), sin tashkeel y con el alef unificado en árabe (Lab 13)", () => {
+  assert.equal(V.normalizar("اَلتَّصْنِيفُ أداة"), "التصنيف اداه");
+  assert.equal(V.normalizar("ＡＢＣ　１２３"), "abc 123", "ancho completo → normal");
+  assert.equal(V.normalizar("Классификация!"), "классификация");
+});
+
+test("voz en japonés: el verbo va al final y no hay espacios («分類を開く»)", () => {
+  const G = leerJSON("locales", "ja-JP.json").voz;
+  assert.deepEqual(V.interpretar("分類を開く", G, activos), { accion: "ir", modulo: "clasificacion" });
+  assert.deepEqual(V.interpretar("バックテストに移動", G, activos), { accion: "ir", modulo: "backtesting" });
+  assert.equal(V.interpretar("購入をクリック", G, activos).texto, "購入");
+  assert.ok(V.puntuar("購入", "購入する") >= V.UMBRAL_CLIC, "en japonés «clic en» compara por subcadenas");
+});
+
+test("voz en árabe: «اذهب إلى التصنيف» abre Clasificación y «اللغة …» pide otro idioma", () => {
+  const G = leerJSON("locales", "ar-EG.json").voz;
+  assert.deepEqual(V.interpretar("اذهب إلى التصنيف", G, activos), { accion: "ir", modulo: "clasificacion" });
+  assert.deepEqual(V.interpretar("اللغة اليابانية", G, activos), { accion: "idioma", texto: "اليابانيه" });
 });

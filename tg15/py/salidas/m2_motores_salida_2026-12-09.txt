@@ -1,0 +1,37 @@
+TG15 Grupo C · Misión 2 · motores de sentimiento · ejecutado 2026-12-09 22:22 UTC
+Etiquetados: 593 | tasa base: 0.752 | dispositivo: GPU
+        motor                             nombre  cobertura  exactitud_balanceada  exactitud  F1_macro  segundos  ms_por_mensaje
+        vader                              VADER      0.686                 0.621      0.690     0.608       0.1            0.19
+           lm                  Loughran-McDonald      0.384                 0.652      0.575     0.569       0.7            1.17
+      finbert                            FinBERT      0.329                 0.727      0.687     0.652       4.6            7.82
+          llm           LLM libre (Qwen2.5-0.5B)      0.732                 0.698      0.770     0.692      41.6           70.17
+distilroberta DistilRoBERTa financiero (motor 5)      0.396                 0.738      0.740     0.693       2.3            3.85
+Mensajes en que al menos un motor dice positivo y otro negativo: 150 de 593
+Sentimiento FinBERT de noticias por activo:
+ticker   n  media    de  error_estandar
+  AAPL  69 -0.016 0.359           0.043
+  AMZN  52  0.032 0.365           0.051
+     B  52 -0.302 0.462           0.064
+   BHP  50  0.161 0.482           0.068
+   BVN  29  0.152 0.426           0.079
+   EPU  35  0.101 0.305           0.052
+   FSM  51  0.126 0.467           0.065
+ GOOGL  76 -0.009 0.405           0.046
+  META  75 -0.063 0.369           0.043
+  MSFT  71 -0.135 0.491           0.058
+  NVDA 103 -0.234 0.478           0.047
+   QQQ  53 -0.010 0.449           0.062
+  SCCO  48 -0.084 0.530           0.076
+   SPY  53 -0.236 0.464           0.064
+  TSLA  82 -0.414 0.472           0.052
+   XLB  49  0.075 0.450           0.064
+   XLC  53 -0.104 0.378           0.052
+   XLE  52 -0.058 0.511           0.071
+   XLF  49 -0.175 0.561           0.080
+   XLI  47  0.066 0.445           0.065
+   XLK  50 -0.043 0.546           0.077
+   XLP  50 -0.010 0.574           0.081
+  XLRE  53 -0.163 0.593           0.081
+   XLU  54 -0.000 0.461           0.063
+   XLV  52 -0.143 0.570           0.079
+   XLY  47 -0.159 0.497           0.073

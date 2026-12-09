@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="clustering_carteras.titulo_pagina">Clustering de carteras · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="clustering_carteras.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="clustering_carteras.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="clustering_carteras.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="clustering_carteras.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="clustering_carteras.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="clustering_carteras.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="clustering_carteras.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="clustering_carteras.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="clustering_carteras.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="clustering_carteras.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="clustering_carteras.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="clustering_carteras.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="clustering_carteras.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="clustering_carteras.html"></head>
+<body data-page="clustering_carteras">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/tg15.js"></script>
+<script src="js/lib/clustering_carteras_core.js"></script>
+<script src="js/common.js"></script>
+<main>
+<!-- [TG15 Grupo C] Misión 4: módulo de clustering de carteras con el botón «Enviar» -->
+<h1 data-i18n="clustering_carteras.titulo">Clustering de carteras</h1>
+<p class="sub" data-i18n="clustering_carteras.sub">Una cartera con muchos activos y pocos grupos efectivos parece diversificada y no lo está. Envíe una cartera y obtenga su reporte.</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p>
+<p id="fuente" class="mut"></p>
+<section class="card" aria-labelledby="h-elegir"><h2 id="h-elegir" data-i18n="clustering_carteras.h_elegir">1 · Elija la cartera</h2>
+<fieldset><legend data-i18n="clustering_carteras.legend">Carteras del sistema y quinta cartera de pesos iguales</legend><div id="opciones" class="lista-casillas"></div></fieldset>
+<details><summary data-i18n="clustering_carteras.armar">O arme una cartera propia (mínimo 3 activos; los pesos se normalizan a 100 %)</summary>
+<div id="propia" class="lista-casillas cuadricula-pesos"></div>
+<p class="acciones"><button type="button" id="b-propia" data-i18n="clustering_carteras.usar_propia">Usar mi cartera</button> <span id="msg-propia" role="status"></span></p></details>
+<p class="fila-corte"><label for="corte"><span data-i18n="clustering_carteras.corte_label">Corte del árbol (distancia)</span>: <output id="corte-v" for="corte">0,50</output></label>
+<input type="range" id="corte" min="0.2" max="0.9" step="0.05" value="0.5" aria-describedby="corte-ayuda"> <span id="corte-ayuda" class="mut" data-i18n="clustering_carteras.corte_ayuda">0,50 equivale a una correlación de 0,5. Más bajo = grupos más estrictos.</span></p>
+<p class="acciones"><button type="button" class="primary" id="b-enviar" data-i18n="clustering_carteras.enviar">Enviar al módulo de clustering</button> <button type="button" id="b-comparar" data-i18n="clustering_carteras.comparar">Comparar las 4 carteras</button></p></section>
+<section class="card" id="reporte" aria-live="polite"></section>
+<section class="card" id="comparacion" aria-live="polite"></section>
+<script src="js/clustering_carteras.js"></script>
+</main></body></html>

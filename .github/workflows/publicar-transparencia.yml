@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   # Cuando el flujo diario de la base actualiza data_real/, se vuelve a publicar el sitio con esos datos
   workflow_run:
-    workflows: ["Actualizar datos reales"]
+    workflows: ["Actualizar datos reales", "Actualizar señal de texto"]  # [TG15 Grupo C] + foto diaria del texto
     types: [completed]
     branches: [main]
 permissions:
@@ -65,6 +65,8 @@ jobs:
                   print(f"::warning title=Semáforo en ROJO::{a['activo']} sigue en ROJO")
           open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write("\n".join(lineas) + "\n")
           PY
+      - name: "[TG15 Grupo C] Validar los contratos del Tema 15 (si falla, no se publica nada)"
+        run: python tg15/py/validar_contratos_tg15.py
       - name: Armar el sitio
         run: |
           mkdir -p _site

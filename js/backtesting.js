@@ -127,7 +127,7 @@
     if (pm) {
       const tope = n => pctS(pm.perfiles[n].tope * 100, 0);
       $("#metodo").textContent = t("backtesting.metodo_navegador", { paso: pm.paso, ventana: pm.ventana, momentum: pm.momentum, comision: pm.comisionPb, tc: tope("Conservador"), tm: tope("Moderado"), ta: tope("Agresivo") });
-    } else $("#metodo").innerHTML = `${esc(t("backtesting.metodo"))} <span lang="es">${esc(D.c09.metodo)}</span>`;
+    } else $("#metodo").innerHTML = `${esc(t("backtesting.metodo"))} ${EIA.textoDatos(D.c09.metodo)}`;
   }
 
   /** Estilo de cada serie: carteras con línea gruesa continua, discontinua o de punto y raya; referencias punteadas y finas.
@@ -241,7 +241,7 @@
     idxTL = Math.min(idxTL, c.rebalanceos.length - 1);
     EIA.ui.segmentado($("#tl-cartera"), {
       etiqueta: t("backtesting.tl_cartera"), valor: carteraTL, opciones: claves.map(k => [k, EIA.nombre("nivel", k)]),
-      alCambiar(v) { carteraTL = v; pintarLineaTiempo(); }
+      alCambiar(v) { carteraTL = v; EIA.ruta.escribir({ nivel: v }); pintarLineaTiempo(); } // refina la vista: replaceState
     });
     $("#tl-fechas").innerHTML = c.rebalanceos.map((r, i) => `<li><button type="button" data-rebalanceo="${i}" aria-pressed="${i === idxTL}">${esc(t("backtesting.tl_boton", { n: i + 1, fecha: EIA.fmt.fecha(r.fecha) }))}</button></li>`).join("");
     pintarRebalanceo();
@@ -255,6 +255,8 @@
 <thead><tr><th scope="col" class="l">${esc(t("comun.activo"))}</th><th scope="col">${esc(t("backtesting.col_peso"))}</th></tr></thead>
 <tbody>${r.pesos.map(w => `<tr><th scope="row" class="l">${esc(w.ticker)}</th><td>${esc(pctS(w.peso * 100, 1))}</td></tr>`).join("")}</tbody></table>
 <p>${esc(r.turnover == null ? t("backtesting.tl_inicial") : t("backtesting.tl_turnover", { turnover: pctS(r.turnover * 100, 0), medio: pctS(c.turnover_medio * 100, 0) }))}</p>`;
+    // Un tramo angosto no muestra su ticker si no cabe (sin texto truncado, Lab 13): sigue en la etiqueta y en la tabla
+    Array.from(document.querySelectorAll("#tl-detalle .barra-apilada .seg")).forEach(s => { if (s.scrollWidth > s.clientWidth + 1) s.textContent = ""; });
   }
 
   function pintarInterpretacion() {
@@ -279,7 +281,7 @@ ${x.causas.length ? `<p>${esc(t("backtesting.causas_intro"))}</p><ul>${x.causas.
     const exceden = Object.entries(D.c09.carteras).map(([k, c]) => ({ k, max: pesoMaximo(c) })).filter(x => x.max > D.tope + 1e-9);
     const caja = $("#nota-tope");
     caja.hidden = !exceden.length;
-    // En el Modo profesor es una inconsistencia del material (N-3); en el real, una regla declarada en el método del archivo
+    // En el Modo DataLab es una inconsistencia del material (N-3); en el real, una regla declarada en el método del archivo
     if (exceden.length) caja.textContent = t(EIA.modo() === "real" ? "backtesting.nota_tope_real" : "backtesting.nota_tope", { lista: exceden.map(x => t("backtesting.nota_tope_item", { cartera: EIA.nombre("nivel", x.k), max: pctS(x.max * 100, 0) })).join(", "), tope: pctS(D.tope * 100, 0) });
   }
 
@@ -320,10 +322,12 @@ ${x.causas.length ? `<p>${esc(t("backtesting.causas_intro"))}</p><ul>${x.causas.
 
   function pintar(datos) {
     base = datos;
-    if (recalc && recalc.modo !== EIA.modo()) recalc = null; // al volver al Modo profesor se descarta
+    if (recalc && recalc.modo !== EIA.modo()) recalc = null; // al volver al Modo DataLab se descarta
     D = recalc ? Object.assign({}, datos, { c09: recalc.c09 }) : datos;
     S = series(D.c09);
-    if (!carteraTL) { const pedido = new URLSearchParams(global.location.search).get("nivel"); carteraTL = D.c09.carteras[pedido] ? pedido : null; }
+    // La cartera de la línea de tiempo sale de ?nivel= en cada pintado (Spec W14 G.5.2); uno inexistente avisa con salida
+    const claves = Object.keys(D.c09.carteras);
+    carteraTL = EIA.ruta.recurso("nivel", claves, claves[0], (pedido, nivel) => t("ruta.nivel_invalido", { pedido, nivel: EIA.nombre("nivel", nivel) }));
     enlazar();
     pintarFicha();
     pintarSeries();

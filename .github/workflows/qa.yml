@@ -53,7 +53,9 @@ jobs:
           GITLEAKS_ENABLE_SUMMARY: 'true'
   e2e:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # W14 suma las pruebas de rutas, vigilancia, aceleradores y PWA: con 15 min la suite ya no alcanza a terminar
+    # (aprobado por Josué el 30-nov-2026)
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:

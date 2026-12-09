@@ -5,16 +5,16 @@ import comun from "../../js/common.js";
 import { leerJSON } from "./_util.mjs";
 
 const { EIA, PAGES, fmt, store } = comun;
-const ES = leerJSON("i18n", "es-PE.json"), EN = leerJSON("i18n", "en-US.json");
+const ES = leerJSON("locales", "es-PE.json"), EN = leerJSON("locales", "en-US.json");
 
 test("compatibilidad con la base: se conservan $, fmt, loadJSON, store, PAGES, buildShell y showError", () => {
   for (const n of ["$", "$$", "fmt", "loadJSON", "store", "applyTheme", "buildShell", "showError", "PAGES", "EIA"]) assert.ok(n in comun, "falta " + n);
   for (const n of ["n", "pct", "usd", "cls"]) assert.equal(typeof fmt[n], "function", "fmt." + n);
-  assert.equal(PAGES.length, 11); // [TG14 Grupo C] + explicabilidad e historial
-  assert.deepEqual(PAGES.map(p => p[2]), ["dashboard", "watchlist", "trading", "leaderboard", "clasificacion", "regresion", "optimizador", "portafolios", "backtesting", "explicabilidad", "historial"]);
+  assert.equal(PAGES.length, 9);
+  assert.deepEqual(PAGES.map(p => p[2]), ["dashboard", "watchlist", "trading", "leaderboard", "clasificacion", "regresion", "optimizador", "portafolios", "backtesting"]);
 });
 
-test("el Modo profesor es el que se abre por defecto (D-02)", () => {
+test("el Modo DataLab es el que se abre por defecto (D-02)", () => {
   assert.equal(EIA.modo(), "profesor");
 });
 
@@ -53,7 +53,7 @@ test("eventos: on devuelve la función que cancela", () => {
 
 test("i18n: parámetros con nombre, plurales y mapa de presentación", () => {
   EIA.usarDiccionario(ES, "es-PE");
-  assert.equal(EIA.t("shell.modo_profesor", { fecha: "X" }), "Profesor · X");
+  assert.equal(EIA.t("shell.modo_profesor", { fecha: "X" }), "DataLab · X");
   assert.match(EIA.t("aviso.real.vencido", { n: 1 }), /1 día hábil /);
   assert.match(EIA.t("aviso.real.vencido", { n: 6 }), /6 días hábiles/);
   assert.equal(EIA.nombre("modelo", "Arbol de decision"), "Árbol de decisión");

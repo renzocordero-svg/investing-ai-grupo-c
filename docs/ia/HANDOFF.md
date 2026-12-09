@@ -4,9 +4,9 @@
 > Opus: contrasta este archivo con el código y con `git log`; no confíes ciegamente.
 
 ## Última actualización
-- Fecha y hora: 2026-11-19 (Lima)
+- Fecha y hora: 2026-12-01 (Lima)
 - Modelo: Claude Opus 5.5 (Claude Code)
-- Rama / último commit: `cc/docs-cierre-pr1` (PR #1 cerrado; «♪ Escuchar el consenso» también oculto; informe regenerado con esa frase corregida)
+- Rama / último commit: `cc/T-129-instalar-visible` (botón «Instalar app» a la vista)
 
 ## Hecho (con evidencia)
 
@@ -43,6 +43,13 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 | #31 | T-61 (parte) | **README profesional** (módulos, características, tecnologías con versiones, arquitectura, ejecución, pruebas, datos, accesibilidad, créditos) y «About» de GitHub (descripción, sitio, 20 temas) | Enlaces del README verificados |
 | #32 | T-90b | «Clic en …» por voz: por palabras, números dichos («tres meses» → 3M), opciones de listas y elección numerada entre botones repetidos (o «el segundo …») | 144/144; navegador: periodos del Dashboard, opción «ETF sectoriales», «Magníficas siete», «Elegir» ×3 con marcas, «el segundo», «cancelar» |
 | #34 | T-61, T-62, T-63 | **Entregables (autorizados por Josué el 18-nov; informe aprobado por él):** `docs/informe/S13_EquipoA_Informe.pdf` (+ `.docx` editable) con la carátula del equipo, `PROMPTS_USADOS.md` (21 entradas literales), `docs/guia-usuario/accesibilidad.md`, capturas en `docs/capturas/sitio` y `docs/capturas/figma`, generadores en `tools/` (`capturas.mjs`, `compilar_prompts.mjs`, `informe/`). Las capturas revelaron tres detalles visuales, corregidos: título del eje Y del Optimizador, etiquetas finales del Backtesting y casilla «Fuente legible» del Centro | 144/144; PDF de 10 páginas revisado página por página; copia literal de prompts comprobada (20/20) |
+| #35–#38 | — | PDF del informe aprobado; enlace de Figma verificado; «♪ Escuchar» y «♪ Escuchar el consenso» ocultos (sin función); regla global `[hidden] { display: none !important }` (arregla «Desde/Hasta» del Dashboard) | Navegador |
+| #39 | T-100 | **Lab 13, línea base «antes»:** etiqueta `i18n-antes`, `EIALib.i18nCalidad` (`medir()` del ejercicio 13.2, pseudolocalización, CSV) y `tools/i18n/medir_i18n.mjs` (Playwright, versión A/B) | CSV A de 72 filas en `docs/i18n/` |
+| #40 | T-101 | **Núcleo i18n:** `i18n/` → `locales/` + manifiesto `locales/index.json`; respaldo a es-PE; `lang`/`dir`; zona horaria (cierre 16:00 de Nueva York en la zona de la persona); Collator; pseudolocales `qps-ploc`/`qps-plocm`; fachada `I18N` del kit; selector por endónimo y franja de borrador; página **Configuración**; colores «rojo sube» para ja/zh/ko; hreflang | Pruebas JS; navegador |
+| #41 | T-102 | **RTL:** CSS lógico, ECharts espejado (`EIA.espejarGrafico`), flechas ← → invertidas (`EIA.teclaLogica`), fuentes por `:lang()`, bidi | RTL no agrega desbordes |
+| #42 | T-103 | **ar-EG, ja-JP (100 %) y qu-PE (parcial, 7 %)** + voz en cualquier escritura (normalización Unicode, CJK sin espacios, comando «idioma …») | 188 pruebas; 0 truncados y 0 desbordes (10 páginas × 4 idiomas × 375/1280) |
+| #43 | T-104 | **he-IL, zh-CN, ko-KR, hi-IN, ru-RU, pt-BR, fr-FR, de-DE** al 100 % (borradores con `_meta`), con su gramática de voz y los textos libres de los JSON | 220 pruebas; medición B de los 8 idiomas en el mensaje de la bitácora |
+| (este) | T-105 | **Medición A/B** en 13 idiomas (936 filas: A 26 truncados, 45 desbordes, 432 `lang` y 72 `dir` incorrectos; B todo en 0), figura del notebook del profesor, 20 capturas, `docs/i18n/guia_tecnica.md`, `glosario.md`, sección «Idiomas» del README y D-25 | 220 pruebas; CSV en `docs/i18n/` |
 
 ### Accesibilidad: qué está probado y qué no
 
@@ -65,14 +72,31 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 - El atajo `Alt+Shift+A` con una pulsación real (el evento sintético llega y abre el panel).
 
 ## En curso (estado exacto)
-- Nada a medias tras el PR #17. **Los nueve módulos usan `EIA.modulo` e i18n**; ya no queda ninguna página stub.
+- **Lab 13 (internacionalización):** terminado y fusionado (PR #39…#44).
+- **Iteración 2 · interfaz «ultra-realista» (plan aprobado el 23-nov; Spec W13 G.1, G.4 y G.9):**
+  - En `main`: **T-110** (PR #45: barra lateral, barra superior, cajón móvil, tokens, iconos y estados), **T-111** (PR #47: detalle de activo, comparador y volumen) y **T-112** (PR #48: confirmación de orden, historial, notificaciones, estado del mercado y cinta).
+  - **T-113** (PR #49): Perfil con perfil de riesgo, Ayuda, Acerca de, buscador Ctrl+K y recorrido guiado.
+  - **T-114** (PR #50): capturas antes/después en `docs/capturas/ui/` (`tools/capturas_ui.mjs`), medición i18n de las 16 páginas en `docs/i18n/`, README, guía de uso (`docs/guia-usuario/uso.md`) y D-26. Con él se cerró la iteración 2.
+  - **T-115** (PR #51). Corrige la barra superior, que se distorsionaba con la barra lateral abierta (reporte de Josué con texto al 120 %): «Mercado cerrado» se partía sobre «Datos:» y el avatar quedaba solo en otra fila. Ahora `ajustarBarra` mide y oculta textos por niveles; se agregaron 4 pruebas en `tests/e2e/barra.spec.mjs`.
+- **Versión final W14 (plan aprobado el 29-nov; Spec W14 «completo, coherente y web de verdad», D-27):**
+  - **El docente nos evalúa desde `5619db6`** (etiqueta `w14-antes`) y recomienda nuestro repositorio como línea base del curso.
+  - **Fusionados:** T-120 (PR #52, medición), T-121 (PR #53, CLS 0), T-122 (PR #54, URL e historial), T-123 (PR #55, vigilancia, «SIMULACIÓN» y datos), T-124 (PR #56, Recomendaciones), T-125 (PR #57, aceleradores), T-126 (PR #58, modelo conceptual y glosario), T-127 (PR #59, PWA) y T-128 (PR #60, entregables). **W14 cerrada** salvo el video (equipo).
+  - **En revisión:** T-129 (`cc/T-129-instalar-visible`): el botón «Instalar app» pasa a la barra superior (aparece cuando el navegador ofrece instalar) y el menú de la cuenta tiene siempre «Instalar la app».
+  - **Medición final** (versión «final», 17 páginas): CLS 0 en todas, LCP máximo 1,94 s, 0 objetivos < 24 px, axe sin violaciones y PWA detectada (`docs/rendimiento/README.md`).
+  - **Entregables (T-128):** UML en `docs/uml/` y `docs/modelo-conceptual/` (.puml y .png), notebook ejecutado en `notebooks/`, CSV en `docs/rendimiento/` y `docs/web/`, documento final y checklist en `docs/informe/S14_*` (.docx y .pdf), `docs/pruebas-personas.md` y `docs/ia/DECLARACION_USO_IA.md`. Falta el video (equipo).
+  - **CI:** la E2E de `qa.yml` tiene un límite de 30 min (D-28).
+  - Material del docente: `github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14` (guía, auditoría, UML de referencia, prompts ESLBHP P01–P08).
 
 ## Siguiente paso exacto
-1. `git pull`; `node --test "tests/unit/*.test.mjs"`; `js/clasificacion.js` es el patrón de módulo.
-2. **Informe aprobado por Josué (18-nov).** Si cambia algo del sitio o de las cifras antes de la entrega, se editan los textos en `tools/informe/generar_informe.cjs` y se regenera (ver «Cómo probar»). No editar el PDF a mano.
-3. **Pendientes humanos** (Josué ya comprobó el 18-nov que el archivo de Figma Make se abre sin iniciar sesión): pruebas por rol del Anexo A (T-80, incluidos lectores de pantalla); registrar los enlaces en la tabla del curso; video opcional (T-64).
-4. **Congelamiento de funciones** (jue 19, 20:00): desde ahí solo correcciones. Si cambia algo visible, repetir las capturas (`node tools/capturas.mjs <nombre>`) y regenerar el informe.
-5. Datos reales: revisar el Modo real en Pages tras cada actualización del bot (T-32). El Optimizador a 390 px sigue con frentes superpuestos (se elige apagando series o desde la tabla).
+0. **Fusionar T-129** con la CI en verde. W14 ya está en `main` y publicada.
+   - **Si cambia algo visible:** repetir `node tools/capturas_w14.mjs --antes <worktree de w14-antes>` y la medición (`node tools/medir_web.mjs --version final --anexar`).
+   - **Regenerar el notebook:** con pandas, matplotlib y nbclient en un venv; se ejecuta desde la raíz.
+   - **Regenerar el documento final:** `NODE_PATH=<carpeta con docx>/node_modules node tools/informe/generar_final.cjs <cuerpo.docx> <checklist.docx>` y luego `powershell -File tools/informe/unir_final.ps1 -Cuerpo … -Checklist …` (Word exporta el PDF).
+   - **Regenerar los UML:** `java -jar plantuml.jar -Playout=smetana -tpng -charset UTF-8 docs/uml/*.puml docs/modelo-conceptual/S14_UML_clases.puml`.
+   - **Al agregar una página o un módulo JS:** sumarlo a las listas de `sw.js` y subir su `VERSION`; `tests/unit/pwa.test.mjs` lo exige.
+1. **Pendientes humanos:** el video de 3 minutos (URL, Atrás, móvil, RTL y un acelerador); pruebas con personas si el equipo decide hacerlas (protocolo en `docs/pruebas-personas.md`); revisión de traducciones por hablantes.
+2. `git pull`; `node --test "tests/unit/*.test.mjs"`; `js/clasificacion.js` es el patrón de módulo.
+3. Datos reales: revisar el Modo real en Pages tras cada actualización del bot (T-32).
 
 ## Cómo se hace un módulo (el ejemplo vivo es `js/clasificacion.js` + `tests/unit/clasificacion.test.mjs`)
 1. HTML mínimo: `<body data-page="<id>">`, un `<h1>`, un `<p class="sub">`, contenedores vacíos con `id`, `js/common.js` y luego `js/<id>.js`. Texto estático con `data-i18n="clave"`. Sin cifras en el HTML.
@@ -103,7 +127,33 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
 - **«Llevar a Trading»** vive en el núcleo (`EIA.ui.llevarATrading`): úsalo desde cualquier módulo con `{pesos, excluidos, nivel, origen, fuente}`; guarda `eia_elegido.aplicado`, que Trading muestra.
 - **A 390 px los puntos de NSGA-II y NSGA-III se superponen** (lo detectó CX en E2E): para elegir con el dedo hay que apagar series; con teclado o desde la tabla funciona. Mejora pendiente.
 - **Modo real hoy:** `data_real/` solo tiene `meta.json` y `cierres_historicos.json`. Cada módulo muestra «publicación parcial» y nombra el archivo que falta; es lo esperado hasta que CX publique 01–13.
-- **El navegador cachea `js/common.js` y los `i18n/*.json`** con `python -m http.server`: tras editarlos, recarga forzada (Ctrl+F5).
+- **El navegador cachea `js/common.js` y los `locales/*.json`** con `python -m http.server`: tras editarlos, recarga forzada (Ctrl+F5).
+- **Shell (T-110):**
+  - La barra lateral sale de `NAVEGACION` en `js/common.js`: `[bloque, [[archivo, clave, id, icono, ★]]]`. `PAGES` se conserva igual por compatibilidad con la base del profesor; las pruebas lo exigen.
+  - Para agregar una página: su fila en `NAVEGACION`, su icono en `assets/iconos.svg` y sus claves en los 13 idiomas.
+  - Se conservan los ID `#btn-modulos` (☰ del cajón), `#nav-modulos`, `#ctl-modo`, `#tema` y `#btn-a11y`, que usan E2E, el barrido y la voz.
+  - El cajón se usa por debajo de 1180 px (el mismo corte que usan las pruebas E2E). Cerrado sigue en el DOM con `visibility: hidden`: para saber si algo se ve no basta `offsetParent`.
+- **Iteración 2 (T-111…T-113):**
+  - Las alertas y las notificaciones viven en el núcleo (`EIA.alertas`, `EIA.notificaciones`) y se evalúan en todas las páginas; la cinta lleva `data-marquesina` para que `medir()` no la cuente como texto truncado.
+  - El buscador (`EIA.abrirBuscador`) arma sus fuentes con `PAGINAS_NAV` y el universo: una página nueva aparece sola. Sin texto, muestra páginas y acciones.
+  - El recorrido (`EIA.tour.PASOS`) **no se abre solo** (Modo profesor y E2E): se ofrece con una franja en el Dashboard mientras `eia_tour` no exista.
+  - Voz: en `interpretar` gana el nombre de módulo **más largo** («注文履歴» es el historial aunque «注文» sea Trading). Una prueba exige que ningún nombre se repita entre dos módulos en cada idioma.
+  - Ninguna regla `:focus-visible { outline: none }`: una prueba la prohíbe.
+- **Barra superior (T-115):**
+  - No se decide con anchos de ventana. `ajustarBarra` (en `js/common.js`) la mide y pone en `<header>` los niveles activos (`data-barra="1 2 3"`); el CSS los acumula con `[data-barra~="n"]`.
+  - Se vuelve a ajustar al cambiar el ancho del `<header>` (ResizeObserver), al repintar el shell o el mercado y al cambiar el tamaño de texto.
+  - Si agregas algo a la barra, revisa a 1280 px con la barra lateral abierta y a 1862 px con texto al 120 %; `tests/e2e/barra.spec.mjs` lo comprueba.
+  - Al medir, nada puede tener un ancho mínimo en porcentaje: se resuelve contra un ancho aún desconocido.
+- **Idiomas (Lab 13):**
+  - **Agregar un idioma** = `locales/<tag>.json` + una línea en `locales/index.json`. Después corre `node tools/i18n/revisar.mjs --escribir` (completitud) y `node tools/i18n/hreflang.mjs` (enlaces `hreflang` de las 10 páginas). Para armar un diccionario por lotes: `node tools/i18n/ensamblar.mjs <carpeta> <tag> [--parcial]`.
+  - **Las pruebas exigen:**
+    - las mismas claves que es-PE;
+    - los mismos `{parámetros}` (en las formas de plural, `{n}` es opcional);
+    - exactamente las categorías de plural de `Intl.PluralRules` (por ejemplo, he: one/two/other; ru: one/few/many/other; zh/ja/ko: solo other);
+    - ninguna cifra fuera de `datos.*`;
+    - `datos.senal` solo con SUBE/BAJA;
+    - ninguna palabra de «mantener» del idioma (lista en `nucleo.i18n.test.mjs`; en coreano se evitan 보유 y 유지, por eso las posiciones son «포지션»).
+  - **Para probar un idioma** en el navegador: `?lang=<tag>`. La preferencia se guarda en `eia_lang` como JSON (`"he-IL"`, con comillas).
 - **Remontar componentes:** `EIA.ui.tabla`, `segmentado` y `grafico` cancelan sus oyentes anteriores al montarse otra vez sobre el mismo nodo (`montar()` en `common.js`). Si creas un componente nuevo con `addEventListener` sobre `destino`, usa `montar(destino).control.signal`.
 - **Formato de `js/lib`:** cada archivo publica `EIALib.<nombre>` y `module.exports`; las dependencias se piden con `dep("nombre")`. En un Worker se cargan con `importScripts` **en orden de dependencia** (estadistica y simplex antes de markowitz; markowitz antes de nsga2, nsga3 y backtest).
 - **Las carteras de `09` del profesor no se reproducen** con `backtest.js` (su optimizador no está documentado); las referencias sí. No es un fallo: el recálculo solo existe en el Modo real. **Con los datos reales sí:** misma fecha final → EPU y 1/N idénticos al Python de CX; Moderado +17,05 % frente a +17,03 %.
@@ -144,3 +194,5 @@ Todo está en `main` por PR. `node --test "tests/unit/*.test.mjs"` → **144/144
   3. `NODE_PATH=<carpeta>/node_modules node tools/informe/generar_informe.cjs <carpeta>/img <carpeta>/cuerpo.docx`.
   4. `powershell -File tools/informe/unir_caratula.ps1 -Caratula caratula-proyecto.docx -Cuerpo <carpeta>/cuerpo.docx -Salida docs/informe/S13_EquipoA_Informe`.
 - `PROMPTS_USADOS.md`: `node tools/compilar_prompts.mjs` (lo arma desde `docs/ia/prompts/*.md`).
+- **Capturas de la interfaz, antes y después:** `node tools/capturas_ui.mjs [nombre…]`. Crea y borra un worktree temporal de `ui-antes`, sirve las dos versiones y fija la hora. Las acciones (orden confirmada, buscador, cajón…) se hacen con los controles reales.
+- **Medición i18n de todas las páginas:** `node tools/i18n/medir_i18n.mjs --version B --locales <13 idiomas> --salida docs/i18n/iteracion2_16_paginas_PRUEBA_TECNICA_BOT.csv`. Son 832 mediciones. Repartidas en 4 procesos paralelos de 4 páginas (`--paginas`, un CSV por proceso, unidos después) tardan unos 10 minutos.

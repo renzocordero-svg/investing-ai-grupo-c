@@ -8,7 +8,7 @@ test('R-INT-05: migas encadenadas y navegación principal sin migas', async ({ p
   await expect(migas.locator('li')).toHaveCount(3);
   await expect(migas.locator('a').first()).toHaveAttribute('href', 'clasificacion.html?t=NVDA');
   await expect(migas.locator('.migas-contexto')).toHaveText('NVDA');
-  await expect(migas.locator('[aria-current="page"]')).toHaveText('Regresión 30 días');
+  await expect(migas.locator('[aria-current="page"]')).toHaveText('Regresión a 30 sesiones');
   await page.locator('#enlace-optimizador').click();
   await expect(migas.locator('li')).toHaveCount(4);
   await expect(migas.locator('.migas-contexto')).toHaveText('NVDA');

@@ -101,12 +101,32 @@
   const usd = x => EIA.fmt.usd(x);
 
   let D = null, R = null, V = null, elegido = null, modeloResaltado = null, enlazado = false, grafico = null;
-  const leerFiltros = () => Object.assign({ familia: "todos", ventana: VENTANA_POR_DEFECTO, banda: true, cono: true, soloWatch: false, ocultos: [] },
-    (EIA.estado.get("eia_filtros") || {}).regresion);
+  // Estado de la vista en la URL (Spec W14 G.5.2): ?t= es el recurso (pushState); familia, ventana y «solo watchlist»
+  // refinan la vista (replaceState). Banda, cono y modelos ocultos son preferencias de dibujo: solo se guardan.
+  const ruta = EIA.ruta.vista("regresion", { familia: "todos", ventana: String(VENTANA_POR_DEFECTO), watch: "" }, "t");
+  function leerFiltros() {
+    const g = Object.assign({ banda: true, cono: true, ocultos: [] }, (EIA.estado.get("eia_filtros") || {}).regresion), r = ruta.leer();
+    const ventana = Number(r.ventana);
+    return {
+      banda: g.banda !== false, cono: g.cono !== false, ocultos: Array.isArray(g.ocultos) ? g.ocultos : [],
+      familia: r.familia === "todos" || R.porFamilia[r.familia] ? r.familia : "todos",
+      ventana: VENTANAS.includes(ventana) ? ventana : VENTANA_POR_DEFECTO,
+      soloWatch: r.watch === "1"
+    };
+  }
   function guardarFiltros(cambio) {
-    const todo = EIA.estado.get("eia_filtros") || {};
-    todo.regresion = Object.assign(leerFiltros(), cambio);
-    EIA.estado.set("eia_filtros", todo);
+    const enRuta = {}, resto = {};
+    for (const [k, v] of Object.entries(cambio)) {
+      if (k === "familia" || k === "ventana") enRuta[k] = String(v);
+      else if (k === "soloWatch") enRuta.watch = v ? "1" : "";
+      else resto[k] = v;
+    }
+    if (Object.keys(resto).length) {
+      const todo = EIA.estado.get("eia_filtros") || {};
+      todo.regresion = Object.assign({}, todo.regresion, resto);
+      EIA.estado.set("eia_filtros", todo);
+    }
+    if (Object.keys(enRuta).length) ruta.escribir(enRuta);
   }
 
   /** Frase sobre la mejora frente a «el precio no cambia»: todos, algunos o ninguno mejoran (cifras de 06). */
@@ -248,8 +268,8 @@
       esc(t(sube ? "regresion.retorno_sube" : "regresion.retorno_baja", { pct: EIA.fmt.pct(V.retorno), n: R.horizonte }))}</p>
 <p>${esc(textoResumen())}</p>
 <p class="mut">${esc(t("regresion.sin_banda"))}</p>
-<p class="acciones"><a class="btn" id="enlace-clasificacion" href="clasificacion.html?t=${encodeURIComponent(V.ticker)}"><span aria-hidden="true">←</span> ${esc(t("regresion.ver_clasificacion"))}</a>
-<a class="btn primary" id="enlace-optimizador" href="optimizador.html?t=${encodeURIComponent(V.ticker)}">${esc(t("regresion.ver_optimizador"))} <span aria-hidden="true">→</span></a></p>`;
+<p class="acciones"><a class="btn" id="enlace-clasificacion" href="clasificacion.html?t=${encodeURIComponent(V.ticker)}"><span class="flecha" aria-hidden="true">←</span> ${esc(t("regresion.ver_clasificacion"))}</a>
+<a class="btn primary" id="enlace-optimizador" href="optimizador.html?t=${encodeURIComponent(V.ticker)}">${esc(t("regresion.ver_optimizador"))} <span class="flecha" aria-hidden="true">→</span></a></p>`;
   }
 
   /** R-REG-09 con honestidad: la comprobación literal de la guía y la igualdad inversa del contrato (I-03b, nota N-1). */
@@ -302,7 +322,8 @@
 
   function elegir(ticker) {
     elegido = ticker;
-    EIA.setActivo(ticker);
+    EIA.setActivo(ticker); // cambio de recurso: nueva entrada de historial
+    EIA.ruta.titulo(ticker);
     pintarEstrella();
     pintarDatos();
     EIA.ui.anunciar(t("regresion.seleccionado", { ticker }));
@@ -320,7 +341,11 @@
       else if (el.id === "solo-watchlist") {
         guardarFiltros({ soloWatch: el.checked });
         const lista = el.checked ? EIA.watch.lista() : null;
-        if (lista && lista.length && !lista.includes(elegido)) elegido = lista.find(tk => D.c06.predicciones[tk]) || elegido;
+        if (lista && lista.length && !lista.includes(elegido)) {
+          // Consecuencia de un filtro, no una elección: el activo cambia sin crear historial
+          elegido = lista.find(tk => D.c06.predicciones[tk]) || elegido;
+          EIA.setActivo(elegido, { nuevo: false }); EIA.ruta.titulo(elegido);
+        }
         pintarControles(); pintarDatos();
       } else if (el.dataset.modelo) {
         const f = leerFiltros(), oc = f.ocultos.filter(m => m !== el.dataset.modelo);
@@ -340,8 +365,11 @@
   function pintar(datos) {
     D = datos;
     R = resumen(D.c06);
-    const pedido = EIA.activo();
-    if (!elegido || !D.c06.predicciones[elegido]) elegido = D.c06.predicciones[pedido] ? pedido : D.universo[0].ticker;
+    // La vista sale de la URL en cada pintado (también con Atrás o Adelante); los filtros se leen antes de asentar ?t=
+    const f = leerFiltros();
+    elegido = EIA.ruta.activo(D.universo.filter(a => D.c06.predicciones[a.ticker]).map(a => a.ticker));
+    guardarFiltros({ familia: f.familia, ventana: f.ventana, soloWatch: f.soloWatch });
+    EIA.ruta.titulo(elegido);
     enlazar();
     pintarFicha();
     EIA.ui.selectorCorte($("#corte-real"));

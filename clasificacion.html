@@ -1,10 +1,29 @@
 <!doctype html>
 <html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="clasificacion.titulo_pagina">Clasificación binaria de tendencia · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
-<body data-page="clasificacion"><main>
+<title data-i18n="clasificacion.titulo_pagina">Clasificación binaria de tendencia · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="clasificacion.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="clasificacion.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="clasificacion.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="clasificacion.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="clasificacion.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="clasificacion.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="clasificacion.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="clasificacion.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="clasificacion.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="clasificacion.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="clasificacion.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="clasificacion.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="clasificacion.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="clasificacion.html"></head>
+<body data-page="clasificacion">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="clasificacion.titulo">Clasificación binaria de tendencia</h1>
 <p class="sub" data-i18n="clasificacion.sub">¿Sube o baja cada activo? Solo hay dos clases: SUBE o BAJA.</p>
-<!-- El aviso de simulación lo inserta js/common.js aquí, según el modo de datos -->
+<p class="aviso" role="note"></p><!-- hueco del aviso de simulación: lo llena js/common.js según el modo -->
+<p class="acciones-vista"><button type="button" class="btn-enlace" data-copiar-enlace data-i18n-attr="title=shell.copiar_enlace_titulo" title="Copiar el enlace de esta vista, con su activo, filtros y periodo"><span data-i18n="shell.copiar_enlace">Copiar enlace</span></button></p><!-- la URL lleva el estado de la vista (Spec W14 G.5.2) -->
 <div id="ficha"></div>
 
 <section class="card" id="corte-real" hidden>
@@ -45,6 +64,5 @@
 </div>
 
 <section class="card" id="honestidad"></section>
-<script src="js/common.js"></script>
 <script src="js/clasificacion.js"></script>
 </main></body></html>

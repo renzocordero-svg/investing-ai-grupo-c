@@ -49,8 +49,9 @@
   const pct = (x, d) => EIA.fmt.pct(x, d == null ? 2 : d, { signo: false });
   const PRINCIPALES = 5;
   let D = null, visto = null, enlazado = false;
-  /** Los textos libres del JSON (descripción, restricciones, razón) están en español: se marcan con lang="es". */
-  const textoDatos = s => `<span lang="es">${esc(s)}</span>`;
+  /** Textos libres del JSON (origen, descripción, restricciones, razón): traducidos si el idioma los tiene; si no, en
+      español con lang="es" (EIA.textoDatos). */
+  const textoDatos = s => EIA.textoDatos(s);
   const elegido = () => { const e = EIA.estado.get("eia_elegido"); return e && e.modo === EIA.modo() ? e : null; };
   const leerExcluidos = nivel => (((EIA.estado.get("eia_filtros") || {}).portafolios || {}).excluidos || {})[nivel] || [];
   function guardarExcluidos(nivel, lista) {
@@ -90,7 +91,7 @@
 <h3>${esc(t("portafolios.principales", { n: top.length }))}</h3>
 <ul class="lista-pesos">${top.map(w => `<li><span class="tk">${esc(w.ticker)}</span> <span class="barra-peso"><span style="width:${(100 * w.peso / top[0].peso).toFixed(1)}%"></span></span> ${esc(pct(w.peso * 100, 1))}</li>`).join("")}</ul>
 <p class="acciones"><button type="button" data-elegir-nivel="${esc(n.nivel)}" aria-pressed="${!!es}">${esc(t(es ? "portafolios.elegido" : "portafolios.elegir", { nivel: EIA.nombre("nivel", n.nivel) }))}</button>
-<a class="btn" href="backtesting.html?nivel=${encodeURIComponent(n.nivel)}">${esc(t("portafolios.ver_backtesting"))} <span aria-hidden="true">→</span></a></p>
+<a class="btn" href="backtesting.html?nivel=${encodeURIComponent(n.nivel)}">${esc(t("portafolios.ver_backtesting"))} <span class="flecha" aria-hidden="true">→</span></a></p>
 </article>`;
     }).join("");
   }
@@ -141,7 +142,7 @@
 ${r.menores.length ? `<p class="mut">${esc(t("portafolios.menores", { lista: r.menores.map(m => t("portafolios.menor", { ticker: m.ticker, peso: pct(m.peso * 100, 2) })).join(", "), umbral: pct(UMBRAL_DETALLE * 100, 0) }))}</p>` : ""}
 <p class="comprobacion">${esc(t("portafolios.comprobacion", { n: r.quedan, suma: pct(r.sumaRenormalizada * 100, 1) }))}</p>
 <p class="acciones"><button type="button" class="primary" id="llevar"${r.quedan ? "" : " disabled"}>${esc(t("portafolios.llevar", { nivel: EIA.nombre("nivel", n.nivel) }))}</button>
-<a class="btn" href="trading.html">${esc(t("portafolios.ir_trading"))} <span aria-hidden="true">→</span></a></p>`;
+<a class="btn" href="trading.html">${esc(t("portafolios.ir_trading"))} <span class="flecha" aria-hidden="true">→</span></a></p>`;
   }
 
   function elegirNivel(nivel) {
@@ -150,6 +151,9 @@ ${r.menores.length ? `<p class="mut">${esc(t("portafolios.menores", { lista: r.m
     EIA.estado.set("eia_elegido", { modo: EIA.modo(), nivel: n.nivel, origen: n.origen, fecha: D.c08.fecha, pesos: n.pesos, excluidos: leerExcluidos(n.nivel),
       llevado_a_trading: !!(previo.nivel === n.nivel && previo.llevado_a_trading), aplicado: previo.aplicado || null });
     visto = n.nivel;
+    // Otro nivel es otro recurso: ?nivel= con nueva entrada de historial (Spec W14 G.5.2)
+    EIA.ruta.escribir({ nivel: n.nivel }, { nuevo: true });
+    EIA.ruta.titulo(EIA.nombre("nivel", n.nivel));
     pintarTarjetas(); pintarRazones();
     const b = $$("button[data-elegir-nivel]").find(x => x.dataset.elegirNivel === nivel); if (b) b.focus();
     EIA.ui.anunciar(t("portafolios.anuncio_elegido", { nivel: EIA.nombre("nivel", n.nivel) }));
@@ -181,8 +185,12 @@ ${r.menores.length ? `<p class="mut">${esc(t("portafolios.menores", { lista: r.m
 
   function pintar(datos) {
     D = datos;
-    const e = elegido(), pedido = new URLSearchParams(global.location.search).get("nivel");
-    if (!visto) visto = (D.c08.niveles.find(n => n.nivel === pedido) || {}).nivel || (e && e.nivel) || D.c08.niveles[0].nivel;
+    // El nivel sale de la URL en cada pintado (también con Atrás o Adelante); sin ?nivel=, el elegido o el primero.
+    // Un nivel inexistente muestra el aviso de ruta inválida con salida
+    const e = elegido(), niveles = D.c08.niveles.map(n => n.nivel);
+    visto = EIA.ruta.recurso("nivel", niveles, e && niveles.includes(e.nivel) ? e.nivel : niveles[0],
+      (pedido, nivel) => t("ruta.nivel_invalido", { pedido, nivel: EIA.nombre("nivel", nivel) }));
+    EIA.ruta.titulo(EIA.nombre("nivel", visto));
     enlazar();
     pintarFicha();
     EIA.ui.selectorCorte($("#corte-real"));

@@ -19,6 +19,3 @@ figma-src/** -text
 *.zip binary
 *.mp3 binary
 *.mp4 binary
-# [TG14 Grupo C] CSV del curso y respaldo de BAP: byte a byte (sus huellas SHA-256 están en la auditoría)
-transparencia/py/*.csv -text
-*.joblib binary

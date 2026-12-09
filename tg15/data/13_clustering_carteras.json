@@ -1,0 +1,841 @@
+{
+ "version": "1.0",
+ "fecha_datos_sistema": "2026-12-08",
+ "fecha_carteras": "2026-12-09",
+ "generado_utc": "2026-12-09T22:25:34+00:00",
+ "metodo": "Distancia sqrt(0,5(1-rho)) de 04_matriz_correlacion_covarianza.json, enlace promedio (UPGMA), corte por distancia.",
+ "cortes": [
+  0.3,
+  0.5,
+  0.7
+ ],
+ "corte_por_defecto": 0.5,
+ "umbrales": {
+  "ENC": "≥ 3 buena; 2 a 3 moderada; < 2 concentrada",
+  "peso_mayor_grupo": "> 0,5 un bloque domina",
+  "peso_dos_mayores": "> 0,8 dos bloques concentran casi todo",
+  "DR": "≥ 1,5 la mezcla reduce bien el riesgo",
+  "corr_media_pond": "< 0,3 baja; 0,3 a 0,6 media; ≥ 0,6 alta",
+  "cofenetica": "> 0,7 el árbol es fiel a las distancias",
+  "silueta": "> 0,25 grupos con estructura; 0,1 a 0,25 poco separados; ≤ 0,1 forzados"
+ },
+ "carteras": {
+  "Conservador": {
+   "pesos": {
+    "AAPL": 0.070562,
+    "MSFT": 0.011948,
+    "GOOGL": 0.019252,
+    "XLF": 0.074556,
+    "XLE": 0.191347,
+    "XLV": 0.108356,
+    "XLU": 0.214446,
+    "XLRE": 0.07043,
+    "XLC": 0.06702,
+    "SPY": 0.11151,
+    "QQQ": 0.060573
+   },
+   "origen": "08"
+  },
+  "Moderado": {
+   "pesos": {
+    "AAPL": 0.113622,
+    "GOOGL": 0.232132,
+    "AMZN": 0.043229,
+    "NVDA": 0.034061,
+    "META": 0.017879,
+    "XLE": 0.226618,
+    "XLRE": 0.075478,
+    "SPY": 0.122935,
+    "QQQ": 0.076515,
+    "EPU": 0.057531
+   },
+   "origen": "08"
+  },
+  "Agresivo": {
+   "pesos": {
+    "AAPL": 0.026553,
+    "GOOGL": 0.241875,
+    "AMZN": 0.120444,
+    "NVDA": 0.21282,
+    "TSLA": 0.132681,
+    "SPY": 0.058865,
+    "QQQ": 0.084674,
+    "EPU": 0.122086
+   },
+   "origen": "08"
+  },
+  "Markowitz (máx. Sharpe)": {
+   "pesos": {
+    "AAPL": 0.122261,
+    "MSFT": 0.012745,
+    "GOOGL": 0.248139,
+    "AMZN": 0.033358,
+    "NVDA": 0.041875,
+    "META": 0.001254,
+    "XLE": 0.18652,
+    "XLU": 0.038285,
+    "XLRE": 0.070257,
+    "SPY": 0.14183,
+    "QQQ": 0.034264,
+    "EPU": 0.069212
+   },
+   "origen": "07"
+  },
+  "Pesos iguales (26)": {
+   "pesos": {
+    "AAPL": 0.038462,
+    "MSFT": 0.038462,
+    "GOOGL": 0.038462,
+    "AMZN": 0.038462,
+    "NVDA": 0.038462,
+    "META": 0.038462,
+    "TSLA": 0.038462,
+    "BVN": 0.038462,
+    "FSM": 0.038462,
+    "SCCO": 0.038462,
+    "BHP": 0.038462,
+    "B": 0.038462,
+    "XLK": 0.038462,
+    "XLF": 0.038462,
+    "XLE": 0.038462,
+    "XLV": 0.038462,
+    "XLY": 0.038462,
+    "XLP": 0.038462,
+    "XLI": 0.038462,
+    "XLU": 0.038462,
+    "XLB": 0.038462,
+    "XLRE": 0.038462,
+    "XLC": 0.038462,
+    "SPY": 0.038462,
+    "QQQ": 0.038462,
+    "EPU": 0.038462
+   },
+   "origen": "grupo"
+  }
+ },
+ "metricas": {
+  "Conservador": {
+   "0.3": {
+    "activos": 11,
+    "grupos": 10,
+    "ENC": 6.922461,
+    "peso_mayor_grupo": 0.214446,
+    "peso_dos_mayores": 0.405793,
+    "DR": 2.159883,
+    "corr_media_pond": 0.14493,
+    "cofenetica": 0.883029,
+    "silueta": 0.116252,
+    "volatilidad_anual_pct": 9.230591,
+    "grupos_detalle": [
+     [
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "MSFT"
+     ],
+     [
+      "GOOGL"
+     ],
+     [
+      "XLF"
+     ],
+     [
+      "XLE"
+     ],
+     [
+      "XLV"
+     ],
+     [
+      "XLU"
+     ],
+     [
+      "XLRE"
+     ],
+     [
+      "XLC"
+     ]
+    ]
+   },
+   "0.5": {
+    "activos": 11,
+    "grupos": 7,
+    "ENC": 4.832395,
+    "peso_mayor_grupo": 0.284876,
+    "peso_dos_mayores": 0.543231,
+    "DR": 2.159883,
+    "corr_media_pond": 0.14493,
+    "cofenetica": 0.883029,
+    "silueta": 0.10316,
+    "volatilidad_anual_pct": 9.230591,
+    "grupos_detalle": [
+     [
+      "GOOGL",
+      "XLC",
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "XLU",
+      "XLRE"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "MSFT"
+     ],
+     [
+      "XLF"
+     ],
+     [
+      "XLE"
+     ],
+     [
+      "XLV"
+     ]
+    ]
+   },
+   "0.7": {
+    "activos": 11,
+    "grupos": 2,
+    "ENC": 1.448155,
+    "peso_mayor_grupo": 0.808653,
+    "peso_dos_mayores": 1.0,
+    "DR": 2.159883,
+    "corr_media_pond": 0.14493,
+    "cofenetica": 0.883029,
+    "silueta": 0.19028,
+    "volatilidad_anual_pct": 9.230591,
+    "grupos_detalle": [
+     [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "XLF",
+      "XLV",
+      "XLU",
+      "XLRE",
+      "XLC",
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "XLE"
+     ]
+    ]
+   }
+  },
+  "Moderado": {
+   "0.3": {
+    "activos": 10,
+    "grupos": 9,
+    "ENC": 5.872465,
+    "peso_mayor_grupo": 0.232132,
+    "peso_dos_mayores": 0.45875,
+    "DR": 1.903855,
+    "corr_media_pond": 0.137499,
+    "cofenetica": 0.957975,
+    "silueta": 0.108749,
+    "volatilidad_anual_pct": 14.340801,
+    "grupos_detalle": [
+     [
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "GOOGL"
+     ],
+     [
+      "AMZN"
+     ],
+     [
+      "NVDA"
+     ],
+     [
+      "META"
+     ],
+     [
+      "XLE"
+     ],
+     [
+      "XLRE"
+     ],
+     [
+      "EPU"
+     ]
+    ]
+   },
+   "0.5": {
+    "activos": 10,
+    "grupos": 6,
+    "ENC": 4.332548,
+    "peso_mayor_grupo": 0.291041,
+    "peso_dos_mayores": 0.566403,
+    "DR": 1.903855,
+    "corr_media_pond": 0.137499,
+    "cofenetica": 0.957975,
+    "silueta": 0.140871,
+    "volatilidad_anual_pct": 14.340801,
+    "grupos_detalle": [
+     [
+      "NVDA",
+      "SPY",
+      "QQQ",
+      "EPU"
+     ],
+     [
+      "GOOGL",
+      "AMZN"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "META"
+     ],
+     [
+      "XLE"
+     ],
+     [
+      "XLRE"
+     ]
+    ]
+   },
+   "0.7": {
+    "activos": 10,
+    "grupos": 2,
+    "ENC": 1.539703,
+    "peso_mayor_grupo": 0.773382,
+    "peso_dos_mayores": 1.0,
+    "DR": 1.903855,
+    "corr_media_pond": 0.137499,
+    "cofenetica": 0.957975,
+    "silueta": 0.23406,
+    "volatilidad_anual_pct": 14.340801,
+    "grupos_detalle": [
+     [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "XLRE",
+      "SPY",
+      "QQQ",
+      "EPU"
+     ],
+     [
+      "XLE"
+     ]
+    ]
+   }
+  },
+  "Agresivo": {
+   "0.3": {
+    "activos": 8,
+    "grupos": 7,
+    "ENC": 5.809868,
+    "peso_mayor_grupo": 0.241875,
+    "peso_dos_mayores": 0.454696,
+    "DR": 1.39896,
+    "corr_media_pond": 0.432916,
+    "cofenetica": 0.925857,
+    "silueta": 0.135937,
+    "volatilidad_anual_pct": 26.96253,
+    "grupos_detalle": [
+     [
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "GOOGL"
+     ],
+     [
+      "AMZN"
+     ],
+     [
+      "NVDA"
+     ],
+     [
+      "TSLA"
+     ],
+     [
+      "EPU"
+     ]
+    ]
+   },
+   "0.5": {
+    "activos": 8,
+    "grupos": 4,
+    "ENC": 2.59036,
+    "peso_mayor_grupo": 0.489041,
+    "peso_dos_mayores": 0.851361,
+    "DR": 1.39896,
+    "corr_media_pond": 0.432916,
+    "cofenetica": 0.925857,
+    "silueta": 0.181252,
+    "volatilidad_anual_pct": 26.96253,
+    "grupos_detalle": [
+     [
+      "NVDA",
+      "TSLA",
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "GOOGL",
+      "AMZN"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "EPU"
+     ]
+    ]
+   },
+   "0.7": {
+    "activos": 8,
+    "grupos": 1,
+    "ENC": 1.0,
+    "peso_mayor_grupo": 1.0,
+    "peso_dos_mayores": 1.0,
+    "DR": 1.39896,
+    "corr_media_pond": 0.432916,
+    "cofenetica": 0.925857,
+    "silueta": null,
+    "volatilidad_anual_pct": 26.96253,
+    "grupos_detalle": [
+     [
+      "AAPL",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "TSLA",
+      "SPY",
+      "QQQ",
+      "EPU"
+     ]
+    ]
+   }
+  },
+  "Markowitz (máx. Sharpe)": {
+   "0.3": {
+    "activos": 12,
+    "grupos": 11,
+    "ENC": 6.388061,
+    "peso_mayor_grupo": 0.248139,
+    "peso_dos_mayores": 0.434659,
+    "DR": 1.888335,
+    "corr_media_pond": 0.14305,
+    "cofenetica": 0.942088,
+    "silueta": 0.090625,
+    "volatilidad_anual_pct": 14.375137,
+    "grupos_detalle": [
+     [
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "MSFT"
+     ],
+     [
+      "GOOGL"
+     ],
+     [
+      "AMZN"
+     ],
+     [
+      "NVDA"
+     ],
+     [
+      "META"
+     ],
+     [
+      "XLE"
+     ],
+     [
+      "XLU"
+     ],
+     [
+      "XLRE"
+     ],
+     [
+      "EPU"
+     ]
+    ]
+   },
+   "0.5": {
+    "activos": 12,
+    "grupos": 7,
+    "ENC": 4.476348,
+    "peso_mayor_grupo": 0.287181,
+    "peso_dos_mayores": 0.568678,
+    "DR": 1.888335,
+    "corr_media_pond": 0.14305,
+    "cofenetica": 0.942088,
+    "silueta": 0.165131,
+    "volatilidad_anual_pct": 14.375137,
+    "grupos_detalle": [
+     [
+      "NVDA",
+      "SPY",
+      "QQQ",
+      "EPU"
+     ],
+     [
+      "GOOGL",
+      "AMZN"
+     ],
+     [
+      "XLU",
+      "XLRE"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "MSFT"
+     ],
+     [
+      "META"
+     ],
+     [
+      "XLE"
+     ]
+    ]
+   },
+   "0.7": {
+    "activos": 12,
+    "grupos": 2,
+    "ENC": 1.435668,
+    "peso_mayor_grupo": 0.81348,
+    "peso_dos_mayores": 1.0,
+    "DR": 1.888335,
+    "corr_media_pond": 0.14305,
+    "cofenetica": 0.942088,
+    "silueta": 0.195626,
+    "volatilidad_anual_pct": 14.375137,
+    "grupos_detalle": [
+     [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "XLU",
+      "XLRE",
+      "SPY",
+      "QQQ",
+      "EPU"
+     ],
+     [
+      "XLE"
+     ]
+    ]
+   }
+  },
+  "Pesos iguales (26)": {
+   "0.3": {
+    "activos": 26,
+    "grupos": 22,
+    "ENC": 18.777778,
+    "peso_mayor_grupo": 0.115385,
+    "peso_dos_mayores": 0.192308,
+    "DR": 1.709716,
+    "corr_media_pond": 0.294861,
+    "cofenetica": 0.887056,
+    "silueta": 0.078133,
+    "volatilidad_anual_pct": 18.280517,
+    "grupos_detalle": [
+     [
+      "XLK",
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "FSM",
+      "B"
+     ],
+     [
+      "SCCO",
+      "EPU"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "MSFT"
+     ],
+     [
+      "GOOGL"
+     ],
+     [
+      "AMZN"
+     ],
+     [
+      "NVDA"
+     ],
+     [
+      "META"
+     ],
+     [
+      "TSLA"
+     ],
+     [
+      "BVN"
+     ],
+     [
+      "BHP"
+     ],
+     [
+      "XLF"
+     ],
+     [
+      "XLE"
+     ],
+     [
+      "XLV"
+     ],
+     [
+      "XLY"
+     ],
+     [
+      "XLP"
+     ],
+     [
+      "XLI"
+     ],
+     [
+      "XLU"
+     ],
+     [
+      "XLB"
+     ],
+     [
+      "XLRE"
+     ],
+     [
+      "XLC"
+     ]
+    ]
+   },
+   "0.5": {
+    "activos": 26,
+    "grupos": 9,
+    "ENC": 5.365079,
+    "peso_mayor_grupo": 0.307692,
+    "peso_dos_mayores": 0.5,
+    "DR": 1.709716,
+    "corr_media_pond": 0.294861,
+    "cofenetica": 0.887056,
+    "silueta": 0.168201,
+    "volatilidad_anual_pct": 18.280517,
+    "grupos_detalle": [
+     [
+      "BVN",
+      "FSM",
+      "SCCO",
+      "BHP",
+      "B",
+      "XLI",
+      "XLB",
+      "EPU"
+     ],
+     [
+      "GOOGL",
+      "AMZN",
+      "META",
+      "XLY",
+      "XLC"
+     ],
+     [
+      "NVDA",
+      "TSLA",
+      "XLK",
+      "SPY",
+      "QQQ"
+     ],
+     [
+      "XLV",
+      "XLP"
+     ],
+     [
+      "XLU",
+      "XLRE"
+     ],
+     [
+      "AAPL"
+     ],
+     [
+      "MSFT"
+     ],
+     [
+      "XLF"
+     ],
+     [
+      "XLE"
+     ]
+    ]
+   },
+   "0.7": {
+    "activos": 26,
+    "grupos": 2,
+    "ENC": 1.079872,
+    "peso_mayor_grupo": 0.961538,
+    "peso_dos_mayores": 1.0,
+    "DR": 1.709716,
+    "corr_media_pond": 0.294861,
+    "cofenetica": 0.887056,
+    "silueta": 0.229777,
+    "volatilidad_anual_pct": 18.280517,
+    "grupos_detalle": [
+     [
+      "AAPL",
+      "MSFT",
+      "GOOGL",
+      "AMZN",
+      "NVDA",
+      "META",
+      "TSLA",
+      "BVN",
+      "FSM",
+      "SCCO",
+      "BHP",
+      "B",
+      "XLK",
+      "XLF",
+      "XLV",
+      "XLY",
+      "XLP",
+      "XLI",
+      "XLU",
+      "XLB",
+      "XLRE",
+      "XLC",
+      "SPY",
+      "QQQ",
+      "EPU"
+     ],
+     [
+      "XLE"
+     ]
+    ]
+   }
+  }
+ },
+ "comparacion": {
+  "mas_concentrada_corte_0_5": "Agresivo",
+  "casi_iguales": {
+   "a": "Moderado",
+   "b": "Markowitz (máx. Sharpe)",
+   "activos_comunes": 10,
+   "activos_a": 10,
+   "activos_b": 12,
+   "peso_comun": 0.8859
+  },
+  "solapes": [
+   {
+    "a": "Conservador",
+    "b": "Moderado",
+    "activos_comunes": 6,
+    "activos_a": 11,
+    "activos_b": 10,
+    "peso_comun": 0.5237
+   },
+   {
+    "a": "Conservador",
+    "b": "Agresivo",
+    "activos_comunes": 4,
+    "activos_a": 11,
+    "activos_b": 8,
+    "peso_comun": 0.1652
+   },
+   {
+    "a": "Conservador",
+    "b": "Markowitz (máx. Sharpe)",
+    "activos_comunes": 8,
+    "activos_a": 11,
+    "activos_b": 12,
+    "peso_comun": 0.5426
+   },
+   {
+    "a": "Conservador",
+    "b": "Pesos iguales (26)",
+    "activos_comunes": 11,
+    "activos_a": 11,
+    "activos_b": 26,
+    "peso_comun": 0.3774
+   },
+   {
+    "a": "Moderado",
+    "b": "Agresivo",
+    "activos_comunes": 7,
+    "activos_a": 10,
+    "activos_b": 8,
+    "peso_comun": 0.5289
+   },
+   {
+    "a": "Moderado",
+    "b": "Markowitz (máx. Sharpe)",
+    "activos_comunes": 10,
+    "activos_a": 10,
+    "activos_b": 12,
+    "peso_comun": 0.8859
+   },
+   {
+    "a": "Moderado",
+    "b": "Pesos iguales (26)",
+    "activos_comunes": 10,
+    "activos_a": 10,
+    "activos_b": 26,
+    "peso_comun": 0.3596
+   },
+   {
+    "a": "Agresivo",
+    "b": "Markowitz (máx. Sharpe)",
+    "activos_comunes": 7,
+    "activos_a": 8,
+    "activos_b": 12,
+    "peso_comun": 0.506
+   },
+   {
+    "a": "Agresivo",
+    "b": "Pesos iguales (26)",
+    "activos_comunes": 8,
+    "activos_a": 8,
+    "activos_b": 26,
+    "peso_comun": 0.2958
+   },
+   {
+    "a": "Markowitz (máx. Sharpe)",
+    "b": "Pesos iguales (26)",
+    "activos_comunes": 12,
+    "activos_a": 12,
+    "activos_b": 26,
+    "peso_comun": 0.3891
+   }
+  ]
+ },
+ "advertencia": "Describe la diversificación según la correlación histórica; no certifica una cartera. No es asesoría de inversión.",
+ "entorno": {
+  "python": "3.13.18",
+  "scipy": "1.18.1",
+  "scikit_learn": "1.9.1",
+  "semilla": 2026
+ }
+}

@@ -1,10 +1,28 @@
 <!doctype html>
 <html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="historial.titulo_pagina">Historial de predicciones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css"></head>
-<body data-page="historial"><main>
+<title data-i18n="historial.titulo_pagina">Historial de predicciones · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="historial.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="historial.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="historial.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="historial.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="historial.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="historial.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="historial.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="historial.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="historial.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="historial.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="historial.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="historial.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="historial.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="historial.html"></head>
+<body data-page="historial">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="historial.titulo">Historial de predicciones</h1>
 <p class="sub" data-i18n="historial.sub">Cada predicción registrada, con su modelo, su versión, sus razones y una huella que permite comprobar que nadie la cambió.</p>
-<!-- El aviso lo inserta js/common.js aquí -->
+<p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js según el modo -->
 <section class="card" id="integridad" aria-live="polite"></section>
 
 <section class="card" aria-labelledby="h-filtros-hist">
@@ -21,6 +39,5 @@
   <p class="mut" data-i18n="historial.ayuda">Los encabezados ordenan la tabla. Las razones son las tres variables con mayor contribución SHAP en log-odds: con ▲ empujan la probabilidad hacia arriba y con ▼ hacia abajo.</p>
   <div id="tabla-historial"></div>
 </section>
-<script src="js/common.js"></script>
 <script src="js/historial.js"></script>
 </main></body></html>

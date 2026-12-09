@@ -24,9 +24,25 @@ export function listar(carpeta, filtro) {
   return salida.sort();
 }
 
-/** Las 11 páginas del sitio, en el orden de la barra de navegación ([TG14 Grupo C]: + explicabilidad e historial). */
+/** Las 9 páginas del sitio, en el orden de la barra de navegación. */
 export const PAGINAS = ["index.html", "watchlist.html", "trading.html", "leaderboard.html", "clasificacion.html",
-  "regresion.html", "optimizador.html", "portafolios.html", "backtesting.html", "explicabilidad.html", "historial.html"];
+  "regresion.html", "optimizador.html", "portafolios.html", "backtesting.html"];
+
+/** Todas las páginas del sitio: los 9 módulos de la base, las de la iteración 2 (Spec W13 G.4) y Recomendaciones (W14). */
+export const PAGINAS_SITIO = [...PAGINAS, "configuracion.html", "activo.html", "comparador.html", "ordenes.html", "perfil.html", "ayuda.html", "acerca.html", "recomendaciones.html",
+  // [TG14 Grupo C] y [TG15 Grupo C]
+  "explicabilidad.html", "historial.html", "clustering_carteras.html", "noticias.html", "senal_texto.html", "modelos_curso.html",
+  "clustering_activos.html", "series_tiempo.html", "grafo_correlacion.html"];
+
+/** Manifiesto de idiomas y diccionario de cada uno (locales/). */
+export const manifiesto = () => leerJSON("locales", "index.json");
+export const diccionario = tag => leerJSON("locales", tag + ".json");
+/** Categorías de plural que exige un idioma. En es, fr, pt, it y ca la categoría «many» solo aplica a millones exactos
+    y notación compacta (CLDR); ahí basta «other». */
+export function categoriasPlural(tag) {
+  const c = new Intl.PluralRules(tag).resolvedOptions().pluralCategories;
+  return ["es", "fr", "pt", "it", "ca"].includes(tag.split("-")[0]) ? c.filter(x => x !== "many") : c;
+}
 
 /** Aplana un diccionario i18n: {"a.b": "texto"}. Los plurales {one, other} quedan como "a.b#one". */
 export function aplanar(obj, prefijo = "", salida = {}) {

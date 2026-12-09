@@ -540,3 +540,202 @@ El botón «♪ Escuchar el consenso» de Clasificación también ocultalo
 ```text
 Sí, corrige lo de las fechas del Dashboard
 ```
+
+### 2026-11-22 (hora no registrada) · Claude Code · Claude Opus 5.5 (modo Plan)
+
+Mensaje de Josué (adjuntó `26.11.20.v3[print].Guia_Lab_13_Internacionalizacion_Localizacion (1).docx` y `26.11.20.v2P.Spec_Trabajo_Grupal_W13_Investing_AI_Internacionalizado.docx`):
+
+```text
+Ahora te adjunto la guía del lab 13 grupal. Para el proyecto, es decir el siguiente avance. También te adjunto la otra guía, los dos hablan de internacionalización, hay rubrica. No hagas caso a G2. Entrarás en modo plan por los cambios que realizarás, realiza la internacionalización a todos los idiomas que se te hagan posibles, ve más allá. Analiza los dos documentos a profundidad, si necesitas otros documentos o si tienes preguntas hazmelas saber antes de que empieces a generar el plan. Este es el repositorio que nos pasó el profesor: https://github.com/mbaernestocr-tech/ihc-internacionalizacion-i18n-lab13.git. Solo es de referencia,no quiere decir que vayas a copiar tal cual la interfaz, mantengamos la que tenemos. Primero entrarás en modo plan para el desarrollo de la internacionalización, luego en otra iteración se mejorará la interfaz y otros aspectos.
+```
+
+Respuestas de Josué a las preguntas del plan:
+
+```text
+¿Qué es G2? → Sección G.2: Qué NO se pide
+Idiomas → 13 idiomas (Recommended)
+Pantallas → Solo Configuración ahora (Recommended)
+Autodetectar → No: siempre es-PE (Recommended)
+```
+
+Josué aprobó el plan («Internacionalización de Ernesto Investing AI a 13 idiomas»).
+
+### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Respuesta de Josué al botón «¿Fusiono el PR #43 y abro el PR de T-105?»:
+
+```text
+Sí, fusiona y abre
+```
+
+### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Mensajes de Josué tras abrir el PR #44:
+
+```text
+Sí, fusiónalo
+```
+
+```text
+Ya terminó, fusiona
+```
+
+Respuesta al botón «¿Hago ahora un PR corto con los prompts y el tablero?»:
+
+```text
+Junto al próximo
+```
+
+### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5 (modo Plan)
+
+```text
+Ahora mejoremos la interfaz, la siguiente iteración
+```
+
+Respuestas de Josué a las preguntas del plan:
+
+```text
+Navegación → Barra lateral profesional (Recommended)
+Extras → Buscador global Ctrl+K, Cinta de cotizaciones y estado del mercado, Centro de notificaciones, Perfil de riesgo y tour inicial
+Referencias → No, usa tu criterio (Recommended)
+```
+
+```text
+Vuelve a enviarme tu request para aprobar el plan que generaste
+```
+
+Josué aprobó el plan («Interfaz ultra-realista y sistema completo · iteración 2»).
+
+### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+```text
+I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.
+```
+
+Respuesta al botón «¿Fusiono el #49 cuando su CI esté en verde y sigo con T-114?»:
+
+```text
+Sí, fusiona y sigue
+```
+
+Respuesta al botón «¿Fusiono el #50 cuando su CI esté en verde?»:
+
+```text
+Sí, fusiónalo
+```
+
+Respuesta al botón «¿Registro el prompt y T-114 como hecho ahora o junto al próximo PR?»:
+
+```text
+Junto al próximo
+```
+
+### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Con dos capturas adjuntas (Acerca de en Modo real y tema oscuro, con la barra lateral abierta; y un recorte de la barra superior):
+
+```text
+Necesito que arregles un problema con la interfaz, cuando se abre el menú lateral izquierdo, la parte superior, se distorsiona, arregla eso
+```
+
+Tras un apagado de la laptop a mitad del trabajo:
+
+```text
+Continua, mi laptop se apagó
+```
+
+Respuesta al botón «¿Fusiono el #51 cuando su CI esté en verde?»:
+
+```text
+Sí, fusiónalo
+```
+
+Respuesta al botón «¿Ya terminó la CI del #51?»:
+
+```text
+Ya terminó, fusiona
+```
+
+### 2026-11-27 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+```text
+Necesito que generes un guion/guia de las mejoras de este avance que se realizó para esta semana. Genera un .pdf y enviamelo por aqui, que sirva de guia al momento de presentar la pagina, el profesor consulta sobre los cambios con respecto a la anterior version
+```
+
+El PDF del guion se entregó por el chat y no se subió al repositorio (las guías de exposición son privadas).
+
+```text
+En el modulo de clasificación cuando se usan los modelos de DL, ML, como se consigue esa data, se actualiza con el bot de github action, como funciona?? Rapido
+```
+
+```text
+Otra pregunta rápida, cómo se guardan los datos?? Osea en mi sesión, le doy a F5 y se guarda, cómo funciona esto?? Son las cookies?? Y como está en el codigo para que haga esto
+```
+
+```text
+Y donde se guardan esos datos?
+```
+
+### 2026-11-29 (hora no registrada) · Claude Code · Claude Opus 5.5 (modo Plan)
+
+Con la Spec W14 adjunta (`26.11.27.W14.T14.v2P_Spec_Trabajo_Grupal_W14_Investing_AI_Modelo_Conceptual_y_Web.pdf`):
+
+```text
+Ahora ya es el último avance de este proyecto, te adjunto las indicaciones del profesor, me parece que es hacer de la aplicación un PWA, escritorio, web, movil. El profesor menciona cosas que no se deben hacer, evalualos, pero no haría caso, tienes que hacer el mejor proyecto que se te ocurra, me parece que ya está completo, mejorarías quizás la interfaz, usabilidad, etc, pero me parece que todo ya está correcto, recuerda que es el último avance, será la versión final del proyecto.Analiza los requerimientos del profesor a profundidad, estarás en modo plan, si tienes preguntas hazmelo saber antes de que empieces a generar el plan.
+```
+
+Respuestas de Josué a las preguntas del plan:
+
+```text
+Materiales → Este es el repositorio del profesor donde estaba la guía: https://github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14.git
+Quizás aquí encuentres lo que necesites
+Personas → No, declarar sin evidencia
+Atajos → Cumplir la Spec (Recommended)
+Entregables → Todos los entregables, menos lo del video,Documento final,Diagramas UML,Notebook ejecutado
+```
+
+Josué aprobó el plan («Versión final W14: Investing AI completo, coherente y web de verdad»).
+
+### 2026-11-30 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Respuesta a «¿Subo a 30 min el límite de la E2E en qa.yml?» (la E2E de T-122 superó los 15 min de la CI sin fallos de prueba):
+
+```text
+Sí, súbelo a 30 min
+```
+
+### 2026-12-01 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+Al retomar tras el límite de uso:
+
+```text
+Continua, sigue el plan
+```
+
+### 2026-12-01 (hora no registrada) · Claude Code · Claude Opus 5.5
+
+```text
+Continúa, fusiona los PR que faltan
+```
+
+Respuesta al botón «¿Reviso la CI y fusiono #59 y #60?»:
+
+```text
+Revisa y fusiona
+```
+
+Respuesta al botón «¿Reviso la CI y fusiono #59 y #60?» (después de corregir la E2E intermitente del ícono de la pestaña):
+
+```text
+Revisa y fusiona
+```
+
+```text
+Se incorporó lo de PWA?? Donde está el botón que permite realizar la instalación en celular o escritorio?? Esa es la función de un PWA, no?
+```
+
+Respuesta al botón «¿Agrego un botón «Instalar app» visible en la barra superior?»:
+
+```text
+Sí, agrégalo
+```

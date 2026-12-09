@@ -1,0 +1,63 @@
+# [TG15 Grupo C] Foto diaria del módulo de texto: recolecta noticias y mensajes, recalcula la señal de texto, la regla de cuatro
+# señales, los modelos del curso y el clustering de carteras, valida los contratos y SOLO si aprueban hace commit de tg15/data/.
+# Cada ejecución agrega un día a tg15/data/historial_senal_texto.csv: es el registro para la validación prospectiva.
+# Sin secretos: el correo de SEC EDGAR va en la variable de repositorio SEC_CONTACTO (opcional; si falta, la fuente se omite).
+name: Actualizar señal de texto
+on:
+  schedule:
+    - cron: "40 23 * * 1-5"   # lunes a viernes 23:40 UTC, después de «Actualizar datos reales» (22:15 UTC)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: texto-diario
+  cancel-in-progress: false
+jobs:
+  foto-diaria:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tg15/requirements.txt
+      - name: Instalar dependencias (versiones fijas)
+        run: python -m pip install -r tg15/requirements.txt
+      - name: Misión 1 · recolectar y medir la calidad
+        env:
+          SEC_CONTACTO: ${{ vars.SEC_CONTACTO }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/texto && cd tg15/py
+          PREFIJO=$(date -u +%y.%m.%d)
+          python m1_recolectar_noticias.py /tmp/texto
+          python m1_ampliar_stocktwits.py /tmp/texto "$PREFIJO"
+          python m1_calidad_noticias.py /tmp/texto "$PREFIJO"
+          echo "PREFIJO=$PREFIJO" >> "$GITHUB_ENV"
+      - name: Misión 2 · señal de texto (con el historial acumulado)
+        run: |
+          set -euo pipefail
+          cp tg15/data/m2_motores_resumen.json tg15/data/m2_sentimiento_noticias_por_activo.csv /tmp/texto/ 2>/dev/null || true
+          python tg15/py/m2_senal_texto.py /tmp/texto "$PREFIJO" tg15/data/historial_senal_texto.csv
+          cp /tmp/texto/11_noticias_calidad.json /tmp/texto/12_senal_texto.json /tmp/texto/historial_senal_texto.csv tg15/data/
+      - name: Misiones 3 y 4 · cuatro señales, modelos del curso y clustering de carteras
+        run: |
+          python tg15/py/m3_integrar_y_desplegar.py
+          python tg15/py/m4_clustering_carteras.py
+      - name: Validar los contratos (si falla, no se publica)
+        run: python tg15/py/validar_contratos_tg15.py
+      - name: Publicar solo tg15/data/
+        run: |
+          set -euo pipefail
+          if git status --porcelain | grep -v ' tg15/' | grep -q .; then echo "::error::Cambió algo fuera de tg15/"; git status --porcelain; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tg15/data tg15/py/salidas
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data(tg15): foto diaria de la señal de texto ${PREFIJO}"
+          git push origin HEAD:main

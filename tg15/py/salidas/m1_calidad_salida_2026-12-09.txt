@@ -1,0 +1,46 @@
+TG15 Grupo C · Misión 1 · calidad de noticias · ejecutado 2026-12-09 22:21 UTC
+Crudos: 2527 | título exacto: 2293 | coseno > 0,9: 2218 | eliminados solo por coseno: 77
+Documentos por fuente (regla coseno): {"StockTwits": 760, "Google News RSS": 556, "Yahoo Finance RSS": 456, "Bing News RSS": 210, "Hacker News": 137, "SEC EDGAR": 55, "Seeking Alpha RSS": 28, "CNBC Investing RSS": 11, "CNBC RSS": 3, "MarketWatch RSS": 2}
+Fuentes con error, omitidas o con 0 documentos:
+  Google News RSS | AMZN | 0
+  Google News RSS | BVN | 0
+  GDELT DOC 2.0 | NVDA | HTTP 429
+  GDELT DOC 2.0 | AAPL | HTTP 429
+  GDELT DOC 2.0 | TSLA | HTTP 429
+  GDELT DOC 2.0 | BVN | HTTP 429
+  GDELT DOC 2.0 | FSM | HTTP 429
+  GDELT DOC 2.0 | SCCO | HTTP 429
+Ejemplos de casi duplicados que la regla de título exacto no elimina:
+  [AAPL] 0.911  CONSERVA: Apple (AAPL) Is Fast Tracking A HomeView Robot For 2027  ||  ELIMINA: Apple (AAPL) Is Fast Tracking A HomeView Robot For 2027 - Yahoo Finance
+  [AAPL] 0.937  CONSERVA: Apple Stock Could Be Approaching a Major Turning Point. Here’s My Price Prediction - Yahoo Finance  ||  ELIMINA: Apple Stock Could Be Approaching a Major Turning Point. Here’s My Price Prediction
+  [AAPL] 0.936  CONSERVA: Prediction: Apple Stock Will Be Worth This Much by the End of 2027 - Nasdaq  ||  ELIMINA: Prediction: Apple Stock Will Be Worth This Much by the End of 2027
+  [AAPL] 0.952  CONSERVA: How Apple’s stock earned the title of ‘super’ staple within your portfolio, according to an analyst   ||  ELIMINA: How Apple’s stock earned the title of 'super' staple within your portfolio, according to an analyst
+Últimos 7 días: {'documentos': 1330, 'fuente_principal': 'StockTwits', 'pct_fuente_principal': np.float64(39.2)}
+Tabla por activo:
+ticker  documentos  fuentes  pct_repeticion  pct_ultimos_7_dias fuente_principal_7d  pct_fuente_principal_7d  baja_confianza  grupo_c
+  AAPL         100        7            16.7                92.0          StockTwits                     32.6           False     True
+  AMZN          83        7            19.4                96.4          StockTwits                     37.5           False    False
+     B          82        5            19.6                69.5          StockTwits                     52.6           False     True
+   BHP          79        5            22.5                45.6   Yahoo Finance RSS                     47.2           False     True
+   BVN          58        4            23.7                 3.4   Yahoo Finance RSS                    100.0           False     True
+   EPU          65        4             1.5                 3.1   Yahoo Finance RSS                     50.0           False    False
+   FSM          81        5            21.4                 4.9     Google News RSS                    100.0           False     True
+ GOOGL         106        6            16.5                73.6          StockTwits                     38.5           False    False
+  META         105        6            15.3                76.2          StockTwits                     37.5           False    False
+  MSFT         101        8            19.2                98.0          StockTwits                     30.3           False    False
+  NVDA         129        9            16.8                99.2   Seeking Alpha RSS                     21.1           False    False
+   QQQ          83        4             1.2                97.6          StockTwits                     37.0           False    False
+  SCCO          78        5            25.0                15.4   Yahoo Finance RSS                     41.7           False     True
+   SPY          83        4             5.7               100.0          StockTwits                     36.1           False    False
+  TSLA         112        8            14.5                96.4          StockTwits                     27.8           False    False
+   XLB          79        4             4.8                 7.6   Yahoo Finance RSS                     33.3           False    False
+   XLC          81        4             6.9                28.4          StockTwits                     69.6           False    False
+   XLE          80        4             5.9                70.0          StockTwits                     50.0           False    False
+   XLF          79        4             3.7                70.9          StockTwits                     53.6           False    False
+   XLI          74        4             8.6                37.8          StockTwits                     67.9           False    False
+   XLK          80        4             4.8                72.5          StockTwits                     51.7           False    False
+   XLP          80        4             2.4                55.0          StockTwits                     68.2           False    False
+  XLRE          78        4             7.1                30.8   Yahoo Finance RSS                     41.7           False    False
+   XLU          84        4             2.3                26.2          StockTwits                     59.1           False    False
+   XLV          81        4             3.6                53.1          StockTwits                     67.4           False    False
+   XLY          77        4             2.5                36.4          StockTwits                     57.1           False    False

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="noticias.titulo_pagina">Noticias y calidad · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="noticias.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="noticias.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="noticias.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="noticias.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="noticias.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="noticias.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="noticias.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="noticias.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="noticias.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="noticias.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="noticias.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="noticias.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="noticias.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="noticias.html"></head>
+<body data-page="noticias">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/lib/tg15.js"></script>
+<script src="js/common.js"></script>
+<main>
+<!-- [TG15 Grupo C] Misión 1: módulo de noticias de varias fuentes -->
+<h1 data-i18n="noticias.titulo">Noticias y calidad por activo</h1>
+<p class="sub" data-i18n="noticias.sub">¿De dónde salen los textos, cuántos se repiten, qué tan recientes son y qué activos tienen poca cobertura?</p>
+<p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js según el modo -->
+<section class="card" aria-labelledby="h-resumen"><h2 id="h-resumen" data-i18n="noticias.h_resumen">Resumen de la recolección</h2><div id="resumen" class="reserva" aria-live="polite"></div></section>
+<div class="dos-col">
+<section class="card" aria-labelledby="h-fuentes"><h2 id="h-fuentes" data-i18n="noticias.h_fuentes">Documentos por fuente</h2><div id="fuentes"></div></section>
+<section class="card" aria-labelledby="h-fallas"><h2 id="h-fallas" data-i18n="noticias.h_fallas">Fuentes que fallaron o devolvieron poco</h2><div id="fallas"></div><h3 data-i18n="noticias.h_robots">robots.txt de los dominios consultados</h3><div id="robots"></div></section>
+</div>
+<section class="card" aria-labelledby="h-dedup"><h2 id="h-dedup" data-i18n="noticias.h_dedup">Deduplicación: título exacto frente a casi duplicados</h2><div id="dedup"></div></section>
+<section class="card" aria-labelledby="h-tabla"><h2 id="h-tabla" data-i18n="noticias.h_tabla">Calidad por activo</h2>
+<label class="casilla"><input type="checkbox" id="solo-grupo"> <span data-i18n="noticias.solo_grupo">Solo los activos del Grupo C</span></label>
+<div id="tabla-activos"></div></section>
+<script src="js/noticias.js"></script>
+</main></body></html>

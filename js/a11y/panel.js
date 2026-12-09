@@ -1,7 +1,7 @@
 /* js/a11y/panel.js — Centro de accesibilidad (PLAN_MAESTRO §9.1): diálogo modal con las preferencias visuales (f),
    la lectura (a: resumen de la página en voz alta, velocidad de la voz y sonificación) y las modalidades de control:
    barrido con un interruptor (e), cabeza (c) y manos (d). Todo se guarda en eia_a11y y lo aplica
-   EIA.aplicarPreferencias() de js/common.js al cargar cada página. Se abre con el botón «Accesibilidad» o Alt+Shift+A.
+   EIA.aplicarPreferencias() de js/common.js al cargar cada página. Se abre con el botón «Accesibilidad» o la tecla A (atajo de una tecla, T-125).
    Pendiente (T-28): calibración de 5 puntos con interfaz. */
 (function (global) {
   "use strict";

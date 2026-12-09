@@ -1,0 +1,64 @@
+{
+ "tasa_base": 0.752,
+ "n_etiquetados": 593,
+ "n_alcistas": 446,
+ "mensajes_contradiccion": 150,
+ "motores": [
+  {
+   "motor": "vader",
+   "nombre": "VADER",
+   "cobertura": 0.686,
+   "exactitud_balanceada": 0.621,
+   "exactitud": 0.69,
+   "F1_macro": 0.608,
+   "segundos": 0.1,
+   "ms_por_mensaje": 0.19
+  },
+  {
+   "motor": "lm",
+   "nombre": "Loughran-McDonald",
+   "cobertura": 0.384,
+   "exactitud_balanceada": 0.652,
+   "exactitud": 0.575,
+   "F1_macro": 0.569,
+   "segundos": 0.7,
+   "ms_por_mensaje": 1.17
+  },
+  {
+   "motor": "finbert",
+   "nombre": "FinBERT",
+   "cobertura": 0.329,
+   "exactitud_balanceada": 0.727,
+   "exactitud": 0.687,
+   "F1_macro": 0.652,
+   "segundos": 4.6,
+   "ms_por_mensaje": 7.82
+  },
+  {
+   "motor": "llm",
+   "nombre": "LLM libre (Qwen2.5-0.5B)",
+   "cobertura": 0.732,
+   "exactitud_balanceada": 0.698,
+   "exactitud": 0.77,
+   "F1_macro": 0.692,
+   "segundos": 41.6,
+   "ms_por_mensaje": 70.17
+  },
+  {
+   "motor": "distilroberta",
+   "nombre": "DistilRoBERTa financiero (motor 5)",
+   "cobertura": 0.396,
+   "exactitud_balanceada": 0.738,
+   "exactitud": 0.74,
+   "F1_macro": 0.693,
+   "segundos": 2.3,
+   "ms_por_mensaje": 3.85
+  }
+ ],
+ "dispositivo": "GPU",
+ "modelos": {
+  "finbert": "ProsusAI/finbert",
+  "llm": "Qwen/Qwen2.5-0.5B-Instruct",
+  "distilroberta": "mrm8488/distilroberta-finetuned-financial-news-sentiment-analysis"
+ }
+}

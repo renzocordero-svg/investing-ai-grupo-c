@@ -1,15 +1,31 @@
 <!doctype html>
 <html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="explicabilidad.titulo_pagina">Explicabilidad · Ernesto Investing AI</title><link rel="stylesheet" href="css/styles.css">
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
-<body data-page="explicabilidad"><main>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b4f9c"><link rel="icon" href="assets/app/icono-192.png" type="image/png"><link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png"><!-- PWA (Spec W14 G.5.5) -->
+<link rel="alternate" hreflang="es-PE" href="explicabilidad.html?lang=es-PE">
+<link rel="alternate" hreflang="en-US" href="explicabilidad.html?lang=en-US">
+<link rel="alternate" hreflang="ar-EG" href="explicabilidad.html?lang=ar-EG">
+<link rel="alternate" hreflang="he-IL" href="explicabilidad.html?lang=he-IL">
+<link rel="alternate" hreflang="ja-JP" href="explicabilidad.html?lang=ja-JP">
+<link rel="alternate" hreflang="zh-CN" href="explicabilidad.html?lang=zh-CN">
+<link rel="alternate" hreflang="ko-KR" href="explicabilidad.html?lang=ko-KR">
+<link rel="alternate" hreflang="hi-IN" href="explicabilidad.html?lang=hi-IN">
+<link rel="alternate" hreflang="ru-RU" href="explicabilidad.html?lang=ru-RU">
+<link rel="alternate" hreflang="pt-BR" href="explicabilidad.html?lang=pt-BR">
+<link rel="alternate" hreflang="fr-FR" href="explicabilidad.html?lang=fr-FR">
+<link rel="alternate" hreflang="de-DE" href="explicabilidad.html?lang=de-DE">
+<link rel="alternate" hreflang="qu-PE" href="explicabilidad.html?lang=qu-PE">
+<link rel="alternate" hreflang="x-default" href="explicabilidad.html"><script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script></head>
+<body data-page="explicabilidad">
+<script src="js/lib/i18n-calidad.js"></script>
+<script src="js/common.js"></script>
+<main>
 <h1 data-i18n="explicabilidad.titulo">Explicabilidad y transparencia</h1>
 <p class="sub" data-i18n="explicabilidad.sub">¿Por qué cada modelo dice lo que dice, qué tan bien acierta y cuándo no conviene creerle?</p>
-<!-- El aviso lo inserta js/common.js aquí -->
+<p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js según el modo -->
 <section class="card" id="resumen-contrato" aria-live="polite"></section>
 
 <div class="pestanas" role="tablist" aria-label="Secciones de la explicabilidad" data-i18n-attr="aria-label=explicabilidad.secciones" id="pestanas"></div>
 <div id="paneles"></div>
-<script src="js/common.js"></script>
 <script src="js/explicabilidad.js"></script>
 </main></body></html>
