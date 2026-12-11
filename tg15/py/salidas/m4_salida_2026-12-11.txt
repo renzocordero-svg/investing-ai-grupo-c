@@ -1,0 +1,19 @@
+TG15 Grupo C · Misión 4 · clustering de carteras · ejecutado 2026-12-11 12:22 UTC · datos al 2026-12-10
+                cartera  corte  activos  grupos    ENC  mayor  dos_mayores    DR  corr  cofen  silueta
+            Conservador    0.3       11      11  8.536  0.226        0.338 2.221 0.138  0.867      NaN
+            Conservador    0.5       11       7  5.973  0.226        0.437 2.221 0.138  0.867    0.134
+            Conservador    0.7       11       2  1.538  0.774        1.000 2.221 0.138  0.867    0.166
+               Moderado    0.3       11      11  8.040  0.242        0.371 2.271 0.088  0.899      NaN
+               Moderado    0.5       11       7  5.371  0.272        0.514 2.271 0.088  0.899    0.107
+               Moderado    0.7       11       2  1.580  0.758        1.000 2.271 0.088  0.899    0.164
+               Agresivo    0.3        9       8  6.280  0.249        0.407 1.486 0.352  0.955    0.033
+               Agresivo    0.5        9       5  3.534  0.377        0.692 1.486 0.352  0.955    0.224
+               Agresivo    0.7        9       1  1.000  1.000        1.000 1.486 0.352  0.955      NaN
+Markowitz (máx. Sharpe)    0.3       13      13  7.774  0.250        0.394 2.226 0.082  0.887      NaN
+Markowitz (máx. Sharpe)    0.5       13       7  5.713  0.250        0.481 2.226 0.082  0.887    0.138
+Markowitz (máx. Sharpe)    0.7       13       2  1.600  0.750        1.000 2.226 0.082  0.887    0.173
+     Pesos iguales (26)    0.3       26      21 16.900  0.115        0.231 1.695 0.302  0.886    0.085
+     Pesos iguales (26)    0.5       26       9  5.365  0.308        0.500 1.695 0.302  0.886    0.168
+     Pesos iguales (26)    0.7       26       2  1.080  0.962        1.000 1.695 0.302  0.886    0.231
+Más concentrada (ENC, corte 0,5, carteras del sistema): Agresivo
+Más parecidas: {'a': 'Moderado', 'b': 'Markowitz (máx. Sharpe)', 'activos_comunes': 11, 'activos_a': 11, 'activos_b': 13, 'peso_comun': 0.8789}
