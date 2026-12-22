@@ -1,0 +1,37 @@
+TG15 Grupo C · Misión 3 · ejecutado 2026-12-22 04:12 UTC · datos del sistema al 2026-12-21 · señal de texto del 2026-12-22
+Parte A · 26 activos | SUBE con 3 señales: 25 | con 4: 25 | cambian: 0
+  mediana de la señal de texto 0.5980 | el texto discrepa de la dirección final en 12 activos
+  fuerza con 3 señales {'2': 7, '3': 19} | con 4 señales {'2': 4, '3': 11, '4': 11}
+  permutación (2 000): azar media 0.501, p95 1.0, máx 1; P(azar >= real) = 1.0
+        clasificadores  regresion  tendencia  texto  prob_texto  rec3  rec4  fuerza4  cambia
+ticker                                                                                      
+AAPL              True       True      False  False      0.5529  SUBE  SUBE        2   False
+MSFT              True       True      False  False      0.5555  SUBE  SUBE        2   False
+GOOGL             True       True       True  False      0.5788  SUBE  SUBE        3   False
+AMZN              True       True       True   True      0.6144  SUBE  SUBE        4   False
+NVDA              True       True      False  False      0.5292  SUBE  SUBE        2   False
+META              True       True       True   True      0.6011  SUBE  SUBE        4   False
+TSLA              True       True       True  False      0.5760  SUBE  SUBE        3   False
+BVN               True       True       True   True      0.5986  SUBE  SUBE        4   False
+FSM               True       True       True   True      0.6249  SUBE  SUBE        4   False
+SCCO              True       True       True   True      0.6460  SUBE  SUBE        4   False
+BHP               True       True       True   True      0.6041  SUBE  SUBE        4   False
+B                 True       True       True  False      0.5668  SUBE  SUBE        3   False
+XLK               True       True       True   True      0.6131  SUBE  SUBE        4   False
+XLF               True       True      False  False      0.5733  SUBE  SUBE        2   False
+XLE               True       True       True   True      0.6091  SUBE  SUBE        4   False
+XLV               True       True       True   True      0.6021  SUBE  SUBE        4   False
+XLY               True       True       True  False      0.5572  SUBE  SUBE        3   False
+XLP               True      False      False  False      0.5788  BAJA  BAJA        3   False
+XLI               True       True       True   True      0.6129  SUBE  SUBE        4   False
+XLU               True      False       True   True      0.5997  SUBE  SUBE        3   False
+XLB               True       True      False   True      0.6155  SUBE  SUBE        3   False
+XLRE              True       True       True   True      0.5996  SUBE  SUBE        4   False
+XLC               True       True       True  False      0.5975  SUBE  SUBE        3   False
+SPY               True       True       True  False      0.5658  SUBE  SUBE        3   False
+QQQ               True       True       True  False      0.5756  SUBE  SUBE        3   False
+EPU               True       True       True  False      0.5916  SUBE  SUBE        3   False
+T9 · jerárquico 9 grupos, silueta 0.167 vs sector -0.021; K-medias silueta 0.379 vs sector -0.024; cofenética 0.885
+T10 · ARIMA(1,1,1) supera a la persistencia en 12 de 26 activos (MAE, 30 sesiones reservadas)
+T11 · 46 aristas, densidad 0.142, clustering 0.390 vs azar 0.124 (p95 0.211)
+T12 · 6 de 18 regresores mejoran a la persistencia | T13 · 11 de 18 superan la tasa base 0.545 en exactitud; 13 con AUC > 0,5
