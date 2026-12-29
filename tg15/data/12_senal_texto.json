@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "fecha": "2026-12-26",
+ "fecha": "2026-12-29",
  "descripcion": "Señal de texto: P(alcista) por activo a partir de noticias, foros y mensajes (TG15 Grupo C).",
  "modelo": {
   "tipo": "regresion logistica",
@@ -10,61 +10,61 @@
   "n_entrenamiento": 379,
   "n_prueba": 163,
   "encogimiento_K": 10,
-  "auc_prueba": 0.694,
+  "auc_prueba": 0.637,
   "auc_ic95": [
-   0.591,
-   0.786
+   0.544,
+   0.731
   ],
-  "exactitud_balanceada": 0.599,
-  "brier": 0.236,
-  "tasa_base_entrenamiento": 0.834,
-  "tasa_base_prueba": 0.73,
-  "auc_solo_activo": 0.449,
+  "exactitud_balanceada": 0.551,
+  "brier": 0.244,
+  "tasa_base_entrenamiento": 0.85,
+  "tasa_base_prueba": 0.712,
+  "auc_solo_activo": 0.502,
   "calibracion": [
    {
-    "predicha": 0.257,
-    "real": 0.485
+    "predicha": 0.388,
+    "real": 0.576
    },
    {
-    "predicha": 0.458,
-    "real": 0.746
+    "predicha": 0.483,
+    "real": 0.737
    },
    {
-    "predicha": 0.588,
-    "real": 0.885
+    "predicha": 0.529,
+    "real": 0.609
    },
    {
-    "predicha": 0.716,
-    "real": 0.818
+    "predicha": 0.594,
+    "real": 0.871
    }
   ],
   "variantes": {
    "A · TF-IDF": {
-    "AUC": 0.637,
+    "AUC": 0.563,
     "IC95": [
-     0.531,
-     0.73
+     0.466,
+     0.659
     ],
-    "exactitud_balanceada": 0.569,
-    "Brier": 0.209
+    "exactitud_balanceada": 0.494,
+    "Brier": 0.225
    },
    "B · VADER + Loughran-McDonald": {
-    "AUC": 0.694,
+    "AUC": 0.637,
     "IC95": [
-     0.591,
-     0.786
+     0.544,
+     0.731
     ],
-    "exactitud_balanceada": 0.599,
-    "Brier": 0.236
+    "exactitud_balanceada": 0.551,
+    "Brier": 0.244
    },
    "C · TF-IDF + léxicos": {
-    "AUC": 0.693,
+    "AUC": 0.622,
     "IC95": [
-     0.587,
-     0.786
+     0.53,
+     0.719
     ],
-    "exactitud_balanceada": 0.653,
-    "Brier": 0.204
+    "exactitud_balanceada": 0.539,
+    "Brier": 0.221
    }
   }
  },
@@ -72,176 +72,176 @@
   "palabras_quitadas": 71,
   "variantes": {
    "A · TF-IDF": {
-    "AUC": 0.629,
+    "AUC": 0.562,
     "IC95": [
-     0.526,
-     0.729
+     0.457,
+     0.656
     ],
-    "exactitud_balanceada": 0.551,
-    "Brier": 0.209
+    "exactitud_balanceada": 0.503,
+    "Brier": 0.224
    },
    "B · VADER + Loughran-McDonald": {
-    "AUC": 0.694,
+    "AUC": 0.637,
     "IC95": [
-     0.599,
-     0.793
+     0.537,
+     0.735
     ],
-    "exactitud_balanceada": 0.599,
-    "Brier": 0.236
+    "exactitud_balanceada": 0.551,
+    "Brier": 0.244
    },
    "C · TF-IDF + léxicos": {
-    "AUC": 0.691,
+    "AUC": 0.623,
     "IC95": [
-     0.592,
-     0.792
+     0.517,
+     0.717
     ],
-    "exactitud_balanceada": 0.653,
-    "Brier": 0.204
+    "exactitud_balanceada": 0.554,
+    "Brier": 0.22
    }
   },
   "caida_auc_mejor": 0.0
  },
  "sensibilidad_K": {
-  "mediana_K10": 0.515,
+  "mediana_K10": 0.5115,
   "cambian_de_lado": {
    "K3_vs_K10": [],
    "K30_vs_K10": []
   },
   "prob_texto": {
    "AAPL": {
-    "K3": 0.5039,
-    "K10": 0.5037,
-    "K30": 0.5032
-   },
-   "AMZN": {
-    "K3": 0.5426,
-    "K10": 0.5398,
-    "K30": 0.5336
-   },
-   "B": {
-    "K3": 0.5044,
-    "K10": 0.504,
-    "K30": 0.5033
-   },
-   "BHP": {
-    "K3": 0.5019,
-    "K10": 0.5017,
-    "K30": 0.5014
-   },
-   "BVN": {
-    "K3": 0.5404,
-    "K10": 0.5371,
-    "K30": 0.5302
-   },
-   "EPU": {
-    "K3": 0.5154,
-    "K10": 0.5139,
-    "K30": 0.5108
-   },
-   "FSM": {
-    "K3": 0.5492,
-    "K10": 0.5452,
-    "K30": 0.5368
-   },
-   "GOOGL": {
-    "K3": 0.5213,
-    "K10": 0.5198,
-    "K30": 0.5165
-   },
-   "META": {
-    "K3": 0.5271,
-    "K10": 0.5254,
-    "K30": 0.5215
-   },
-   "MSFT": {
-    "K3": 0.5165,
-    "K10": 0.5155,
-    "K30": 0.5131
-   },
-   "NVDA": {
-    "K3": 0.4796,
-    "K10": 0.4807,
-    "K30": 0.4833
-   },
-   "QQQ": {
-    "K3": 0.515,
-    "K10": 0.5138,
-    "K30": 0.5113
-   },
-   "SCCO": {
-    "K3": 0.5162,
-    "K10": 0.5147,
-    "K30": 0.5118
-   },
-   "SPY": {
-    "K3": 0.5082,
-    "K10": 0.5076,
-    "K30": 0.5063
-   },
-   "TSLA": {
-    "K3": 0.5057,
-    "K10": 0.5053,
-    "K30": 0.5044
-   },
-   "XLB": {
-    "K3": 0.5432,
-    "K10": 0.5398,
-    "K30": 0.5323
-   },
-   "XLC": {
-    "K3": 0.5191,
-    "K10": 0.5175,
-    "K30": 0.5141
-   },
-   "XLE": {
-    "K3": 0.5081,
-    "K10": 0.5075,
+    "K3": 0.5077,
+    "K10": 0.5072,
     "K30": 0.5061
    },
+   "AMZN": {
+    "K3": 0.5131,
+    "K10": 0.5122,
+    "K30": 0.5103
+   },
+   "B": {
+    "K3": 0.5066,
+    "K10": 0.5061,
+    "K30": 0.5049
+   },
+   "BHP": {
+    "K3": 0.5117,
+    "K10": 0.5107,
+    "K30": 0.5086
+   },
+   "BVN": {
+    "K3": 0.5311,
+    "K10": 0.5286,
+    "K30": 0.5232
+   },
+   "EPU": {
+    "K3": 0.5184,
+    "K10": 0.5165,
+    "K30": 0.5127
+   },
+   "FSM": {
+    "K3": 0.5387,
+    "K10": 0.5356,
+    "K30": 0.529
+   },
+   "GOOGL": {
+    "K3": 0.5045,
+    "K10": 0.5042,
+    "K30": 0.5035
+   },
+   "META": {
+    "K3": 0.511,
+    "K10": 0.5103,
+    "K30": 0.5087
+   },
+   "MSFT": {
+    "K3": 0.5051,
+    "K10": 0.5047,
+    "K30": 0.504
+   },
+   "NVDA": {
+    "K3": 0.4903,
+    "K10": 0.4908,
+    "K30": 0.492
+   },
+   "QQQ": {
+    "K3": 0.4905,
+    "K10": 0.4912,
+    "K30": 0.4928
+   },
+   "SCCO": {
+    "K3": 0.5259,
+    "K10": 0.5237,
+    "K30": 0.519
+   },
+   "SPY": {
+    "K3": 0.4756,
+    "K10": 0.4775,
+    "K30": 0.4817
+   },
+   "TSLA": {
+    "K3": 0.4933,
+    "K10": 0.4937,
+    "K30": 0.4948
+   },
+   "XLB": {
+    "K3": 0.5314,
+    "K10": 0.5289,
+    "K30": 0.5235
+   },
+   "XLC": {
+    "K3": 0.5203,
+    "K10": 0.5187,
+    "K30": 0.5151
+   },
+   "XLE": {
+    "K3": 0.5238,
+    "K10": 0.522,
+    "K30": 0.518
+   },
    "XLF": {
-    "K3": 0.4925,
-    "K10": 0.4931,
-    "K30": 0.4944
+    "K3": 0.5049,
+    "K10": 0.5045,
+    "K30": 0.5036
    },
    "XLI": {
-    "K3": 0.5333,
-    "K10": 0.5306,
-    "K30": 0.5249
+    "K3": 0.5316,
+    "K10": 0.529,
+    "K30": 0.5235
    },
    "XLK": {
-    "K3": 0.4959,
-    "K10": 0.4962,
-    "K30": 0.4969
+    "K3": 0.4981,
+    "K10": 0.4983,
+    "K30": 0.4986
    },
    "XLP": {
-    "K3": 0.5349,
-    "K10": 0.532,
-    "K30": 0.526
+    "K3": 0.5146,
+    "K10": 0.5133,
+    "K30": 0.5107
    },
    "XLRE": {
-    "K3": 0.5425,
-    "K10": 0.539,
-    "K30": 0.5315
+    "K3": 0.5353,
+    "K10": 0.5324,
+    "K30": 0.5262
    },
    "XLU": {
-    "K3": 0.5164,
-    "K10": 0.5152,
-    "K30": 0.5124
+    "K3": 0.5199,
+    "K10": 0.5184,
+    "K30": 0.515
    },
    "XLV": {
-    "K3": 0.5397,
-    "K10": 0.5366,
-    "K30": 0.5299
+    "K3": 0.5425,
+    "K10": 0.5391,
+    "K30": 0.5318
    },
    "XLY": {
-    "K3": 0.4901,
-    "K10": 0.4909,
-    "K30": 0.4926
+    "K3": 0.4988,
+    "K10": 0.4989,
+    "K30": 0.4991
    }
   }
  },
  "ficha": {
-  "dias_historial_validacion_prospectiva": 14,
+  "dias_historial_validacion_prospectiva": 15,
   "dias_necesarios": 20,
   "validacion_prospectiva": "No hay aún validación prospectiva: la señal se guarda cada día y se comparará con el rendimiento posterior.",
   "referencia_ingenua": "Mediana del universo (0,5 por construcción del encogimiento)"
@@ -257,184 +257,184 @@
  ],
  "activos": {
   "AAPL": {
-   "prob_texto": 0.5037,
-   "prob_cruda": 0.504,
-   "n_docs": 119,
+   "prob_texto": 0.5072,
+   "prob_cruda": 0.508,
+   "n_docs": 98,
    "n_fuentes": 6,
    "confianza": "alta"
   },
   "AMZN": {
-   "prob_texto": 0.5398,
-   "prob_cruda": 0.5439,
-   "n_docs": 97,
+   "prob_texto": 0.5122,
+   "prob_cruda": 0.5135,
+   "n_docs": 94,
    "n_fuentes": 6,
    "confianza": "alta"
   },
   "B": {
-   "prob_texto": 0.504,
-   "prob_cruda": 0.5046,
-   "n_docs": 75,
-   "n_fuentes": 4,
-   "confianza": "media"
-  },
-  "BHP": {
-   "prob_texto": 0.5017,
-   "prob_cruda": 0.502,
-   "n_docs": 71,
-   "n_fuentes": 4,
-   "confianza": "media"
-  },
-  "BVN": {
-   "prob_texto": 0.5371,
-   "prob_cruda": 0.5419,
+   "prob_texto": 0.5061,
+   "prob_cruda": 0.5069,
    "n_docs": 77,
    "n_fuentes": 4,
    "confianza": "media"
   },
+  "BHP": {
+   "prob_texto": 0.5107,
+   "prob_cruda": 0.5122,
+   "n_docs": 73,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "BVN": {
+   "prob_texto": 0.5286,
+   "prob_cruda": 0.5323,
+   "n_docs": 76,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
   "EPU": {
-   "prob_texto": 0.5139,
-   "prob_cruda": 0.5162,
-   "n_docs": 59,
+   "prob_texto": 0.5165,
+   "prob_cruda": 0.5194,
+   "n_docs": 57,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "FSM": {
-   "prob_texto": 0.5452,
-   "prob_cruda": 0.5511,
+   "prob_texto": 0.5356,
+   "prob_cruda": 0.5402,
    "n_docs": 77,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "GOOGL": {
-   "prob_texto": 0.5198,
-   "prob_cruda": 0.522,
-   "n_docs": 91,
+   "prob_texto": 0.5042,
+   "prob_cruda": 0.5046,
+   "n_docs": 96,
    "n_fuentes": 5,
    "confianza": "alta"
   },
   "META": {
-   "prob_texto": 0.5254,
-   "prob_cruda": 0.528,
-   "n_docs": 99,
+   "prob_texto": 0.5103,
+   "prob_cruda": 0.5113,
+   "n_docs": 101,
    "n_fuentes": 5,
    "confianza": "alta"
   },
   "MSFT": {
-   "prob_texto": 0.5155,
-   "prob_cruda": 0.517,
+   "prob_texto": 0.5047,
+   "prob_cruda": 0.5052,
    "n_docs": 102,
    "n_fuentes": 6,
    "confianza": "alta"
   },
   "NVDA": {
-   "prob_texto": 0.4807,
-   "prob_cruda": 0.479,
-   "n_docs": 116,
+   "prob_texto": 0.4908,
+   "prob_cruda": 0.4901,
+   "n_docs": 124,
    "n_fuentes": 7,
    "confianza": "alta"
   },
   "QQQ": {
-   "prob_texto": 0.5138,
-   "prob_cruda": 0.5156,
+   "prob_texto": 0.4912,
+   "prob_cruda": 0.4901,
    "n_docs": 79,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "SCCO": {
-   "prob_texto": 0.5147,
-   "prob_cruda": 0.5169,
-   "n_docs": 69,
+   "prob_texto": 0.5237,
+   "prob_cruda": 0.527,
+   "n_docs": 72,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "SPY": {
-   "prob_texto": 0.5076,
-   "prob_cruda": 0.5084,
-   "n_docs": 87,
-   "n_fuentes": 5,
-   "confianza": "alta"
+   "prob_texto": 0.4775,
+   "prob_cruda": 0.4746,
+   "n_docs": 77,
+   "n_fuentes": 7,
+   "confianza": "media"
   },
   "TSLA": {
-   "prob_texto": 0.5053,
-   "prob_cruda": 0.5059,
+   "prob_texto": 0.4937,
+   "prob_cruda": 0.4931,
    "n_docs": 94,
    "n_fuentes": 5,
    "confianza": "alta"
   },
   "XLB": {
-   "prob_texto": 0.5398,
-   "prob_cruda": 0.5449,
+   "prob_texto": 0.5289,
+   "prob_cruda": 0.5327,
    "n_docs": 77,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "XLC": {
-   "prob_texto": 0.5175,
-   "prob_cruda": 0.5198,
-   "n_docs": 74,
+   "prob_texto": 0.5187,
+   "prob_cruda": 0.5211,
+   "n_docs": 76,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "XLE": {
-   "prob_texto": 0.5075,
-   "prob_cruda": 0.5084,
-   "n_docs": 81,
+   "prob_texto": 0.522,
+   "prob_cruda": 0.5247,
+   "n_docs": 80,
    "n_fuentes": 4,
    "confianza": "alta"
   },
   "XLF": {
-   "prob_texto": 0.4931,
-   "prob_cruda": 0.4922,
+   "prob_texto": 0.5045,
+   "prob_cruda": 0.5051,
    "n_docs": 74,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "XLI": {
-   "prob_texto": 0.5306,
-   "prob_cruda": 0.5346,
-   "n_docs": 77,
-   "n_fuentes": 4,
-   "confianza": "media"
-  },
-  "XLK": {
-   "prob_texto": 0.4962,
-   "prob_cruda": 0.4957,
-   "n_docs": 79,
-   "n_fuentes": 4,
-   "confianza": "media"
-  },
-  "XLP": {
-   "prob_texto": 0.532,
-   "prob_cruda": 0.5362,
+   "prob_texto": 0.529,
+   "prob_cruda": 0.5328,
    "n_docs": 76,
    "n_fuentes": 4,
    "confianza": "media"
   },
+  "XLK": {
+   "prob_texto": 0.4983,
+   "prob_cruda": 0.498,
+   "n_docs": 78,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLP": {
+   "prob_texto": 0.5133,
+   "prob_cruda": 0.5152,
+   "n_docs": 72,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
   "XLRE": {
-   "prob_texto": 0.539,
-   "prob_cruda": 0.5443,
-   "n_docs": 74,
+   "prob_texto": 0.5324,
+   "prob_cruda": 0.5367,
+   "n_docs": 75,
    "n_fuentes": 4,
    "confianza": "media"
   },
   "XLU": {
-   "prob_texto": 0.5152,
-   "prob_cruda": 0.517,
-   "n_docs": 81,
-   "n_fuentes": 4,
-   "confianza": "alta"
-  },
-  "XLV": {
-   "prob_texto": 0.5366,
-   "prob_cruda": 0.5412,
+   "prob_texto": 0.5184,
+   "prob_cruda": 0.5207,
    "n_docs": 79,
    "n_fuentes": 4,
    "confianza": "media"
   },
-  "XLY": {
-   "prob_texto": 0.4909,
-   "prob_cruda": 0.4897,
+  "XLV": {
+   "prob_texto": 0.5391,
+   "prob_cruda": 0.5442,
    "n_docs": 77,
+   "n_fuentes": 4,
+   "confianza": "media"
+  },
+  "XLY": {
+   "prob_texto": 0.4989,
+   "prob_cruda": 0.4987,
+   "n_docs": 76,
    "n_fuentes": 4,
    "confianza": "media"
   }
