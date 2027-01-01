@@ -1,8 +1,8 @@
 {
  "version": "1.0",
- "fecha_datos_sistema": "2026-12-30",
- "fecha_carteras": "2026-12-31",
- "generado_utc": "2026-12-31T03:55:27+00:00",
+ "fecha_datos_sistema": "2026-12-31",
+ "fecha_carteras": "2027-01-01",
+ "generado_utc": "2027-01-01T04:04:23+00:00",
  "metodo": "Distancia sqrt(0,5(1-rho)) de 04_matriz_correlacion_covarianza.json, enlace promedio (UPGMA), corte por distancia.",
  "cortes": [
   0.3,
@@ -22,60 +22,60 @@
  "carteras": {
   "Conservador": {
    "pesos": {
-    "AAPL": 0.053661,
-    "MSFT": 0.049576,
-    "GOOGL": 0.021855,
-    "XLF": 0.09005,
-    "XLE": 0.197425,
-    "XLV": 0.111998,
-    "XLP": 0.144619,
-    "XLI": 0.013756,
-    "XLU": 0.119646,
-    "XLRE": 0.090754,
-    "XLC": 0.035532,
-    "SPY": 0.022038,
-    "QQQ": 0.049088
+    "AAPL": 0.026067,
+    "MSFT": 0.034889,
+    "GOOGL": 0.011993,
+    "AMZN": 0.040364,
+    "XLK": 0.040743,
+    "XLF": 0.090439,
+    "XLE": 0.227989,
+    "XLV": 0.108945,
+    "XLP": 0.160016,
+    "XLU": 0.127427,
+    "XLRE": 0.099184,
+    "XLC": 0.031943
    },
    "origen": "08"
   },
   "Moderado": {
    "pesos": {
-    "AAPL": 0.059796,
-    "MSFT": 0.022798,
-    "GOOGL": 0.125654,
-    "AMZN": 0.015928,
-    "NVDA": 0.244828,
-    "BVN": 0.068854,
-    "XLE": 0.191734,
-    "XLV": 0.134089,
-    "XLP": 0.136318
+    "AAPL": 0.036396,
+    "MSFT": 0.016045,
+    "GOOGL": 0.127616,
+    "AMZN": 0.072635,
+    "NVDA": 0.234,
+    "XLE": 0.196171,
+    "XLV": 0.065912,
+    "XLP": 0.147613,
+    "XLU": 0.016045,
+    "XLRE": 0.087567
    },
    "origen": "08"
   },
   "Agresivo": {
    "pesos": {
-    "AAPL": 0.018576,
-    "GOOGL": 0.220259,
-    "AMZN": 0.012557,
-    "NVDA": 0.244817,
-    "TSLA": 0.031814,
-    "BVN": 0.186954,
-    "FSM": 0.147514,
-    "SCCO": 0.137509
+    "GOOGL": 0.232441,
+    "AMZN": 0.14907,
+    "NVDA": 0.245174,
+    "META": 0.09825,
+    "FSM": 0.240943,
+    "SCCO": 0.034121
    },
    "origen": "08"
   },
   "Markowitz (máx. Sharpe)": {
    "pesos": {
-    "AAPL": 0.042021,
-    "MSFT": 0.019892,
-    "GOOGL": 0.161539,
-    "NVDA": 0.25,
-    "BVN": 0.038277,
-    "FSM": 0.017765,
-    "XLE": 0.200685,
-    "XLV": 0.070022,
-    "XLP": 0.199798
+    "AAPL": 0.018366,
+    "MSFT": 0.020318,
+    "GOOGL": 0.113335,
+    "AMZN": 0.082644,
+    "NVDA": 0.194821,
+    "META": 0.011759,
+    "FSM": 0.02306,
+    "XLE": 0.202315,
+    "XLV": 0.035139,
+    "XLP": 0.223483,
+    "XLRE": 0.07476
    },
    "origen": "07"
   },
@@ -114,21 +114,17 @@
  "metricas": {
   "Conservador": {
    "0.3": {
-    "activos": 13,
+    "activos": 12,
     "grupos": 12,
-    "ENC": 8.663914,
-    "peso_mayor_grupo": 0.197425,
-    "peso_dos_mayores": 0.342044,
-    "DR": 2.113735,
-    "corr_media_pond": 0.181964,
-    "cofenetica": 0.877224,
-    "silueta": 0.08231,
-    "volatilidad_anual_pct": 9.87186,
+    "ENC": 7.688883,
+    "peso_mayor_grupo": 0.227989,
+    "peso_dos_mayores": 0.388005,
+    "DR": 2.136715,
+    "corr_media_pond": 0.167073,
+    "cofenetica": 0.823295,
+    "silueta": null,
+    "volatilidad_anual_pct": 9.979589,
     "grupos_detalle": [
-     [
-      "SPY",
-      "QQQ"
-     ],
      [
       "AAPL"
      ],
@@ -137,6 +133,12 @@
      ],
      [
       "GOOGL"
+     ],
+     [
+      "AMZN"
+     ],
+     [
+      "XLK"
      ],
      [
       "XLF"
@@ -149,9 +151,6 @@
      ],
      [
       "XLP"
-     ],
-     [
-      "XLI"
      ],
      [
       "XLU"
@@ -165,24 +164,20 @@
     ]
    },
    "0.5": {
-    "activos": 13,
+    "activos": 12,
     "grupos": 8,
-    "ENC": 5.778941,
-    "peso_mayor_grupo": 0.256617,
-    "peso_dos_mayores": 0.467017,
-    "DR": 2.113735,
-    "corr_media_pond": 0.181964,
-    "cofenetica": 0.877224,
-    "silueta": 0.140126,
-    "volatilidad_anual_pct": 9.87186,
+    "ENC": 5.141005,
+    "peso_mayor_grupo": 0.268961,
+    "peso_dos_mayores": 0.496951,
+    "DR": 2.136715,
+    "corr_media_pond": 0.167073,
+    "cofenetica": 0.823295,
+    "silueta": 0.070009,
+    "volatilidad_anual_pct": 9.979589,
     "grupos_detalle": [
      [
-      "XLI",
-      "SPY",
-      "QQQ"
-     ],
-     [
       "GOOGL",
+      "AMZN",
       "XLC"
      ],
      [
@@ -200,6 +195,9 @@
       "MSFT"
      ],
      [
+      "XLK"
+     ],
+     [
       "XLF"
      ],
      [
@@ -208,30 +206,29 @@
     ]
    },
    "0.7": {
-    "activos": 13,
+    "activos": 12,
     "grupos": 2,
-    "ENC": 1.463909,
-    "peso_mayor_grupo": 0.802575,
+    "ENC": 1.543258,
+    "peso_mayor_grupo": 0.772011,
     "peso_dos_mayores": 1.0,
-    "DR": 2.113735,
-    "corr_media_pond": 0.181964,
-    "cofenetica": 0.877224,
-    "silueta": 0.183842,
-    "volatilidad_anual_pct": 9.87186,
+    "DR": 2.136715,
+    "corr_media_pond": 0.167073,
+    "cofenetica": 0.823295,
+    "silueta": 0.153385,
+    "volatilidad_anual_pct": 9.979589,
     "grupos_detalle": [
      [
       "AAPL",
       "MSFT",
       "GOOGL",
+      "AMZN",
+      "XLK",
       "XLF",
       "XLV",
       "XLP",
-      "XLI",
       "XLU",
       "XLRE",
-      "XLC",
-      "SPY",
-      "QQQ"
+      "XLC"
      ],
      [
       "XLE"
@@ -241,16 +238,16 @@
   },
   "Moderado": {
    "0.3": {
-    "activos": 9,
-    "grupos": 9,
-    "ENC": 6.323346,
-    "peso_mayor_grupo": 0.244828,
-    "peso_dos_mayores": 0.436562,
-    "DR": 1.85527,
-    "corr_media_pond": 0.071604,
-    "cofenetica": 0.909952,
+    "activos": 10,
+    "grupos": 10,
+    "ENC": 6.647064,
+    "peso_mayor_grupo": 0.234,
+    "peso_dos_mayores": 0.430171,
+    "DR": 1.851628,
+    "corr_media_pond": 0.080792,
+    "cofenetica": 0.915786,
     "silueta": null,
-    "volatilidad_anual_pct": 18.170282,
+    "volatilidad_anual_pct": 16.962067,
     "grupos_detalle": [
      [
       "AAPL"
@@ -268,9 +265,6 @@
       "NVDA"
      ],
      [
-      "BVN"
-     ],
-     [
       "XLE"
      ],
      [
@@ -278,20 +272,26 @@
      ],
      [
       "XLP"
+     ],
+     [
+      "XLU"
+     ],
+     [
+      "XLRE"
      ]
     ]
    },
    "0.5": {
-    "activos": 9,
+    "activos": 10,
     "grupos": 7,
-    "ENC": 5.032598,
-    "peso_mayor_grupo": 0.270407,
-    "peso_dos_mayores": 0.515235,
-    "DR": 1.85527,
-    "corr_media_pond": 0.071604,
-    "cofenetica": 0.909952,
-    "silueta": 0.09131,
-    "volatilidad_anual_pct": 18.170282,
+    "ENC": 5.228758,
+    "peso_mayor_grupo": 0.234,
+    "peso_dos_mayores": 0.447525,
+    "DR": 1.851628,
+    "corr_media_pond": 0.080792,
+    "cofenetica": 0.915786,
+    "silueta": 0.086117,
+    "volatilidad_anual_pct": 16.962067,
     "grupos_detalle": [
      [
       "GOOGL",
@@ -300,6 +300,10 @@
      [
       "XLV",
       "XLP"
+     ],
+     [
+      "XLU",
+      "XLRE"
      ],
      [
       "AAPL"
@@ -311,24 +315,21 @@
       "NVDA"
      ],
      [
-      "BVN"
-     ],
-     [
       "XLE"
      ]
     ]
    },
    "0.7": {
-    "activos": 9,
+    "activos": 10,
     "grupos": 2,
-    "ENC": 1.449159,
-    "peso_mayor_grupo": 0.808266,
+    "ENC": 1.460656,
+    "peso_mayor_grupo": 0.803829,
     "peso_dos_mayores": 1.0,
-    "DR": 1.85527,
-    "corr_media_pond": 0.071604,
-    "cofenetica": 0.909952,
-    "silueta": 0.116507,
-    "volatilidad_anual_pct": 18.170282,
+    "DR": 1.851628,
+    "corr_media_pond": 0.080792,
+    "cofenetica": 0.915786,
+    "silueta": 0.117555,
+    "volatilidad_anual_pct": 16.962067,
     "grupos_detalle": [
      [
       "AAPL",
@@ -336,9 +337,10 @@
       "GOOGL",
       "AMZN",
       "NVDA",
-      "BVN",
       "XLV",
-      "XLP"
+      "XLP",
+      "XLU",
+      "XLRE"
      ],
      [
       "XLE"
@@ -348,20 +350,17 @@
   },
   "Agresivo": {
    "0.3": {
-    "activos": 8,
-    "grupos": 8,
-    "ENC": 5.388362,
-    "peso_mayor_grupo": 0.244817,
-    "peso_dos_mayores": 0.465076,
-    "DR": 1.391996,
-    "corr_media_pond": 0.382708,
-    "cofenetica": 0.97225,
+    "activos": 6,
+    "grupos": 6,
+    "ENC": 4.872532,
+    "peso_mayor_grupo": 0.245174,
+    "peso_dos_mayores": 0.486118,
+    "DR": 1.462223,
+    "corr_media_pond": 0.329766,
+    "cofenetica": 0.958815,
     "silueta": null,
-    "volatilidad_anual_pct": 35.447799,
+    "volatilidad_anual_pct": 31.942294,
     "grupos_detalle": [
-     [
-      "AAPL"
-     ],
      [
       "GOOGL"
      ],
@@ -372,10 +371,7 @@
       "NVDA"
      ],
      [
-      "TSLA"
-     ],
-     [
-      "BVN"
+      "META"
      ],
      [
       "FSM"
@@ -386,56 +382,50 @@
     ]
    },
    "0.5": {
-    "activos": 8,
-    "grupos": 5,
-    "ENC": 2.956326,
-    "peso_mayor_grupo": 0.471976,
-    "peso_dos_mayores": 0.716794,
-    "DR": 1.391996,
-    "corr_media_pond": 0.382708,
-    "cofenetica": 0.97225,
-    "silueta": 0.193996,
-    "volatilidad_anual_pct": 35.447799,
+    "activos": 6,
+    "grupos": 4,
+    "ENC": 3.436724,
+    "peso_mayor_grupo": 0.381511,
+    "peso_dos_mayores": 0.656576,
+    "DR": 1.462223,
+    "corr_media_pond": 0.329766,
+    "cofenetica": 0.958815,
+    "silueta": 0.168129,
+    "volatilidad_anual_pct": 31.942294,
     "grupos_detalle": [
-     [
-      "BVN",
-      "FSM",
-      "SCCO"
-     ],
      [
       "GOOGL",
       "AMZN"
      ],
      [
-      "AAPL"
+      "FSM",
+      "SCCO"
      ],
      [
       "NVDA"
      ],
      [
-      "TSLA"
+      "META"
      ]
     ]
    },
    "0.7": {
-    "activos": 8,
+    "activos": 6,
     "grupos": 1,
     "ENC": 1.0,
     "peso_mayor_grupo": 1.0,
     "peso_dos_mayores": 1.0,
-    "DR": 1.391996,
-    "corr_media_pond": 0.382708,
-    "cofenetica": 0.97225,
+    "DR": 1.462223,
+    "corr_media_pond": 0.329766,
+    "cofenetica": 0.958815,
     "silueta": null,
-    "volatilidad_anual_pct": 35.447799,
+    "volatilidad_anual_pct": 31.942294,
     "grupos_detalle": [
      [
-      "AAPL",
       "GOOGL",
       "AMZN",
       "NVDA",
-      "TSLA",
-      "BVN",
+      "META",
       "FSM",
       "SCCO"
      ]
@@ -444,16 +434,16 @@
   },
   "Markowitz (máx. Sharpe)": {
    "0.3": {
-    "activos": 9,
-    "grupos": 9,
-    "ENC": 5.629548,
-    "peso_mayor_grupo": 0.25,
-    "peso_dos_mayores": 0.450685,
-    "DR": 1.838517,
-    "corr_media_pond": 0.052834,
-    "cofenetica": 0.934175,
+    "activos": 11,
+    "grupos": 11,
+    "ENC": 6.379581,
+    "peso_mayor_grupo": 0.223483,
+    "peso_dos_mayores": 0.425798,
+    "DR": 1.979674,
+    "corr_media_pond": 0.068078,
+    "cofenetica": 0.916522,
     "silueta": null,
-    "volatilidad_anual_pct": 18.311834,
+    "volatilidad_anual_pct": 15.701181,
     "grupos_detalle": [
      [
       "AAPL"
@@ -465,10 +455,13 @@
       "GOOGL"
      ],
      [
+      "AMZN"
+     ],
+     [
       "NVDA"
      ],
      [
-      "BVN"
+      "META"
      ],
      [
       "FSM"
@@ -481,28 +474,32 @@
      ],
      [
       "XLP"
+     ],
+     [
+      "XLRE"
      ]
     ]
    },
    "0.5": {
-    "activos": 9,
-    "grupos": 7,
-    "ENC": 4.831507,
-    "peso_mayor_grupo": 0.269821,
-    "peso_dos_mayores": 0.519821,
-    "DR": 1.838517,
-    "corr_media_pond": 0.052834,
-    "cofenetica": 0.934175,
-    "silueta": 0.141237,
-    "volatilidad_anual_pct": 18.311834,
+    "activos": 11,
+    "grupos": 8,
+    "ENC": 4.350514,
+    "peso_mayor_grupo": 0.333382,
+    "peso_dos_mayores": 0.535697,
+    "DR": 1.979674,
+    "corr_media_pond": 0.068078,
+    "cofenetica": 0.916522,
+    "silueta": 0.093122,
+    "volatilidad_anual_pct": 15.701181,
     "grupos_detalle": [
      [
-      "BVN",
-      "FSM"
+      "XLV",
+      "XLP",
+      "XLRE"
      ],
      [
-      "XLV",
-      "XLP"
+      "GOOGL",
+      "AMZN"
      ],
      [
       "AAPL"
@@ -511,10 +508,13 @@
       "MSFT"
      ],
      [
-      "GOOGL"
+      "NVDA"
      ],
      [
-      "NVDA"
+      "META"
+     ],
+     [
+      "FSM"
      ],
      [
       "XLE"
@@ -522,26 +522,28 @@
     ]
    },
    "0.7": {
-    "activos": 9,
+    "activos": 11,
     "grupos": 2,
-    "ENC": 1.472366,
-    "peso_mayor_grupo": 0.799315,
+    "ENC": 1.476597,
+    "peso_mayor_grupo": 0.797685,
     "peso_dos_mayores": 1.0,
-    "DR": 1.838517,
-    "corr_media_pond": 0.052834,
-    "cofenetica": 0.934175,
-    "silueta": 0.119422,
-    "volatilidad_anual_pct": 18.311834,
+    "DR": 1.979674,
+    "corr_media_pond": 0.068078,
+    "cofenetica": 0.916522,
+    "silueta": 0.13555,
+    "volatilidad_anual_pct": 15.701181,
     "grupos_detalle": [
      [
       "AAPL",
       "MSFT",
       "GOOGL",
+      "AMZN",
       "NVDA",
-      "BVN",
+      "META",
       "FSM",
       "XLV",
-      "XLP"
+      "XLP",
+      "XLRE"
      ],
      [
       "XLE"
@@ -556,11 +558,11 @@
     "ENC": 16.9,
     "peso_mayor_grupo": 0.115385,
     "peso_dos_mayores": 0.230769,
-    "DR": 1.676714,
-    "corr_media_pond": 0.313226,
-    "cofenetica": 0.882292,
-    "silueta": 0.084095,
-    "volatilidad_anual_pct": 18.898779,
+    "DR": 1.678112,
+    "corr_media_pond": 0.312681,
+    "cofenetica": 0.881949,
+    "silueta": 0.084256,
+    "volatilidad_anual_pct": 18.899089,
     "grupos_detalle": [
      [
       "SCCO",
@@ -638,11 +640,11 @@
     "ENC": 5.365079,
     "peso_mayor_grupo": 0.307692,
     "peso_dos_mayores": 0.5,
-    "DR": 1.676714,
-    "corr_media_pond": 0.313226,
-    "cofenetica": 0.882292,
-    "silueta": 0.16621,
-    "volatilidad_anual_pct": 18.898779,
+    "DR": 1.678112,
+    "corr_media_pond": 0.312681,
+    "cofenetica": 0.881949,
+    "silueta": 0.166208,
+    "volatilidad_anual_pct": 18.899089,
     "grupos_detalle": [
      [
       "BVN",
@@ -696,11 +698,11 @@
     "ENC": 1.079872,
     "peso_mayor_grupo": 0.961538,
     "peso_dos_mayores": 1.0,
-    "DR": 1.676714,
-    "corr_media_pond": 0.313226,
-    "cofenetica": 0.882292,
-    "silueta": 0.226914,
-    "volatilidad_anual_pct": 18.898779,
+    "DR": 1.678112,
+    "corr_media_pond": 0.312681,
+    "cofenetica": 0.881949,
+    "silueta": 0.226533,
+    "volatilidad_anual_pct": 18.899089,
     "grupos_detalle": [
      [
       "AAPL",
@@ -741,91 +743,91 @@
   "casi_iguales": {
    "a": "Moderado",
    "b": "Markowitz (máx. Sharpe)",
-   "activos_comunes": 8,
-   "activos_a": 9,
-   "activos_b": 9,
-   "peso_comun": 0.8687
+   "activos_comunes": 9,
+   "activos_a": 10,
+   "activos_b": 11,
+   "peso_comun": 0.8689
   },
   "solapes": [
    {
     "a": "Conservador",
     "b": "Moderado",
-    "activos_comunes": 6,
-    "activos_a": 13,
-    "activos_b": 9,
-    "peso_comun": 0.5384
+    "activos_comunes": 9,
+    "activos_a": 12,
+    "activos_b": 10,
+    "peso_comun": 0.6078
    },
    {
     "a": "Conservador",
     "b": "Agresivo",
     "activos_comunes": 2,
-    "activos_a": 13,
-    "activos_b": 8,
-    "peso_comun": 0.0404
+    "activos_a": 12,
+    "activos_b": 6,
+    "peso_comun": 0.0524
    },
    {
     "a": "Conservador",
     "b": "Markowitz (máx. Sharpe)",
-    "activos_comunes": 6,
-    "activos_a": 13,
-    "activos_b": 9,
-    "peso_comun": 0.4958
+    "activos_comunes": 8,
+    "activos_a": 12,
+    "activos_b": 11,
+    "peso_comun": 0.5633
    },
    {
     "a": "Conservador",
     "b": "Pesos iguales (26)",
-    "activos_comunes": 13,
-    "activos_a": 13,
+    "activos_comunes": 12,
+    "activos_a": 12,
     "activos_b": 26,
-    "peso_comun": 0.4393
+    "peso_comun": 0.4126
    },
    {
     "a": "Moderado",
     "b": "Agresivo",
-    "activos_comunes": 5,
-    "activos_a": 9,
-    "activos_b": 8,
-    "peso_comun": 0.4705
+    "activos_comunes": 3,
+    "activos_a": 10,
+    "activos_b": 6,
+    "peso_comun": 0.4343
    },
    {
     "a": "Moderado",
     "b": "Markowitz (máx. Sharpe)",
-    "activos_comunes": 8,
-    "activos_a": 9,
-    "activos_b": 9,
-    "peso_comun": 0.8687
-   },
-   {
-    "a": "Moderado",
-    "b": "Pesos iguales (26)",
     "activos_comunes": 9,
-    "activos_a": 9,
+    "activos_a": 10,
+    "activos_b": 11,
+    "peso_comun": 0.8689
+   },
+   {
+    "a": "Moderado",
+    "b": "Pesos iguales (26)",
+    "activos_comunes": 10,
+    "activos_a": 10,
     "activos_b": 26,
-    "peso_comun": 0.308
+    "peso_comun": 0.3377
    },
    {
     "a": "Agresivo",
     "b": "Markowitz (máx. Sharpe)",
     "activos_comunes": 5,
-    "activos_a": 8,
-    "activos_b": 9,
-    "peso_comun": 0.481
+    "activos_a": 6,
+    "activos_b": 11,
+    "peso_comun": 0.4256
    },
    {
     "a": "Agresivo",
     "b": "Pesos iguales (26)",
-    "activos_comunes": 8,
-    "activos_a": 8,
+    "activos_comunes": 6,
+    "activos_a": 6,
     "activos_b": 26,
-    "peso_comun": 0.2553
+    "peso_comun": 0.2264
    },
    {
     "a": "Markowitz (máx. Sharpe)",
     "b": "Pesos iguales (26)",
-    "activos_comunes": 9,
-    "activos_a": 9,
+    "activos_comunes": 11,
+    "activos_a": 11,
     "activos_b": 26,
-    "peso_comun": 0.3067
+    "peso_comun": 0.3394
    }
   ]
  },
