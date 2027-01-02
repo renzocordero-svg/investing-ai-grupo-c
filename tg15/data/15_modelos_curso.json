@@ -1,7 +1,7 @@
 {
  "version": "1.0",
  "fecha_datos_sistema": "2026-12-31",
- "generado_utc": "2027-01-01T04:04:18+00:00",
+ "generado_utc": "2027-01-02T03:44:46+00:00",
  "modelos": {
   "T9": {
    "tema": 9,
@@ -5536,15 +5536,15 @@
    "tema": 15,
    "titulo": "Minería de textos: noticias, sentimiento y señal de texto",
    "pagina": "senal_texto.html",
-   "auc_prueba": 0.622,
+   "auc_prueba": 0.609,
    "auc_ic95": [
-    0.526,
-    0.713
+    0.524,
+    0.7
    ],
-   "mediana": 0.5784,
+   "mediana": 0.59445,
    "rango": [
-    0.5161,
-    0.6172
+    0.5147,
+    0.6742
    ],
    "referencia": {
     "nombre": "Mediana del universo (0,5)"
